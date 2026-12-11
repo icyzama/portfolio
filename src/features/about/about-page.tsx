@@ -21,8 +21,7 @@ export function AboutPage() {
         <div className="prose">
           {profile.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <div className="actions">
-            {profile.resume && <a className="btn" href={profile.resume} download>Download resume</a>}
-            <a className={profile.resume ? "btn btn-outline" : "btn"} href={profile.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn</a>
+            <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn</a>
             <a className="btn btn-outline" href={profile.github} target="_blank" rel="noreferrer">View GitHub</a>
           </div>
           <dl className="facts">
