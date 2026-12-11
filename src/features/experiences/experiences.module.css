@@ -17,7 +17,6 @@
 .tabNumber { font-size: 10px; opacity: .65; }
 .panel { min-height: 0; }
 .panel:focus-visible { outline-color: var(--foreground); outline-offset: -5px; }
-.organizationGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .organizationCard { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: var(--rule); background: var(--background); box-shadow: var(--shadow-card, 5px 5px 0 var(--foreground)); animation: card-rise 520ms cubic-bezier(.2, .75, .25, 1) both; transition: transform 180ms ease, box-shadow 180ms ease; }
 .organizationCard:nth-child(2) { animation-delay: 60ms; }
 .organizationCard:nth-child(3) { animation-delay: 120ms; }
@@ -59,7 +58,6 @@
 .projectSubtitle { margin: -4px 0 12px; color: var(--text-muted, #4c4b46); font-size: 12px; font-weight: 700; line-height: 1.55; }
 .project > .description { flex: 1; }
 .internship { display: grid; grid-template-columns: minmax(200px, .7fr) minmax(0, 2fr); border: var(--rule); box-shadow: var(--shadow-card, 4px 4px 0 var(--foreground)); animation: card-rise 520ms cubic-bezier(.2, .75, .25, 1) both; transition: transform 180ms ease, box-shadow 180ms ease; }
-.internship + .internship { margin-top: 28px; }
 .current { display: inline-block; border: 1.5px solid var(--foreground); background: var(--background); padding: 7px 10px; font-size: 9px; font-weight: 800; letter-spacing: .6px; }
 .internshipCopy { min-width: 0; padding: clamp(22px, 2.5vw, 32px); }
 .internshipCopy h3 { font-size: clamp(20px, 2.1vw, 28px); line-height: 1.15; letter-spacing: -.04em; white-space: normal; margin: 14px 0 18px; }
@@ -78,7 +76,6 @@
   .organizationCard .orgLink:hover { transform: translate(-2px, -2px); }
 }
 @media (max-width: 1000px) {
-  .organizationGrid { grid-template-columns: 1fr; }
   .projectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
@@ -101,3 +98,22 @@
 .mediaLogo { width: 200px; max-width: 100%; height: auto; }
 .internshipDates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; font-size: 14px; }
 @media (max-width: 700px) { .internshipMedia { border-right: 0; border-bottom: var(--rule); } .internshipMedia:has(.mediaFill) { min-height: 280px; } }
+/* Carousel cards: the picture sits beside the text, so each card stays short. */
+.organizationCard { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+.organizationCard > .photo { height: auto; min-height: 200px; border-bottom: 0; border-right: var(--rule); }
+.internship { grid-template-columns: 250px minmax(0, 1fr); }
+.organizationCardBody, .internshipCopy { padding: 18px 20px; }
+.organizationCardBody h3 { font-size: 20px; }
+.internshipCopy h3 { margin: 6px 0 10px; font-size: 22px; }
+.organizationCardBody .description { margin-top: 8px; line-height: 1.5; }
+.organizationCardBody .contributions { margin-top: 10px; padding-top: 10px; }
+.contributions ul, .responsibilities { gap: 4px; margin-top: 6px; }
+.contributions li, .responsibilities li { line-height: 1.5; }
+.role, .period { margin-top: 8px; }
+.organizationCardBody .orgLink { margin-top: 12px; }
+.internshipDates { margin-bottom: 8px; }
+.current { padding: 4px 8px; }
+@media (max-width: 1000px) {
+  .organizationCard, .internship { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .organizationCard > .photo, .internshipMedia, .internshipMedia:has(.mediaFill) { min-height: 0; height: 170px; border-right: 0; border-bottom: var(--rule); }
+}

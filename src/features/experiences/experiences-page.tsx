@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Carousel } from "@/components/ui/carousel";
 import { PreviewImage } from "@/components/ui/preview-image";
 import { organizations, projects, workExperience } from "@/content/portfolio";
 import styles from "./experiences.module.css";
@@ -43,8 +44,8 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
           <h2 id="organizations-title">LEARNING WITH COMMUNITY.</h2>
           <p className={styles.sectionDescription}>Taking on student leadership roles and creating opportunities to learn and build together.</p>
         </header>
-        <div className={styles.organizationGrid}>
-          {(highlights ? organizations.slice(0, 2) : organizations).map((item, index) => (
+        <Carousel label="Student leadership roles">
+          {organizations.map((item, index) => (
             <article className={styles.organizationCard} key={`${item.name}-${item.role}`}>
               <ExperiencePhoto src={item.photo} alt={item.photoAlt ?? `${item.name} event photo`} fit={item.photoFit} />
               <div className={styles.organizationCardBody}>
@@ -61,8 +62,8 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
               </div>
             </article>
           ))}
-        </div>
-        {highlights && <p className={styles.seeAll}><Link className={pageStyles.button} href="/experiences?tab=orgs" data-full-page>SEE ALL {organizations.length} ROLES →</Link></p>}
+        </Carousel>
+        {highlights && <p className={styles.seeAll}><Link className={pageStyles.button} href="/experiences?tab=orgs" data-full-page>SEE ALL EXPERIENCES →</Link></p>}
       </section>
 
       <section className={`${styles.section} screen-panel`} aria-labelledby="projects-title" hidden={highlights || activeTab !== 1}>
@@ -99,6 +100,7 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
           <h2 id="internship-title">LEARNING BY BUILDING.</h2>
           <p className={styles.sectionDescription}>Applying development, testing, and IT skills in professional teams.</p>
         </header>
+        <Carousel label="Internships">
         {workExperience.map((item) => (
           <article className={styles.internship} key={item.company}>
             <div className={styles.internshipMedia}>
@@ -118,6 +120,7 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
             </div>
           </article>
         ))}
+        </Carousel>
       </section>
       </div>
     </div>
