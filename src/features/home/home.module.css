@@ -7,7 +7,7 @@
 .primary { background: var(--accent); color: var(--foreground); }
 .portrait { display: flex; flex-direction: column; margin: 0; padding: clamp(24px, 2.6vw, 38px); background: var(--orange); border-left: var(--rule); }
 .photo { flex: 1; min-height: 320px; position: relative; overflow: hidden; border: var(--rule); background: #f4eefa; }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 .portrait figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 14px 18px; border: var(--rule); border-top: 0; background: var(--background); font-size: 15px; }
 
 .section { padding: clamp(40px, 5vw, 72px) var(--page-gutter); }
