@@ -3341,3 +3341,11 @@ body:has(.focus-sections) .site-footer {
   .typed-word::after { animation: cursor-blink 1s steps(1) infinite; }
 }
 @keyframes cursor-blink { 50% { opacity: 0; } }
+
+/* The mascot peeks over the line under the headline, with its paws hanging over. */
+.home-grid > .home-intro { position: relative; z-index: 1; }
+.home-intro > .home-mascot { --size: 162px; width: var(--size); margin: 26px 0 calc(-32px - var(--size) * .0685); }
+@media (min-width: 1001px) {
+  /* Above the middle of the blue box. */
+  .home-intro > .home-mascot { --size: clamp(172px, 14vw, 238px); position: absolute; right: calc(100% / 6); bottom: calc(var(--size) * -.0685); margin: 0; transform: translateX(50%); }
+}

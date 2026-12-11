@@ -1,4 +1,5 @@
 import { ActionLink, Asset, Tags } from "@/components/ui/design";
+import { Mascot } from "@/components/ui/mascot";
 import { profile } from "@/content/portfolio";
 import { TypedWord } from "./typed-word";
 
@@ -50,6 +51,7 @@ export function HomePage() {
           <Tags
             items={["React", "TypeScript", "PostgreSQL", "OpenAI API", "GitHub Actions", "Docker", "AWS"]}
           />
+          <Mascot className="home-mascot" />
         </section>
         <section className="home-about">
           <h2>WHO AM I?</h2>
