@@ -40,7 +40,7 @@ async function fixture() {
   await act(async () => root.render(React.createElement(ContactPage)));
   const form = host.querySelector('form');
   form.elements.name.value = 'QA Visitor'; form.elements.email.value = 'visitor@example.com'; form.elements.message.value = 'Please preserve this draft.';
-  await act(async () => { form.elements.topic.value = 'general'; form.elements.topic.dispatchEvent(new window.Event('change', { bubbles: true })); });
+  await act(async () => form.querySelector('input[name="topic"][value="general"]').click());
   return {
     host, form, calls, resolve, reject,
     submit: () => act(async () => { form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true })); }),
@@ -71,6 +71,8 @@ test('accepted submission replaces sending with success and clears the form', as
     assert.equal(success(f.host).open, true);
     assert.match(success(f.host).textContent, /visitor@example.com/);
     assert.equal(f.form.elements.message.value, '');
+    assert.equal(JSON.parse(f.calls[0][1].body).topic, 'general');
+    assert.equal(f.form.querySelector('input[name="topic"]:checked'), null);
     assert.equal(f.form.querySelector('[type="submit"]').disabled, false);
     await act(async () => success(f.host).querySelector('button').click());
     assert.equal(document.activeElement, f.form.querySelector('[type="submit"]'));

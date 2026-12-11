@@ -10,16 +10,44 @@ import pageStyles from "@/components/ui/page-system.module.css";
 import { TitlePanel } from "@/components/ui/title-panel";
 import styles from "./contact-page.module.css";
 
+const topics = [
+  ["job", "Job or internship"],
+  ["project", "Freelance project"],
+  ["collaboration", "Collaboration"],
+  ["general", "General question"],
+];
+
+const facts = [
+  ["LOOKING FOR", "Web, AI, and DevOps roles"],
+  ["BASED IN", "Manila, Philippines"],
+  ["GRADUATING", profile.expectedGraduation],
+  ["REPLIES", "Usually within 24 hours"],
+];
+
 export function ContactPage() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const [topic, setTopic] = useState("");
+  const [copied, setCopied] = useState(false);
   const inFlight = useRef(false);
   const successDialog = useRef<HTMLDialogElement>(null);
   const sendingDialog = useRef<HTMLDialogElement>(null);
   const submitButton = useRef<HTMLButtonElement>(null);
   const [replyEmail, setReplyEmail] = useState("");
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2500);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+    } catch {
+      // Copying can be blocked. The email address stays visible and selectable.
+    }
+  }
   useEffect(() => {
     if (failed && !sending) submitButton.current?.focus({ preventScroll: true });
   }, [failed, sending]);
@@ -58,17 +86,18 @@ export function ContactPage() {
   }
   return (
     <div className={`${pageStyles.surface} ${styles.surface} focus-sections`}>
-      <TitlePanel label="Contact introduction">
+      <TitlePanel label="Contact introduction" className={styles.intro}>
         <EditorialHero
           label="04 / CONTACT"
           title="LET’S"
           highlight="TALK."
-          description="Choose a contact channel or send me a message about a project, opportunity, or collaboration."
+          description="Hiring, building something, or just curious? Pick a channel or send a message."
           topics={["EMAIL", "LINKEDIN", "GITHUB"]}
           className={editorialStyles.openingHero}
         />
       </TitlePanel>
       <div className="contact-links">
+        <div className={styles.emailChannel}>
         <a href={`mailto:${profile.email}`}>
           <span className="contact-icon" aria-hidden="true">
             <Asset src="/skills/contact-gmail.svg" width={30} height={23} />
@@ -78,7 +107,11 @@ export function ContactPage() {
             <strong>{profile.email}</strong>
           </span>
         </a>
-        <a href={profile.github}>
+        <button type="button" className={styles.copy} onClick={copyEmail} data-copied={copied} aria-label="Copy email address">
+          <span aria-live="polite">{copied ? "COPIED ✓" : "COPY"}</span>
+        </button>
+        </div>
+        <a href={profile.github} target="_blank" rel="noreferrer">
           <span className="contact-icon" aria-hidden="true">
             <Asset src="/skills/contact-github.svg" width={30} />
           </span>
@@ -86,8 +119,9 @@ export function ContactPage() {
             <small>GITHUB</small>
             <strong>github.com/icyzama</strong>
           </span>
+          <span className={styles.arrow} aria-hidden="true">↗</span>
         </a>
-        <a href={profile.linkedin}>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer">
           <span className="contact-icon" aria-hidden="true">
             <Asset src="/skills/contact-linkedin.svg" width={30} />
           </span>
@@ -95,6 +129,7 @@ export function ContactPage() {
             <small>LINKEDIN</small>
             <strong>linkedin.com/in/reynaldquijano</strong>
           </span>
+          <span className={styles.arrow} aria-hidden="true">↗</span>
         </a>
       </div>
       <div className="contact-grid screen-panel">
@@ -104,50 +139,47 @@ export function ContactPage() {
             <h2>SEND A MESSAGE.</h2>
           </div>
           <fieldset className="contact-fields" disabled={sending}>
+          <div className={styles.topics} role="radiogroup" aria-labelledby="contact-topic-label">
+            <p className={styles.label} id="contact-topic-label">What’s it about?</p>
+            {topics.map(([value, label]) => (
+              <label key={value}>
+                <input type="radio" name="topic" value={value} checked={topic === value} onChange={() => setTopic(value)} required />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
           <div className="form-pair">
             <label>
-              <span className="sr-only">Your name</span>
+              <span className={styles.label}>Your name</span>
               <input
                 name="name"
-                placeholder="Your name"
+                placeholder="Juan Dela Cruz"
                 autoComplete="name"
                 required
                 maxLength={100}
               />
             </label>
             <label>
-              <span className="sr-only">Email address</span>
+              <span className={styles.label}>Email address</span>
               <input
                 name="email"
                 type="email"
-                placeholder="your@email.com"
+                placeholder="you@email.com"
                 autoComplete="email"
                 required
                 maxLength={254}
               />
             </label>
           </div>
-          <div className="form-pair">
-            <label>
-              <span className="sr-only">Reason for reaching out</span>
-              <select name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} required>
-                <option value="" disabled>Reason for reaching out</option>
-                <option value="job">Job or internship</option>
-                <option value="project">Freelance project</option>
-                <option value="collaboration">Collaboration</option>
-                <option value="general">General question</option>
-              </select>
-            </label>
-            <label>
-              <span className="sr-only">Company or organization, optional</span>
-              <input name="organization" placeholder="Company or organization (optional)" maxLength={120} autoComplete="organization" />
-            </label>
-          </div>
+          <label>
+            <span className={styles.label}>Company <span className={styles.optional}>(optional)</span></span>
+            <input name="organization" placeholder="Where you work or study" maxLength={120} autoComplete="organization" />
+          </label>
           {topic === "project" && (
             <label>
-              <span className="sr-only">Project timeline, optional</span>
+              <span className={styles.label}>Timeline <span className={styles.optional}>(optional)</span></span>
               <select name="timeline" defaultValue="">
-                <option value="">Project timeline (optional)</option>
+                <option value="">Choose one</option>
                 <option value="asap">As soon as possible</option>
                 <option value="within-month">Within a month</option>
                 <option value="one-to-three-months">1–3 months</option>
@@ -156,10 +188,10 @@ export function ContactPage() {
             </label>
           )}
           <label>
-            <span className="sr-only">Your message</span>
+            <span className={styles.label}>Your message</span>
             <textarea
               name="message"
-              placeholder="Share a little context about what you have in mind..."
+              placeholder="What are you working on, and how can I help?"
               required
               maxLength={5000}
               rows={5}
@@ -169,7 +201,7 @@ export function ContactPage() {
           <button ref={submitButton} type="submit" className="action action-yellow" disabled={sending}>
             {sending ? "SENDING…" : "SEND MESSAGE →"}
           </button>
-          <p className="form-note sr-only">Sends your message directly to Reynald’s inbox.</p>
+          <p className={styles.note}>Sends your message directly to Reynald’s inbox.</p>
           <p className="form-status" role={failed ? "alert" : "status"} aria-live="polite">
             {status}
           </p>
@@ -182,17 +214,12 @@ export function ContactPage() {
             <br />
             TOGETHER.
           </h2>
-          <p>
-            Whether it’s a quick question, a collab idea, or a full project —
-            I’m always happy to chat.
-          </p>
-          <div className="response-note">
-            <p className="eyebrow">RESPONSE TIME</p>
-            <span>
-              <i />
-              Usually within 24 hours
-            </span>
-          </div>
+          <p>I’m open to offers. Tell me about the role or idea, and I’ll get back to you.</p>
+          <dl className={styles.facts}>
+            {facts.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
         </aside>
       </div>
       <dialog
