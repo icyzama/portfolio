@@ -3313,3 +3313,15 @@ body:has(.focus-sections) .site-footer {
 /* Home headline and name, at every width. */
 .home-intro h2 { font-size: clamp(40px, 5.6vw, 88px); }
 .home-masthead h1 { font-size: clamp(24px, 2.9vw, 46px); }
+
+/* The Home headline spans the screen, centered. */
+.home-grid > .home-intro {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 0;
+  text-align: center;
+}
+.home-intro > .tags { justify-content: center; }

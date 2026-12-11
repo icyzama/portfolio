@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { ActionLink, Asset, Tags } from "@/components/ui/design";
-import { navigation, profile } from "@/content/portfolio";
+import { profile } from "@/content/portfolio";
 
 const updates = [
   { icon: "iconbriefcase", text: "IT Intern - Upturn Business Solutions" },
@@ -48,20 +47,6 @@ export function HomePage() {
             items={["React", "TypeScript", "PostgreSQL", "OpenAI API", "GitHub Actions", "Docker", "AWS"]}
           />
         </section>
-        <nav className="home-navigation" aria-label="Explore the portfolio">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href} data-tone={item.color}>
-              <span className={`nav-dot tone-${item.color}`} />
-              <span>
-                <strong>{item.label}</strong>
-                <small>{item.description}</small>
-              </span>
-              <span className="home-nav-arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          ))}
-        </nav>
         <section className="home-about">
           <h2>WHO AM I?</h2>
           <p>{profile.homeBio}</p>
