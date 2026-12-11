@@ -14,7 +14,7 @@
     "qa:contact-ui": "node --test scripts/contact-page.test.mjs"
   },
   "dependencies": {
-    "next": "16.4.2",
+    "next": "16.5.1",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
@@ -24,7 +24,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.5.1",
     "jsdom": "^29.1.1",
     "tailwindcss": "^4",
     "typescript": "^5"
