@@ -7,14 +7,14 @@ import styles from "./experiences.module.css";
 const tabs = ["Student Organizations", "Projects & Hackathons", "Internships"];
 const tabKeys = ["orgs", "hackathons", "internships"] as const;
 
-export function ExperienceTabs({ activeTab }: { activeTab: number }) {
+export function ExperienceTabs({ activeTab, basePath = "/experiences" }: { activeTab: number; basePath?: string }) {
   const router = useRouter();
   return (
     <div className={styles.tabs} role="tablist" aria-label="Experience categories">
       {tabs.map((name, index) => (
         <Link
           key={name}
-          href={`/experiences?tab=${tabKeys[index]}`}
+          href={`${basePath}?tab=${tabKeys[index]}`}
           replace
           scroll={false}
           id={`experience-tab-${index}`}
@@ -28,7 +28,7 @@ export function ExperienceTabs({ activeTab }: { activeTab: number }) {
               : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : null;
             if (next !== null) {
               event.preventDefault();
-              router.replace(`/experiences?tab=${tabKeys[next]}`, { scroll: false });
+              router.replace(`${basePath}?tab=${tabKeys[next]}`, { scroll: false });
               document.getElementById(`experience-tab-${next}`)?.focus();
             }
           }}

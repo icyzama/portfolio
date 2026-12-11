@@ -13,7 +13,7 @@ const hackathons = projects.filter(
   (project) => project.category === "Hackathon" || project.slug === "smartflood",
 );
 
-export function ExperiencesPage({ tab }: { tab?: string }) {
+export function ExperiencesPage({ tab, basePath }: { tab?: string; basePath?: string }) {
   const activeTab = tab === "hackathons" ? 1 : tab === "internships" ? 2 : 0;
 
 
@@ -29,7 +29,7 @@ export function ExperiencesPage({ tab }: { tab?: string }) {
           className={editorialStyles.openingHero}
         />
       </TitlePanel>
-      <ExperienceTabs activeTab={activeTab} />
+      <ExperienceTabs activeTab={activeTab} basePath={basePath} />
       <div
         id="experience-panel"
         className={styles.panel}

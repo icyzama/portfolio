@@ -1,0 +1,23 @@
+/* Title panels fill the screen on their own pages. Here they introduce a section. */
+.page section[aria-label$="introduction"] {
+  height: auto;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+/* Snap only where a section begins, so reading inside one stays free. */
+.page :global(.screen-panel),
+.page :global(.about-panel) { scroll-snap-align: none; }
+.page > [data-section] { scroll-snap-align: start; }
+.page > [data-section] + [data-section] { border-top: 2.667px solid var(--foreground); }
+
+/* Contact closes the page, so the calls to action that lead to it aren't repeated. */
+.page > [id="projects"] > div > section:last-of-type,
+.page > [id="services"] > div > section:last-of-type,
+.page > [id="services"] > div > div { display: none; }
+
+/* Tabs stay below the sticky header instead of behind it. */
+.page [role="tablist"] { top: 54.667px; }
+
+/* The menu marks the section on screen. */
+:global(#main-navigation .nav-item > a[aria-current="true"]):not(.page) { background: var(--accent); }
