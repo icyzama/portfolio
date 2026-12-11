@@ -1,8 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PageHeader } from "@/components/ui/page-header";
+import { Asset } from "@/components/ui/design";
+import { EditorialHero } from "@/components/ui/editorial";
+import editorialStyles from "@/components/ui/editorial.module.css";
 import { profile } from "@/content/profile";
+import successStyles from "./contact-success.module.css";
+import pageStyles from "@/components/ui/page-system.module.css";
+import { TitlePanel } from "@/components/ui/title-panel";
+import styles from "./contact-page.module.css";
 
 export function ContactPage() {
   const [status, setStatus] = useState("");
@@ -43,7 +49,7 @@ export function ContactPage() {
       successDialog.current?.showModal();
     } catch (error) {
       setFailed(true);
-      setStatus(error instanceof Error && error.name === "Error" ? error.message : "Could not connect to send your message. Please try again or use the email link on this page.");
+      setStatus(error instanceof Error && error.name === "Error" ? error.message : "Could not connect to send your message. Please try again or use the email link above.");
     } finally {
       inFlight.current = false;
       setSending(false);
@@ -51,80 +57,158 @@ export function ContactPage() {
     }
   }
   return (
-    <>
-      <PageHeader title="Contact" description="Send me a message about a role, a freelance project, or a collaboration." />
-      <div className="contact-grid wrap">
+    <div className={`${pageStyles.surface} ${styles.surface} focus-sections`}>
+      <TitlePanel label="Contact introduction">
+        <EditorialHero
+          label="06 / CONTACT"
+          title="LET’S"
+          highlight="TALK."
+          description="Choose a contact channel or send me a message about a project, opportunity, or collaboration."
+          topics={["EMAIL", "LINKEDIN", "GITHUB"]}
+          className={editorialStyles.openingHero}
+        />
+      </TitlePanel>
+      <div className="contact-links">
+        <a href={`mailto:${profile.email}`}>
+          <span className="contact-icon" aria-hidden="true">
+            <Asset src="/skills/contact-gmail.svg" width={30} height={23} />
+          </span>
+          <span>
+            <small>EMAIL</small>
+            <strong>{profile.email}</strong>
+          </span>
+        </a>
+        <a href={profile.github}>
+          <span className="contact-icon" aria-hidden="true">
+            <Asset src="/skills/contact-github.svg" width={30} />
+          </span>
+          <span>
+            <small>GITHUB</small>
+            <strong>github.com/icyzama</strong>
+          </span>
+        </a>
+        <a href={profile.linkedin}>
+          <span className="contact-icon" aria-hidden="true">
+            <Asset src="/skills/contact-linkedin.svg" width={30} />
+          </span>
+          <span>
+            <small>LINKEDIN</small>
+            <strong>linkedin.com/in/reynaldquijano</strong>
+          </span>
+        </a>
+      </div>
+      <div className="contact-grid screen-panel">
         <form className="contact-form" onSubmit={submit} aria-busy={sending}>
-          <fieldset disabled={sending}>
-            <legend className="sr-only">Your message details</legend>
-            <div className="form-pair">
-              <label>
-                Name
-                <input name="name" autoComplete="name" required maxLength={100} />
-              </label>
-              <label>
-                Email
-                <input name="email" type="email" autoComplete="email" required maxLength={254} />
-              </label>
-            </div>
-            <div className="form-pair">
-              <label>
-                Reason for contacting
-                <select name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} required>
-                  <option value="" disabled>Select a reason</option>
-                  <option value="job">Job or internship</option>
-                  <option value="project">Freelance project</option>
-                  <option value="collaboration">Collaboration</option>
-                  <option value="general">General question</option>
-                </select>
-              </label>
-              <label>
-                Organization (optional)
-                <input name="organization" maxLength={120} autoComplete="organization" />
-              </label>
-            </div>
-            {topic === "project" && (
-              <label>
-                Project timeline (optional)
-                <select name="timeline" defaultValue="">
-                  <option value="">Select a timeline</option>
-                  <option value="asap">As soon as possible</option>
-                  <option value="within-month">Within a month</option>
-                  <option value="one-to-three-months">1–3 months</option>
-                  <option value="flexible">Flexible or still planning</option>
-                </select>
-              </label>
-            )}
+          <div className={styles.formHeading}>
+            <p className={styles.eyebrow}>01 / DIRECT MESSAGE</p>
+            <h2>SEND A MESSAGE.</h2>
+          </div>
+          <fieldset className="contact-fields" disabled={sending}>
+          <div className="form-pair">
             <label>
-              Message
-              <textarea name="message" required maxLength={5000} rows={6} />
+              <span className="sr-only">Your name</span>
+              <input
+                name="name"
+                placeholder="Your name"
+                autoComplete="name"
+                required
+                maxLength={100}
+              />
             </label>
+            <label>
+              <span className="sr-only">Email address</span>
+              <input
+                name="email"
+                type="email"
+                placeholder="your@email.com"
+                autoComplete="email"
+                required
+                maxLength={254}
+              />
+            </label>
+          </div>
+          <div className="form-pair">
+            <label>
+              <span className="sr-only">Reason for reaching out</span>
+              <select name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} required>
+                <option value="" disabled>Reason for reaching out</option>
+                <option value="job">Job or internship</option>
+                <option value="project">Freelance project</option>
+                <option value="collaboration">Collaboration</option>
+                <option value="general">General question</option>
+              </select>
+            </label>
+            <label>
+              <span className="sr-only">Company or organization, optional</span>
+              <input name="organization" placeholder="Company or organization (optional)" maxLength={120} autoComplete="organization" />
+            </label>
+          </div>
+          {topic === "project" && (
+            <label>
+              <span className="sr-only">Project timeline, optional</span>
+              <select name="timeline" defaultValue="">
+                <option value="">Project timeline (optional)</option>
+                <option value="asap">As soon as possible</option>
+                <option value="within-month">Within a month</option>
+                <option value="one-to-three-months">1–3 months</option>
+                <option value="flexible">Flexible / still planning</option>
+              </select>
+            </label>
+          )}
+          <label>
+            <span className="sr-only">Your message</span>
+            <textarea
+              name="message"
+              placeholder="Share a little context about what you have in mind..."
+              required
+              maxLength={5000}
+              rows={5}
+            />
+          </label>
           </fieldset>
-          <button ref={submitButton} type="submit" className="btn" disabled={sending}>
-            {sending ? "Sending…" : "Send message"}
+          <button ref={submitButton} type="submit" className="action action-yellow" disabled={sending}>
+            {sending ? "SENDING…" : "SEND MESSAGE →"}
           </button>
+          <p className="form-note sr-only">Sends your message directly to Reynald’s inbox.</p>
           <p className="form-status" role={failed ? "alert" : "status"} aria-live="polite">
             {status}
           </p>
         </form>
-        <aside aria-label="Contact details">
-          <dl className="contact-details">
-            <div><dt>Email</dt><dd><a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
-            <div><dt>LinkedIn</dt><dd><a className="text-link" href={profile.linkedin}>linkedin.com/in/reynaldquijano</a></dd></div>
-            <div><dt>GitHub</dt><dd><a className="text-link" href={profile.github}>github.com/icyzama</a></dd></div>
-            <div><dt>Location</dt><dd>Manila, Philippines</dd></div>
-            <div><dt>Response time</dt><dd>Usually within 24 hours</dd></div>
-          </dl>
+        <aside className="contact-aside">
+          <h2>
+            LET&apos;S BUILD
+            <br />
+            SOMETHING
+            <br />
+            TOGETHER.
+          </h2>
+          <p>
+            Whether it’s a quick question, a collab idea, or a full project —
+            I’m always happy to chat.
+          </p>
+          <div className="response-note">
+            <p className="eyebrow">RESPONSE TIME</p>
+            <span>
+              <i />
+              Usually within 24 hours
+            </span>
+          </div>
         </aside>
       </div>
-      <dialog ref={sendingDialog} className="dialog" aria-labelledby="contact-sending-title" aria-describedby="contact-sending-description" tabIndex={-1}>
-        <div className="spinner" aria-hidden="true" />
-        <h2 id="contact-sending-title">Sending message</h2>
+      <dialog
+        ref={sendingDialog}
+        className={successStyles.dialog}
+        aria-labelledby="contact-sending-title"
+        aria-describedby="contact-sending-description"
+        tabIndex={-1}
+      >
+        <div className={successStyles.spinner} aria-hidden="true" />
+        <h2 id="contact-sending-title">SENDING MESSAGE.</h2>
         <p id="contact-sending-description" role="status">Please wait while your message is sent.</p>
       </dialog>
       <dialog
         ref={successDialog}
-        className="dialog"
+        className={successStyles.dialog}
         aria-labelledby="contact-success-title"
         aria-describedby="contact-success-description"
         onClose={() => submitButton.current?.focus({ preventScroll: true })}
@@ -134,10 +218,13 @@ export function ContactPage() {
           if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) successDialog.current?.close();
         }}
       >
-        <h2 id="contact-success-title">Message sent</h2>
-        <p id="contact-success-description">Thank you for reaching out. I’ll reply to <strong>{replyEmail}</strong>.</p>
-        <button type="button" className="btn" autoFocus onClick={() => successDialog.current?.close()}>Close</button>
+        <div className={successStyles.icon} aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="m5 12 4 4L19 6" /></svg>
+        </div>
+        <h2 id="contact-success-title">MESSAGE SENT.</h2>
+        <p id="contact-success-description">Thanks for reaching out! I’ll get back to you by email at <strong className={successStyles.email}>{replyEmail}</strong>.</p>
+        <button type="button" className="action action-yellow" autoFocus onClick={() => successDialog.current?.close()}>GOT IT ✓</button>
       </dialog>
-    </>
+    </div>
   );
 }

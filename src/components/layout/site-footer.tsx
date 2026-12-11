@@ -1,16 +1,21 @@
 import Link from "next/link";
-import { profile } from "@/content/profile";
+import { Asset } from "@/components/ui/design";
+import { profile } from "@/content/portfolio";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="wrap">
-        <p>© 2026 {profile.name}</p>
-        <nav aria-label="Footer">
-          <Link href="/contact">Contact</Link>
-          <a href={profile.github}>GitHub</a>
-          <a href={profile.linkedin}>LinkedIn</a>
-        </nav>
+      <Link href="/" className="footer-brand">
+        &lt;/&gt; ICYZAMA
+      </Link>
+      <p>© 2026 · All rights reserved.</p>
+      <div className="social-links">
+        <a href={profile.github} aria-label="GitHub">
+          <Asset src="/figma/home-icon.svg" width={17} />
+        </a>
+        <a href={profile.linkedin} aria-label="LinkedIn">
+          <Asset src="/figma/home-icon1.svg" width={17} />
+        </a>
       </div>
     </footer>
   );

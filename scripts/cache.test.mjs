@@ -30,7 +30,7 @@ test('organization image variants use content-versioned URLs', async () => {
   for (const imageUrl of imageUrls) assert.match(new URL(imageUrl, origin).searchParams.get('url'), /^\/_next\/static\/media\/[^/]+\.[a-z\d_-]{6,}\.(?:png|jpg)$/i);
 });
 test('Experiences responses do not share cached selected-tab state', async () => {
-  for (const [tab, index] of [['orgs', 1], ['internships', 0], ['hackathons', 2], ['orgs', 1]]) {
+  for (const [tab, index] of [['orgs', 0], ['internships', 2], ['hackathons', 1], ['orgs', 0]]) {
     const response = await fetch(origin + '/experiences?tab=' + tab); const html = await response.text();
     assert.match(response.headers.get('cache-control'), /no-store/);
     assert.match(html, new RegExp('id="experience-tab-' + index + '"[^>]+aria-selected="true"'));

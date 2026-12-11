@@ -13,6 +13,7 @@ import googleExternalImage from "../../public/experiences/gdsc-nu-manila-teamwor
 import googleCreativeImage from "../../public/experiences/gdsc-nu-manila-talagahay.jpg";
 
 export { profile } from "./profile";
+export { navigation } from "./navigation";
 
 export type ProjectCategory =
   "Hackathon" | "Research" | "Side Project" | "Personal" | "University Project";
@@ -27,9 +28,11 @@ export type Project = {
   year: string;
   category: ProjectCategory;
   status?: "In Progress";
+  tone: string;
+  icon?: string;
   liveUrl?: string;
   sourceUrl?: string;
-  preview?: { src: string; alt: string; blurDataURL?: string; cropTop?: boolean };
+  preview?: { src: string; alt: string; blurDataURL?: string; zoom?: boolean; cropTop?: boolean };
 };
 
 export const projects: Project[] = [
@@ -44,6 +47,7 @@ export const projects: Project[] = [
       src: smartFloodImage.src,
       blurDataURL: smartFloodImage.blurDataURL,
       alt: "SmartFlood landing page showing flood alerts and a solar-powered monitoring device",
+      zoom: true,
     },
     recognition: "Capstone Project",
     description:
@@ -51,6 +55,8 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "UI/UX", "Quality Assurance"],
     year: "2026",
     category: "University Project",
+    tone: "yellow",
+    icon: "/figma/projects-icontrophy.svg",
   },
   {
     slug: "dalo",
@@ -62,6 +68,7 @@ export const projects: Project[] = [
       src: daloImage.src,
       blurDataURL: daloImage.blurDataURL,
       alt: "DALO event platform login page with a colorful logo and sign-in form",
+      zoom: true,
       cropTop: true,
     },
     recognition: "Best Website",
@@ -70,6 +77,8 @@ export const projects: Project[] = [
     tags: ["Figma", "Prototyping", "Frontend"],
     year: "2025",
     category: "University Project",
+    tone: "cream",
+    icon: "/figma/projects-iconmedal.svg",
   },
   {
     slug: "ecobridge",
@@ -84,10 +93,11 @@ export const projects: Project[] = [
     },
     recognition: "GDSC-L Hackfest 2025 Entry",
     description:
-      "A platform that helps communities redistribute surplus food, clothing, and other supplies. Designed the UI and prototypes in Figma as part of a five-person team, and built frontend features with React.",
+      "A platform that helps communities redistribute surplus food, clothing, and other supplies. In a five-person team, I designed the UI and prototypes in Figma and built frontend features with React.",
     tags: ["React", "Figma", "UI/UX", "Team Project"],
     year: "2025",
     category: "Hackathon",
+    tone: "blue",
   },
   {
     slug: "kuryentech",
@@ -98,12 +108,14 @@ export const projects: Project[] = [
       blurDataURL: kuryentechImage.blurDataURL,
       alt: "The four-member Kuryentech team holding certificates at the IDOL hackathon",
     },
-    recognition: "Top 15 nationally, Philippines",
+    recognition: "Top 15 Nationally - Philippines",
     description:
       "A web application that helps households manage energy use by tracking appliance costs, visualizing consumption trends, and setting targets. It also offers AI-driven recommendations to reduce costs and support more sustainable practices.",
     tags: ["Frontend", "UI Design", "Research", "Pitching"],
     year: "2024",
     category: "Hackathon",
+    tone: "blue",
+    icon: "/figma/projects-iconmedal1.svg",
   },
   {
     slug: "mood-for-thought",
@@ -118,11 +130,12 @@ export const projects: Project[] = [
     },
     recognition: "Personal Project",
     description:
-      "An AI-assisted creative direction app for branding designers. It turns a rough brief into visual directions that designers can refine and collect in a moodboard. The design prototype is complete, and application development is underway.",
+      "An AI-assisted creative direction app for branding designers. Turn a rough brief into visual directions, refine a favorite, and gather references in a moodboard. The design prototype is complete and application development is underway.",
     tags: ["Next.js", "React", "TypeScript", "OpenAI", "Supabase", "Figma"],
     year: "2026",
     category: "Personal",
     status: "In Progress",
+    tone: "pink",
   },
 ];
 
@@ -144,8 +157,9 @@ export const workExperience = [
   {
     company: "Upturn Business Solutions",
     role: "IT Intern",
-    period: "Nov 2026 - Present",
-    summary: "Working on the company website and internal tools, and providing IT support.",
+    start: "November 2026",
+    end: "Present",
+    current: true,
     highlights: [
       "Work on the company website and web-based internal tools.",
       "Troubleshoot hardware, software, account, and network problems.",
@@ -156,8 +170,9 @@ export const workExperience = [
   {
     company: "NexVision Innovations Inc.",
     role: "Full Stack Developer Intern",
-    period: "Sep 2026 - Dec 2026",
-    summary: "Developed the company’s NexCRM across the full stack and tested its HRIS.",
+    start: "September 2026",
+    end: "December 2026",
+    current: false,
     highlights: [
       "Developed and maintained full-stack NexCRM features using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
       "Tested the HRIS through manual and automated testing, using test cases and bug reports.",
@@ -196,7 +211,7 @@ export const organizations: Organization[] = [
     photoFit: "contain",
     link: "https://www.facebook.com/awslclegarda",
     description:
-      "Led a community of 90+ members building technical and cloud-computing skills. Organized 5+ workshops attended by 80+ participants.",
+      "Led a 90+ member community focused on building students' technical and cloud-computing skills. Organized 5+ workshops attended by 80+ participants.",
     tags: ["Community Leadership", "Cloud", "Workshops"],
     highlights: [
       "Set the organization's strategic direction in line with AWS learning objectives.",
@@ -311,7 +326,7 @@ export const services = [
   {
     name: "Freelance Development",
     description:
-      "Full-stack web applications built with React, TypeScript, and Node.js, from landing pages to SaaS MVPs.",
+      "Full-stack web apps built with React, TypeScript, and Node.js. From landing pages to SaaS MVPs.",
     tags: ["React", "TypeScript", "Node.js", "Tailwind"],
   },
   {
@@ -329,8 +344,8 @@ export const services = [
 ];
 
 export const upcomingPosts = [
-  { category: "Life", title: "Project lessons and hackathon notes" },
-  { category: "Dev", title: "Development notes and open-source stories" },
-  { category: "Leadership", title: "Community and leadership reflections" },
-  { category: "Dev", title: "Tools, techniques, and things I’m learning" },
+  { category: "Life", title: "[Project lessons and hackathon notes]" },
+  { category: "Dev", title: "[Development notes and open-source stories]" },
+  { category: "Leadership", title: "[Community and leadership reflections]" },
+  { category: "Dev", title: "[Tools, techniques, and things I’m learning]" },
 ];
