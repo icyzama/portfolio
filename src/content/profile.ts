@@ -6,11 +6,11 @@ export const profile = {
   siteUrl: "https://portfolio-icyzamas-projects.vercel.app",
   github: "https://github.com/icyzama",
   linkedin: "https://linkedin.com/in/reynaldquijano",
-  contactReceiptBio: "Full Stack Developer and IT student interested in cloud and data engineering.",
+  contactReceiptBio: "Web developer and IT student focused on AI and DevOps.",
   expectedGraduation,
   homeBio:
-    "Fourth-year Information Technology - Mobile and Web Applications student at National University - Manila, aspiring cloud and data engineer. I build responsive, database-driven applications with the PERN stack and TypeScript, and contribute to frontend development, quality assurance, UI/UX, and project coordination.",
-  bio: "I am a fourth-year Information Technology - Mobile and Web Applications student at National University - Manila, specializing in Mobile and Web Applications. I have hands-on full-stack experience with PostgreSQL, Express.js, React, Node.js, and TypeScript, and I am interested in cloud computing, data, and building reliable software.",
+    "Web developer and fourth-year IT student moving into AI and DevOps. I build web apps with React, TypeScript, and PostgreSQL, connect them to AI models, and share AWS with other students.",
+  bio: "I am a fourth-year Information Technology student at National University - Manila, specializing in Mobile and Web Applications. I build full-stack web apps and AI features, and I am growing into DevOps through AWS and automated pipelines.",
   bioMore:
     `I currently work as an IT Intern at Upturn Business Solutions, after a Full Stack Developer internship at NexVision Innovations. Outside of work, I help lead AWS student communities and contribute to university projects. I expect to graduate in ${expectedGraduation}.`,
 };

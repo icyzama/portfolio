@@ -76,6 +76,10 @@ export function MotionOrchestrator() {
     return () => {
       observer.disconnect();
       mutations.disconnect();
+      // Development runs effects twice, so let the next run observe whatever is still hidden.
+      main.querySelectorAll<HTMLElement>(".motion-reveal:not(.is-revealed)").forEach((element) => {
+        delete element.dataset.motionBound;
+      });
       main.classList.remove("route-enter");
     };
   }, [pathname]);

@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { ActionLink, Asset, Tags } from "@/components/ui/design";
-import { navigation, profile } from "@/content/portfolio";
+import { Mascot } from "@/components/ui/mascot";
+import { profile } from "@/content/portfolio";
+import { TypedWord } from "./typed-word";
 
 const updates = [
   { icon: "iconbriefcase", text: "IT Intern - Upturn Business Solutions" },
@@ -18,8 +19,8 @@ export function HomePage() {
         <p className="home-brand-note">
           <span className="home-brand-dot" aria-hidden="true" />
           <span className="home-brand-copy">
-            <strong>FULL STACK DEVELOPER</strong>
-            <small>CLOUD + COMMUNITY LEADERSHIP</small>
+            <strong>WEB DEVELOPER</strong>
+            <small>FOCUSED ON AI + DEVOPS</small>
           </span>
         </p>
       </section>
@@ -30,42 +31,28 @@ export function HomePage() {
         <span aria-hidden="true">·</span>
         <span>Est. 2026</span>
         <span aria-hidden="true">·</span>
-        <span>Full Stack Developer</span>
+        <span>Web + AI + DevOps</span>
       </div>
       <div className="home-grid">
         <section className="home-intro">
           <p className="eyebrow">Information Technology Student</p>
           <h2>
-            TURNING
-            <br />
-            CONCEPTS
-            <br />
-            INTO
-            <br />
-            SOLUTIONS
+            {["TURNING", "CONCEPTS", "INTO"].map((word) => (
+              <span className="headline-line" key={word}>{word} </span>
+            ))}
+            <span className="headline-line">
+              <TypedWord />
+            </span>
           </h2>
           <p className="intro-caption">
             <span />
-            Cloud · Web · Leadership
+            Web · AI · DevOps
           </p>
           <Tags
-            items={["React.js", "TypeScript", "Node.js", "PostgreSQL", "Python", "AWS"]}
+            items={["React", "TypeScript", "PostgreSQL", "OpenAI API", "GitHub Actions", "Docker", "AWS"]}
           />
+          <Mascot className="home-mascot" />
         </section>
-        <nav className="home-navigation" aria-label="Explore the portfolio">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href} data-tone={item.color}>
-              <span className={`nav-dot tone-${item.color}`} />
-              <span>
-                <strong>{item.label}</strong>
-                <small>{item.description}</small>
-              </span>
-              <span className="home-nav-arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          ))}
-        </nav>
         <section className="home-about">
           <h2>WHO AM I?</h2>
           <p>{profile.homeBio}</p>

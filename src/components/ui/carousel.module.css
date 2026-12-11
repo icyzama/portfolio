@@ -1,0 +1,25 @@
+.carousel { container-type: inline-size; position: relative; min-width: 0; }
+.track { display: flex; gap: 22px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 4px; scrollbar-width: none; padding: 5px 10px 12px 4px; margin: 0 -10px 0 -4px; }
+.track::-webkit-scrollbar { display: none; }
+.track > * { flex: 0 0 min(820px, 86%); scroll-snap-align: start; }
+.controls { position: absolute; right: 0; bottom: calc(100% + 13px); display: flex; gap: 8px; }
+.controls button { display: grid; place-items: center; width: 44px; height: 44px; border: var(--rule); background: var(--background); color: var(--foreground); font-size: 18px; font-weight: 800; cursor: pointer; transition: background 160ms ease; }
+.controls button[aria-disabled="true"] { opacity: .35; cursor: default; }
+@media (hover: hover) { .controls button:not([aria-disabled="true"]):hover { background: var(--accent); } }
+@media (max-width: 700px) {
+  .track { gap: 14px; }
+  .track > * { flex-basis: 90%; }
+  .controls { position: static; justify-content: flex-end; margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .controls button { transition: none; } }
+
+/* Focus: the middle card stands out, and the padding lets the first and last cards reach the middle. */
+.track.focus { padding-inline: max(7cqw, calc(50cqw - 240px)); scroll-padding-left: 0; margin: 0; }
+.track.focus > * { flex-basis: min(480px, 86cqw); scroll-snap-align: center; animation: none; transition: opacity 250ms ease; }
+.track.focus > :not([data-active]) { opacity: .5; }
+.track.focus > :not([data-active]):focus-within { opacity: 1; }
+.controls.centered { position: static; justify-content: center; align-items: center; gap: 16px; margin-top: 8px; }
+.count { min-width: 44px; text-align: center; font-size: 13px; font-weight: 800; }
+.centered button:not([aria-disabled="true"]) { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .track.focus > * { transition: none; } }
+.track.focus > *:hover { transform: none; }

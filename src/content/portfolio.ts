@@ -3,6 +3,9 @@ import daloImage from "../../public/projects/dalo.png";
 import ecoBridgeImage from "../../public/projects/ecobridge.png";
 import kuryentechImage from "../../public/projects/kuryentech-team.jpg";
 import moodForThoughtImage from "../../public/projects/mood-for-thought.png";
+import moodForThoughtMotion from "../../public/projects/mood-for-thought-preview.webp";
+import upturnLogo from "../../public/experiences/upturn-logo.jpg";
+import nexVisionLogo from "../../public/experiences/nexvision-logo.png";
 import awsStudentGroupImage from "../../public/experiences/aws-sug-ph-day-one-banner.jpg";
 import awsClubCeoImage from "../../public/experiences/aws-legarda-ceo-banner.jpg";
 import awsClubOfficerImage from "../../public/experiences/aws-legarda-cloud-officer-banner.jpg";
@@ -32,10 +35,31 @@ export type Project = {
   icon?: string;
   liveUrl?: string;
   sourceUrl?: string;
-  preview?: { src: string; alt: string; blurDataURL?: string; zoom?: boolean; cropTop?: boolean };
+  preview?: { src: string; alt: string; blurDataURL?: string; motionSrc?: string; zoom?: boolean; cropTop?: boolean };
 };
 
 export const projects: Project[] = [
+  {
+    slug: "mood-for-thought",
+    name: "Mood for Thought",
+    fullTitle: "Mood for Thought: AI-Assisted Creative Direction",
+    subtitle: "AI-Assisted Creative Direction for Students and Creators",
+    sourceUrl: "https://github.com/icyzama/mood-for-thought",
+    preview: {
+      src: moodForThoughtImage.src,
+      blurDataURL: moodForThoughtImage.blurDataURL,
+      motionSrc: moodForThoughtMotion.src,
+      alt: "Mood for Thought showing three creative directions for a bakery, each with its own colors and style",
+    },
+    recognition: "Personal Project",
+    description:
+      "A web app that turns a rough idea into three creative directions to compare, refine, and grow into a moodboard. I built it with Next.js and the OpenAI API, using structured outputs.",
+    tags: ["OpenAI API", "Next.js", "TypeScript"],
+    year: "2026",
+    category: "Personal",
+    status: "In Progress",
+    tone: "pink",
+  },
   {
     slug: "smartflood",
     name: "SmartFlood",
@@ -59,26 +83,22 @@ export const projects: Project[] = [
     icon: "/figma/projects-icontrophy.svg",
   },
   {
-    slug: "dalo",
-    name: "DALO",
-    fullTitle: "DALO: Where Every Event Becomes an Experience",
-    subtitle: "Where Every Event Becomes an Experience",
-    sourceUrl: "https://github.com/jamenggay/Event-Registration-System",
+    slug: "kuryentech",
+    name: "Kuryentech",
+    sourceUrl: "https://github.com/0CottonBuds/KuryenTech",
     preview: {
-      src: daloImage.src,
-      blurDataURL: daloImage.blurDataURL,
-      alt: "DALO event platform login page with a colorful logo and sign-in form",
-      zoom: true,
-      cropTop: true,
+      src: kuryentechImage.src,
+      blurDataURL: kuryentechImage.blurDataURL,
+      alt: "The four-member Kuryentech team holding certificates at the IDOL hackathon",
     },
-    recognition: "Best Website",
+    recognition: "Top 15 Nationally - Philippines",
     description:
-      "An event platform project focused on making every event an experience. Designed the interfaces and interactive Figma prototypes, then contributed to frontend development.",
-    tags: ["Figma", "Prototyping", "Frontend"],
-    year: "2025",
-    category: "University Project",
-    tone: "cream",
-    icon: "/figma/projects-iconmedal.svg",
+      "A web application that helps households manage energy use by tracking appliance costs, visualizing consumption trends, and setting targets. It also offers AI-driven recommendations to reduce costs and support more sustainable practices.",
+    tags: ["Frontend", "UI Design", "Research", "Pitching"],
+    year: "2024",
+    category: "Hackathon",
+    tone: "blue",
+    icon: "/figma/projects-iconmedal1.svg",
   },
   {
     slug: "ecobridge",
@@ -100,42 +120,26 @@ export const projects: Project[] = [
     tone: "blue",
   },
   {
-    slug: "kuryentech",
-    name: "Kuryentech",
-    sourceUrl: "https://github.com/0CottonBuds/KuryenTech",
+    slug: "dalo",
+    name: "DALO",
+    fullTitle: "DALO: Where Every Event Becomes an Experience",
+    subtitle: "Where Every Event Becomes an Experience",
+    sourceUrl: "https://github.com/jamenggay/Event-Registration-System",
     preview: {
-      src: kuryentechImage.src,
-      blurDataURL: kuryentechImage.blurDataURL,
-      alt: "The four-member Kuryentech team holding certificates at the IDOL hackathon",
+      src: daloImage.src,
+      blurDataURL: daloImage.blurDataURL,
+      alt: "DALO event platform login page with a colorful logo and sign-in form",
+      zoom: true,
+      cropTop: true,
     },
-    recognition: "Top 15 Nationally - Philippines",
+    recognition: "Best Website",
     description:
-      "A web application that helps households manage energy use by tracking appliance costs, visualizing consumption trends, and setting targets. It also offers AI-driven recommendations to reduce costs and support more sustainable practices.",
-    tags: ["Frontend", "UI Design", "Research", "Pitching"],
-    year: "2024",
-    category: "Hackathon",
-    tone: "blue",
-    icon: "/figma/projects-iconmedal1.svg",
-  },
-  {
-    slug: "mood-for-thought",
-    name: "Mood for Thought",
-    fullTitle: "Mood for Thought: AI-Assisted Creative Direction",
-    subtitle: "AI-Assisted Creative Direction for Branding Designers",
-    sourceUrl: "https://github.com/icyzama/mood-for-thought",
-    preview: {
-      src: moodForThoughtImage.src,
-      blurDataURL: moodForThoughtImage.blurDataURL,
-      alt: "Mood for Thought landing page preview with colorful creative direction cards",
-    },
-    recognition: "Personal Project",
-    description:
-      "An AI-assisted creative direction app for branding designers. Turn a rough brief into visual directions, refine a favorite, and gather references in a moodboard. The design prototype is complete and application development is underway.",
-    tags: ["Next.js", "React", "TypeScript", "OpenAI", "Supabase", "Figma"],
-    year: "2026",
-    category: "Personal",
-    status: "In Progress",
-    tone: "pink",
+      "An event platform project focused on making every event an experience. Designed the interfaces and interactive Figma prototypes, then contributed to frontend development.",
+    tags: ["Figma", "Prototyping", "Frontend"],
+    year: "2025",
+    category: "University Project",
+    tone: "cream",
+    icon: "/figma/projects-iconmedal.svg",
   },
 ];
 
@@ -156,29 +160,34 @@ export type Organization = {
 export const workExperience = [
   {
     company: "Upturn Business Solutions",
+    logo: upturnLogo,
+    logoFill: true,
     role: "IT Intern",
     start: "November 2026",
     end: "Present",
     current: true,
     highlights: [
-      "Work on the company website and web-based internal tools.",
+      "Rebuilt most pages of an internal web app in React and TypeScript, with a Laravel and PostgreSQL backend.",
+      "Moved the app's email to Resend, and worked with its Docker development setup and Railway hosting.",
       "Troubleshoot hardware, software, account, and network problems.",
-      "Diagnose and resolve website issues.",
+      "Find and fix bugs, test changes, and improve accessibility and dark mode.",
     ],
-    tags: ["Web Development", "IT Support", "Troubleshooting"],
+    tags: ["React", "TypeScript", "Laravel", "PostgreSQL", "Docker", "Railway", "Resend", "IT Support"],
   },
   {
     company: "NexVision Innovations Inc.",
+    logo: nexVisionLogo,
+    logoFill: false,
     role: "Full Stack Developer Intern",
     start: "September 2026",
     end: "December 2026",
     current: false,
     highlights: [
       "Developed and maintained full-stack NexCRM features using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
-      "Tested the HRIS through manual and automated testing, using test cases and bug reports.",
+      "Tested the HRIS manually and with Playwright, using test cases and bug reports.",
       "Collaborated with the development team to debug, test, and improve application components.",
     ],
-    tags: ["PostgreSQL", "Express.js", "React", "Node.js", "TypeScript", "Quality Assurance"],
+    tags: ["PostgreSQL", "Express.js", "React", "Node.js", "TypeScript", "Playwright", "Manual Testing"],
   },
 ];
 

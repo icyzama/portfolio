@@ -17,7 +17,7 @@ Defined in `src/app/globals.css`.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--background` | `#f5f3ee` | Cream page background |
+| `--background` | `#f5f3ee` | Cream page background, with faint grid lines behind the cards |
 | `--foreground` | `#0f0f0f` | Text, borders, and shadows |
 | `--primary` | `#0047ff` | Contact buttons and the Home call to action |
 | `--accent` | `#ffe500` | Highlights and primary buttons |
@@ -28,9 +28,9 @@ Contact emails repeat these colors inline in `src/features/contact/contact-email
 ## Type and layout
 
 - Archivo Black for headings and buttons, DM Sans for everything else.
-- Text is never smaller than 11px.
-- Page introductions stay compact, so content shows without scrolling.
-- The page scrolls freely, without snapping.
+- Page introductions fill the first screen.
+- Contact uses the Home grid: a headline, a color block, and link rows around a terminal-style form.
+- Scrolling snaps gently to sections.
 
 ## Copy
 
@@ -40,6 +40,6 @@ Contact emails repeat these colors inline in `src/features/contact/contact-email
 
 ## Accessibility
 
-- Give every form field a visible label.
+- Give every form field a label, visible or screen-reader only.
 - Keep focus outlines visible.
 - Respect `prefers-reduced-motion`.

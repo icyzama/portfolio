@@ -4,9 +4,9 @@ export const pageLabels = {
   about: "01 / ABOUT",
   experiences: "02 / EXPERIENCES",
   projects: "03 / PROJECTS",
-  blog: "04 / BLOG",
+  contact: "04 / CONTACT",
   services: "05 / SERVICES",
-  contact: "06 / CONTACT",
+  blog: "06 / BLOG",
 } as const;
 
 export function SectionLabel({ children }: { children: string }) {
