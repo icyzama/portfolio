@@ -1,6 +1,6 @@
 # Public resource caching
 
-The portfolio uses Next.js 16.4.2's existing caching facilities. There is no service worker, Redis store, or new application-wide data cache. Repository content changes are published by rebuilding and deploying.
+The portfolio uses Next.js 16.5.1's existing caching facilities. There is no service worker, Redis store, or new application-wide data cache. Repository content changes are published by rebuilding and deploying.
 
 | Resource | Policy and owner | Update behavior |
 | --- | --- | --- |

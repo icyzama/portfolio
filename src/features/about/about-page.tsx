@@ -1,7 +1,6 @@
 import Image from "next/image";
 import portrait from "../../../public/figma/about-img74051.png";
 import pageStyles from "@/components/ui/page-system.module.css";
-import { ActionLink } from "@/components/ui/design";
 import { EditorialHero } from "@/components/ui/editorial";
 import editorialStyles from "@/components/ui/editorial.module.css";
 import { TitlePanel } from "@/components/ui/title-panel";
@@ -87,28 +86,15 @@ export function AboutPage() {
           <p className={styles.lead}>Building reliable applications.<br />Exploring cloud and data.</p>
           <div className={styles.story}>
             <p>I’m Reynald, a fourth-year BS Information Technology student at National University – Manila, specializing in Mobile and Web Applications. An aspiring cloud and data engineer, I enjoy building responsive, database-driven applications with the PERN stack and TypeScript.</p>
-            <p>Currently a Full Stack Developer Intern at NexVision Innovations, I contribute to frontend development, UI/UX, quality assurance, and project coordination. Beyond the code, I help organize AWS learning initiatives and bring student technology communities together.</p>
+            <p>Currently an IT Intern at Upturn Business Solutions, I work on websites and internal tools and troubleshoot technical problems. Before that, I was a Full Stack Developer Intern at NexVision Innovations, where I developed NexCRM and tested the company’s HRIS. Beyond the code, I help organize AWS learning initiatives and bring student technology communities together.</p>
           </div>
           <div className={styles.focus}>
             <p className={styles.eyebrow}>WHERE I FOCUS</p>
             <ul><li>Full Stack Development</li><li>UI/UX Design</li><li>Cloud Computing</li></ul>
           </div>
           <div className={styles.actions}>
-            {profile.resume ? (
-              <ActionLink href={profile.resume} tone="yellow">
-                DOWNLOAD RESUME ↓
-              </ActionLink>
-            ) : (
-              <button
-                className="action action-yellow"
-                disabled
-                title="Resume file will be added soon"
-              >
-                DOWNLOAD RESUME ↓
-              </button>
-            )}
             <a
-              className="action action-plain"
+              className="action action-yellow"
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
@@ -131,7 +117,7 @@ export function AboutPage() {
             className={styles.portrait}
             preload
           /></div>
-          <figcaption className={styles.role}><span className={styles.eyebrow}>CURRENTLY AT NEXVISION</span><strong>Full Stack Developer Intern</strong></figcaption>
+          <figcaption className={styles.role}><span className={styles.eyebrow}>CURRENTLY AT UPTURN</span><strong>IT Intern</strong></figcaption>
           <p className={styles.graduation}>EXPECTED GRADUATION / {profile.expectedGraduation.toUpperCase()}</p>
         </figure>
         <div className={styles.expertise} aria-label="How I contribute">

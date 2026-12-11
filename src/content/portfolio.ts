@@ -153,6 +153,35 @@ export type Organization = {
   link?: string;
 };
 
+export const workExperience = [
+  {
+    company: "Upturn Business Solutions",
+    role: "IT Intern",
+    start: "November 2026",
+    end: "Present",
+    current: true,
+    highlights: [
+      "Work on the company website and web-based internal tools.",
+      "Troubleshoot hardware, software, account, and network problems.",
+      "Diagnose and resolve website issues.",
+    ],
+    tags: ["Web Development", "IT Support", "Troubleshooting"],
+  },
+  {
+    company: "NexVision Innovations Inc.",
+    role: "Full Stack Developer Intern",
+    start: "September 2026",
+    end: "December 2026",
+    current: false,
+    highlights: [
+      "Developed and maintained full-stack NexCRM features using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
+      "Tested the HRIS through manual and automated testing, using test cases and bug reports.",
+      "Collaborated with the development team to debug, test, and improve application components.",
+    ],
+    tags: ["PostgreSQL", "Express.js", "React", "Node.js", "TypeScript", "Quality Assurance"],
+  },
+];
+
 export const organizations: Organization[] = [
   {
     name: "AWS Student User Group Philippines",
@@ -176,18 +205,18 @@ export const organizations: Organization[] = [
     name: "AWS Learning Club - Legarda",
     shortName: "AWS Learning Club - Legarda",
     role: "Chief Executive Officer and Lead",
-    period: "Jul 2025 - Present",
+    period: "Jul 2025 - Aug 2026",
     photo: awsClubCeoImage.src,
     photoAlt: "Reynald Quijano, Chief Executive Officer of AWS Learning Club Legarda",
     photoFit: "contain",
     link: "https://www.facebook.com/awslclegarda",
     description:
-      "Lead a 90+ member community focused on building students' technical and cloud-computing skills. Organized 5+ workshops attended by 80+ participants.",
+      "Led a 90+ member community focused on building students' technical and cloud-computing skills. Organized 5+ workshops attended by 80+ participants.",
     tags: ["Community Leadership", "Cloud", "Workshops"],
     highlights: [
       "Set the organization's strategic direction in line with AWS learning objectives.",
-      "Coordinate and promote workshops, supporting smooth event delivery and strong participant engagement.",
-      "Build opportunities for students to learn technical and cloud-computing skills.",
+      "Coordinated and promoted workshops, supporting smooth event delivery and strong participant engagement.",
+      "Built opportunities for students to learn technical and cloud-computing skills.",
     ],
   },
   {

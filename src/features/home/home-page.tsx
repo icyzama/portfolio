@@ -3,7 +3,7 @@ import { ActionLink, Asset, Tags } from "@/components/ui/design";
 import { navigation, profile } from "@/content/portfolio";
 
 const updates = [
-  { icon: "iconbriefcase", text: "Full Stack Developer Intern - NexVision Innovations" },
+  { icon: "iconbriefcase", text: "IT Intern - Upturn Business Solutions" },
   { icon: "iconusers", text: "Former CEO & Lead - AWS Learning Club, Legarda" },
   { icon: "icontrophy", text: "Capstone Project: SmartFlood: AI-Optimized Relief Allocation with Near-Real-Time Flood Monitoring for Flood-Affected Communities" },
   { icon: "iconflask", text: "Director for Marketing - AWS Student User Group PH" },
@@ -13,7 +13,7 @@ export function HomePage() {
   return (
     <>
       <section className="home-masthead">
-        <p className="eyebrow">October 2026 - Manila, Philippines</p>
+        <p className="eyebrow">December 2026 - Manila, Philippines</p>
         <h1>{profile.name}</h1>
         <p className="home-brand-note">
           <span className="home-brand-dot" aria-hidden="true" />
@@ -75,7 +75,7 @@ export function HomePage() {
         </section>
         <section className="home-stats" aria-label="At a glance">
           {[
-            ["200+", "Community members"],
+            ["90+", "Community members"],
             ["5+", "Workshops organized"],
             ["80+", "Workshop participants"],
           ].map(([number, label]) => (

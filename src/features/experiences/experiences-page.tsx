@@ -1,5 +1,5 @@
 import { PreviewImage } from "@/components/ui/preview-image";
-import { organizations, projects } from "@/content/portfolio";
+import { organizations, projects, workExperience } from "@/content/portfolio";
 import styles from "./experiences.module.css";
 import pageStyles from "@/components/ui/page-system.module.css";
 import { EditorialHero, EditorialTags } from "@/components/ui/editorial";
@@ -96,16 +96,23 @@ export function ExperiencesPage({ tab }: { tab?: string }) {
         <header className={styles.sectionHeading}>
           <p className={styles.eyebrow}>03 / INTERNSHIP</p>
           <h2 id="internship-title">LEARNING BY BUILDING.</h2>
-          <p className={styles.sectionDescription}>Applying my full-stack skills in a professional product development environment.</p>
+          <p className={styles.sectionDescription}>Applying development, testing, and IT skills in professional teams.</p>
         </header>
-        <article className={styles.internship}>
-          <div className={styles.internshipMeta}><p className={styles.eyebrow}>CURRENT ROLE</p><p>SEPTEMBER 2026<br /><span>— PRESENT</span></p><span className={styles.current}>IN PROGRESS</span></div>
-          <div className={styles.internshipCopy}><p className={styles.eyebrow}>NEXVISION INNOVATIONS INC.</p><h3>Full Stack Developer Intern</h3>
-            <ExperiencePhoto alt="NexVision internship photo" />
-            <ul className={styles.responsibilities}><li>Develop and maintain CRM features using PostgreSQL, Express.js, React, Node.js, and TypeScript.</li><li>Work with APIs, databases, and application logic to support reliable data flow.</li><li>Collaborate with the development team to debug, test, and improve application components.</li></ul>
-            <EditorialTags items={["PostgreSQL", "Express.js", "React", "Node.js", "TypeScript"]} />
-          </div>
-        </article>
+        {workExperience.map((item) => (
+          <article className={styles.internship} key={item.company}>
+            <div className={styles.internshipMeta}>
+              <p className={styles.eyebrow}>{item.current ? "CURRENT ROLE" : "PREVIOUS ROLE"}</p>
+              <p>{item.start.toUpperCase()}<br /><span>— {item.end.toUpperCase()}</span></p>
+              {item.current && <span className={styles.current}>IN PROGRESS</span>}
+            </div>
+            <div className={styles.internshipCopy}>
+              <p className={styles.eyebrow}>{item.company.toUpperCase()}</p>
+              <h3>{item.role}</h3>
+              <ul className={styles.responsibilities}>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+              <EditorialTags items={item.tags} />
+            </div>
+          </article>
+        ))}
       </section>
       </div>
     </div>
