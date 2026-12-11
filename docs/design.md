@@ -1,56 +1,45 @@
 # Design guide
 
-The portfolio speaks to two audiences: recruiters and freelance clients. The design is clean and minimal, in navy and sky blue.
+The portfolio's identity comes from the [original Figma design](https://www.figma.com/design/htPgB4X3o9UtycpH6bcYss/Portfolio-1.0?node-id=0-1): a bold editorial layout with strong rules and bright color blocks. **Improve it without replacing it.** Get approval before changing the logo, colors, typefaces, or layout.
 
-All styles live in `src/app/globals.css`, apart from the image loading states in `src/components/ui/preview-image.module.css`.
+## Identity
+
+- The `</> ICYZAMA` logo
+- All-caps headings with a yellow highlight, such as "SELECTED WORK."
+- The Home headline, "TURNING CONCEPTS INTO SOLUTIONS", and its grid
+- Black borders and hard shadows
+- Numbered labels, such as "01 / ABOUT"
+- Skill logos
 
 ## Color
 
+Defined in `src/app/globals.css`.
+
 | Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#eef5fc` | Page background |
-| `--bg-deep` | `#dcebf9` | Alternating sections and tags |
-| `--surface` | `#f9fcff` | Form and dialog background |
-| `--navy` | `#0b2545` | Headings, footer, call to action |
-| `--ink` | `#12294a` | Body text |
-| `--muted` | `#475d7b` | Secondary text |
-| `--line` | `#c6d9ec` | Dividers |
-| `--field-line` | `#6f8aa8` | Input and filter borders |
-| `--blue` | `#145fb8` | Links and primary buttons |
-| `--blue-dark` | `#0f4c96` | Primary button hover |
-| `--sky` | `#8dcbf7` | Buttons on navy |
+| `--background` | `#f5f3ee` | Cream page background |
+| `--foreground` | `#0f0f0f` | Text, borders, and shadows |
+| `--primary` | `#0047ff` | Contact buttons and the Home call to action |
+| `--accent` | `#ffe500` | Highlights and primary buttons |
+| `--orange` | `#ff5533` | Numbers, rules, and call to action sections |
 
-Contact emails repeat these colors inline in `src/features/contact/contact-email.ts`, because email clients don't support CSS variables. Update both together.
+Contact emails repeat these colors inline in `src/features/contact/contact-email.ts`.
 
 ## Type and layout
 
-- Hanken Grotesk is the only typeface, loaded in `src/app/layout.tsx`.
-- Use sentence case for headings, buttons, and labels. Don't use all caps.
-- `.wrap` sets the page width, and `.section` sets vertical spacing.
-- Separate list entries with thin dividers (`.rows`) instead of boxes.
-- Layouts collapse to one column at 860px and 760px.
-
-## Shared components
-
-| Component | Use |
-| --- | --- |
-| `PageHeader` | Title and introduction on every page except Home |
-| `Tags` | Lists of skills or tools |
-| `PreviewImage` | Photos and screenshots, with loading and error states |
-| `ContactCta` | Hiring and freelance calls to action |
-
-Set `cropTop` on a project preview to crop browser chrome from its screenshot.
+- Archivo Black for headings and buttons, DM Sans for everything else.
+- Text is never smaller than 11px.
+- Page introductions stay compact, so content shows without scrolling.
+- The page scrolls freely, without snapping.
 
 ## Copy
 
-- Write in the first person, in plain and specific language.
-- State what was built and contributed. Don't add numbers that can't be supported.
+- Use plain, specific language, and don't add numbers that can't be supported.
 - Use past tense for roles that have ended.
-- Keep facts in `src/content/` so every page agrees.
+- Update a fact everywhere it appears. Work history is in `src/content/portfolio.ts`, and the Home and About pages also mention the current role.
 
 ## Accessibility
 
 - Give every form field a visible label.
 - Keep focus outlines visible.
 - Respect `prefers-reduced-motion`.
-- Keep content visible without JavaScript.
