@@ -136,14 +136,13 @@ test('experience tabs preserve native links, selection, keyboard navigation and 
     if (id === 'react/jsx-runtime') return jsxRuntime;
     if (id === 'next/navigation') return { useRouter: () => ({ replace: (...args) => navigations.push(args) }) };
     if (id === 'next/link') return function LinkStub({ replace, scroll, ...props }) { void replace; void scroll; return React.createElement('a', props); };
-    if (id.endsWith('.module.css')) return { tabs: 'tabs', tabNumber: 'tabNumber' };
     throw Error('Unexpected module: ' + id);
   } });
   const host = document.createElement('div'); document.body.append(host); const root = createRoot(host);
   try {
     await act(async () => root.render(React.createElement(tabsModule.exports.ExperienceTabs, { activeTab: 0 })));
     const links = [...host.querySelectorAll('[role="tab"]')];
-    assert.deepEqual(links.map(link => link.getAttribute('href')), ['/experiences?tab=orgs', '/experiences?tab=hackathons', '/experiences?tab=internships']);
+    assert.deepEqual(links.map(link => link.getAttribute('href')), ['/experiences?tab=internships', '/experiences?tab=orgs', '/experiences?tab=hackathons']);
     assert.equal(links[0].getAttribute('aria-selected'), 'true');
     for (const [current, key, expected] of [[0, 'ArrowRight', 1], [1, 'End', 2], [2, 'Home', 0], [0, 'ArrowLeft', 2], [2, 'ArrowRight', 0]]) {
       await act(async () => links[current].dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true })));

@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import styles from "./experiences.module.css";
 
-const tabs = ["Student Organizations", "Projects & Hackathons", "Internships"];
-const tabKeys = ["orgs", "hackathons", "internships"] as const;
+const tabs = ["Work", "Leadership", "Hackathons and capstone"];
+const tabKeys = ["internships", "orgs", "hackathons"] as const;
 
 export function ExperienceTabs({ activeTab }: { activeTab: number }) {
   const router = useRouter();
   return (
-    <div className={styles.tabs} role="tablist" aria-label="Experience categories">
+    <div className="filters wrap" role="tablist" aria-label="Experience categories">
       {tabs.map((name, index) => (
         <Link
           key={name}
@@ -33,7 +32,6 @@ export function ExperienceTabs({ activeTab }: { activeTab: number }) {
             }
           }}
         >
-          <span className={styles.tabNumber} aria-hidden="true">0{index + 1}</span>
           {name}
         </Link>
       ))}
