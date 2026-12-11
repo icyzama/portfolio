@@ -1,10 +1,8 @@
 import Image from "next/image";
 import portrait from "../../../public/figma/about-img74051.png";
 import pageStyles from "@/components/ui/page-system.module.css";
-import { EditorialHero } from "@/components/ui/editorial";
-import editorialStyles from "@/components/ui/editorial.module.css";
-import { TitlePanel } from "@/components/ui/title-panel";
-import { pageLabels } from "@/components/ui/page-label";
+import { Mascot } from "@/components/ui/mascot";
+import { PageLabel } from "@/components/ui/page-label";
 import { profile } from "@/content/portfolio";
 import styles from "./about-bio.module.css";
 import skillsStyles from "./about-skills.module.css";
@@ -102,63 +100,58 @@ const skillGroups = [
     ],
   },
 ];
+const MESSAGES = [
+  "That’s my human!",
+  "Nice photo, right?",
+  "Hire them, please!",
+  "Nice glasses!",
+  "We both love ties!",
+];
+
 /** Home shows the bio and the skills as separate sections. The About page shows both. */
 export function AboutPage({ part }: { part?: "bio" | "skills" }) {
+  // Home already has a main heading.
+  const Title = part ? "h2" : "h1";
   return (
     <div className={pageStyles.surface}>
       <div className="about-deck">
       {part !== "skills" && <>
-      <TitlePanel id="about-me" label="About introduction" className="about-opening about-panel">
-        <EditorialHero
-          label={pageLabels.about}
-          title="ABOUT"
-          highlight="ME."
-          description="Get to know me, explore my technical skills, and learn what shapes my approach to building for the web."
-          topics={["WEB", "AI", "DEVOPS"]}
-          className={`${editorialStyles.openingHero} about-editorial-hero`}
-        />
-      </TitlePanel>
-      <section id="about-bio" className={`${styles.bio} about-panel`} aria-labelledby="bio-title">
-        <div className={styles.copy}>
-          <p className={styles.eyebrow}>{part ? "THE PERSON BEHIND THE CODE" : "02 / THE PERSON BEHIND THE CODE"}</p>
-          <h2 id="bio-title" className={styles.heading}>HEY, I&apos;M<br /><span>REYNALD.</span></h2>
-          <p className={styles.lead}>Building for the web.<br />Moving into AI and DevOps.</p>
+      <section id="about-me" className={styles.bio} aria-labelledby="bio-title">
+        <div id="about-bio" className={styles.copy}>
+          <PageLabel page="about" />
+          <Title id="bio-title" className={styles.heading}>ABOUT <span>ME.</span></Title>
+          <p className={styles.hello}>Hey, I’m Reynald.</p>
+          <p className={styles.lead}>Building for the web. Moving into AI and DevOps.</p>
           <div className={styles.story}>
-            <p>I’m Reynald, a fourth-year BS Information Technology student at National University – Manila, specializing in Mobile and Web Applications. I build web apps with React, TypeScript, and PostgreSQL, and I’m moving into AI and DevOps.</p>
+            <p>I’m a fourth-year BS Information Technology student at National University – Manila, specializing in Mobile and Web Applications. I build web apps with React, TypeScript, and PostgreSQL, and I’m moving into AI and DevOps.</p>
             <p>Currently an IT Intern at Upturn Business Solutions, I build internal web apps and troubleshoot technical problems. Before that, I was a Full Stack Developer Intern at NexVision Innovations, where I developed NexCRM and tested the company’s HRIS. Beyond the code, I help organize AWS learning initiatives and bring student technology communities together.</p>
           </div>
-          <div className={styles.focus}>
-            <p className={styles.eyebrow}>WHERE I FOCUS</p>
-            <ul><li>Web Development</li><li>AI Integration</li><li>Cloud &amp; DevOps</li></ul>
-          </div>
-          <div className={styles.actions}>
-            <a
-              className="action action-yellow"
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" style={{ flexShrink: 0 }}>
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-              Connect with Me
-            </a>
-          </div>
+          <a className="action action-yellow" href={profile.linkedin} target="_blank" rel="noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" style={{ flexShrink: 0 }}>
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+            Connect with Me
+          </a>
+          <Mascot className={styles.mascot} messages={MESSAGES} />
         </div>
         <figure className={styles.portraitPanel}>
-          <div className={styles.portraitMeta}><span>MANILA, PHILIPPINES</span><span aria-hidden="true">↗</span></div>
           <Portrait3D><Image
             src={portrait}
             width={1279}
             height={1919}
-            sizes="(max-width: 700px) 300px, (max-width: 1100px) 32vw, 360px"
+            sizes="(max-width: 700px) 300px, (max-width: 1100px) 32vw, 340px"
             alt="Reynald Quijano"
             className={styles.portrait}
             preload
           /></Portrait3D>
-          <figcaption className={styles.role}><span className={styles.eyebrow}>CURRENTLY AT UPTURN</span><strong>IT Intern</strong></figcaption>
-          <p className={styles.graduation}>EXPECTED GRADUATION / {profile.expectedGraduation.toUpperCase()}</p>
+          <figcaption className={styles.nameTag}><strong>Reynald Quijano</strong><span>Manila, Philippines</span></figcaption>
         </figure>
+        <dl className={styles.facts}>
+          <div><dt>Currently</dt><dd>IT Intern<small>Upturn Business Solutions</small></dd></div>
+          <div><dt>Studying</dt><dd>BS Information Technology<small>National University – Manila</small></dd></div>
+          <div><dt>Graduating</dt><dd>{profile.expectedGraduation}<small>Expected</small></dd></div>
+          <div><dt>Focused on</dt><dd>Web, AI &amp; DevOps<small>From interface to cloud</small></dd></div>
+        </dl>
         <div className={styles.expertise} aria-label="How I contribute">
           {[
             ["01", "BUILD", "Full Stack Development", "Responsive interfaces, APIs, and databases that work together."],
@@ -177,7 +170,7 @@ export function AboutPage({ part }: { part?: "bio" | "skills" }) {
       <section id="tech-stack" className={`${skillsStyles.stack} about-panel`} aria-labelledby="skills-title">
         <header className={skillsStyles.header}>
           <div>
-            <p className={skillsStyles.eyebrow}>{part ? "MY TOOLKIT" : "03 / MY TOOLKIT"}</p>
+            <p className={skillsStyles.eyebrow}>MY TOOLKIT</p>
             <h2 id="skills-title">TECHNICAL <span>SKILLS.</span></h2>
           </div>
           <p className={skillsStyles.intro}>From interfaces and APIs to databases and cloud infrastructure.</p>

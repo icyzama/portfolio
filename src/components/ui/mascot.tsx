@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./mascot.module.css";
 
 const EYE_TRAVEL = 4.5;
-const MESSAGES = [
+const GREETINGS = [
   "Hi, I’m Rade!",
   "You found me!",
   "Got any snacks?",
@@ -47,10 +47,10 @@ function Paw({ x, className }: { x: number; className: string }) {
 }
 
 /** The site's mascot: a raccoon peeking over the edge below it, whose eyes follow the cursor. Decorative only. */
-export function Mascot({ className = "" }: { className?: string }) {
+export function Mascot({ className = "", messages = GREETINGS }: { className?: string; messages?: readonly string[] }) {
   const svg = useRef<SVGSVGElement>(null);
   // Each visit moves to the next message, so the first one shows the first.
-  const [message, setMessage] = useState(MESSAGES.length - 1);
+  const [message, setMessage] = useState(messages.length - 1);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -73,9 +73,9 @@ export function Mascot({ className = "" }: { className?: string }) {
     <div
       className={`${styles.mascot} ${className}`}
       aria-hidden="true"
-      onPointerEnter={() => setMessage((index) => (index + 1) % MESSAGES.length)}
+      onPointerEnter={() => setMessage((index) => (index + 1) % messages.length)}
     >
-      <span className={styles.bubble}>{MESSAGES[message]}</span>
+      <span className={styles.bubble}>{messages[message]}</span>
       <svg ref={svg} viewBox="0 0 292 152">
         {/* Nested so its own edge hides everything below the ledge, at y = 132. */}
         <svg width="292" height="132">
