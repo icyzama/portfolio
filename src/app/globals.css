@@ -3325,3 +3325,19 @@ body:has(.focus-sections) .site-footer {
   text-align: center;
 }
 .home-intro > .tags { justify-content: center; }
+
+/* The typed word in the Home headline, with a cursor. */
+.typed-word { white-space: pre; }
+.typed-word::after {
+  content: "";
+  display: inline-block;
+  width: .09em;
+  height: .72em;
+  margin-left: .06em;
+  background: var(--orange);
+}
+@media (prefers-reduced-motion: reduce) { .typed-word::after { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .typed-word::after { animation: cursor-blink 1s steps(1) infinite; }
+}
+@keyframes cursor-blink { 50% { opacity: 0; } }

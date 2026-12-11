@@ -1,5 +1,6 @@
 import { ActionLink, Asset, Tags } from "@/components/ui/design";
 import { profile } from "@/content/portfolio";
+import { TypedWord } from "./typed-word";
 
 const updates = [
   { icon: "iconbriefcase", text: "IT Intern - Upturn Business Solutions" },
@@ -35,9 +36,12 @@ export function HomePage() {
         <section className="home-intro">
           <p className="eyebrow">Information Technology Student</p>
           <h2>
-            {["TURNING", "CONCEPTS", "INTO", "SOLUTIONS"].map((word) => (
+            {["TURNING", "CONCEPTS", "INTO"].map((word) => (
               <span className="headline-line" key={word}>{word} </span>
             ))}
+            <span className="headline-line">
+              <TypedWord />
+            </span>
           </h2>
           <p className="intro-caption">
             <span />
