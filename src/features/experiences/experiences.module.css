@@ -102,7 +102,6 @@
 
 /* Every card is visible at once, and the cards stay still. */
 .internshipGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-right: 5px; }
-.organizationGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 22px; padding-right: 5px; }
 .panel :is(.organizationCard, .internship) { opacity: 1; transform: none; transition: none; }
 .organizationCard { display: flex; min-width: 0; flex-direction: column; border: var(--rule); background: var(--background); box-shadow: var(--shadow-card, 4px 4px 0 var(--foreground)); }
 .organizationCard > .photo { height: 130px; margin: 0; border: 0; border-bottom: var(--rule); }
@@ -111,19 +110,14 @@
 .organizationCard .contributions { margin: 0; padding: 10px 16px; }
 .organizationCard .contributions[open] { padding-bottom: 18px; }
 .fullName { margin-top: 10px; font-size: 13px; font-weight: 800; line-height: 1.4; }
-.contributions .description { margin-top: 10px; line-height: 1.5; }
 .organizationCard .orgLink { width: 100%; margin-top: 14px; }
-@media (min-width: 1200px) {
-  /* Room for two lines each, so closed cards line up. */
-  .organizationCardHead { display: flex; min-height: 130px; flex-direction: column; align-items: flex-start; }
-  .organizationCardHead .period { margin-top: auto; padding-top: 8px; }
-}
+.organizationCardHead .description { margin-top: 8px; line-height: 1.5; }
+.organizationCard .contributions { margin-top: auto; }
+/* Four cards fit across a laptop. Opening one leaves the others at their own height. */
+.organizationRow .organizationCard { flex: 0 0 calc((100cqw - 72px) / 4); }
+.organizationRow [role="region"]:has(details[open]) { align-items: flex-start; }
 @media (max-width: 1199px) {
   .internshipGrid { grid-template-columns: minmax(0, 1fr); }
-  .organizationGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .organizationCard { display: grid; grid-template-columns: 110px minmax(0, 1fr); }
-  .organizationCard > .photo { height: 100%; min-height: 110px; border-right: var(--rule); border-bottom: 0; }
-  .organizationCard .photoImage { position: absolute; inset: 0; object-fit: cover; }
-  .organizationCard .contributions { grid-column: 1 / -1; }
+  .organizationRow .organizationCard { flex-basis: calc((100cqw - 28px) / 2); }
 }
-@media (max-width: 700px) { .organizationGrid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 700px) { .organizationRow .organizationCard { flex-basis: 90%; } }

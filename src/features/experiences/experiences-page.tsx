@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Carousel } from "@/components/ui/carousel";
 import { PreviewImage } from "@/components/ui/preview-image";
 import { organizations, projects, workExperience } from "@/content/portfolio";
 import styles from "./experiences.module.css";
@@ -43,25 +44,27 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
           <h2 id="organizations-title">LEARNING WITH COMMUNITY.</h2>
           <p className={styles.sectionDescription}>Taking on student leadership roles and creating opportunities to learn and build together.</p>
         </header>
-        <div className={styles.organizationGrid}>
+        <div className={styles.organizationRow}>
+          <Carousel label="Student leadership roles">
           {organizations.map((item) => (
             <article className={styles.organizationCard} key={`${item.name}-${item.role}`}>
-              <ExperiencePhoto src={item.photo} alt={item.photoAlt ?? `${item.name} event photo`} fit={item.photoFit} sizes="(max-width: 1199px) 180px, 25vw" />
+              <ExperiencePhoto src={item.photo} alt={item.photoAlt ?? `${item.name} event photo`} fit={item.photoFit} sizes="(max-width: 700px) 90vw, (max-width: 1199px) 45vw, 25vw" />
               <div className={styles.organizationCardHead}>
                 <h3>{item.shortName}</h3>
                 <p className={styles.role}>{item.role}</p>
                 <p className={styles.period}>{item.period}</p>
+                <p className={styles.description}>{item.description}</p>
               </div>
               <details className={styles.contributions}>
                 <summary><h4>WHAT I DID</h4><span className={styles.toggle} aria-hidden="true" /></summary>
                 {item.name !== item.shortName && <p className={styles.fullName}>{item.name}</p>}
-                <p className={styles.description}>{item.description}</p>
                 {item.highlights && <ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}
                 <div><EditorialTags items={item.tags} /></div>
                 {item.link && <a className={`${pageStyles.button} ${styles.orgLink}`} href={item.link} target="_blank" rel="noreferrer">VIEW ORGANIZATION <span aria-hidden="true">↗</span></a>}
               </details>
             </article>
           ))}
+          </Carousel>
         </div>
         {highlights && <p className={styles.seeAll}><Link className={pageStyles.button} href="/experiences?tab=orgs" data-full-page>SEE ALL EXPERIENCES →</Link></p>}
       </section>
