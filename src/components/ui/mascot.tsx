@@ -96,6 +96,15 @@ export function Mascot({ className = "" }: { className?: string }) {
             <path className={`${styles.arm} ${styles.wave}`} d="M-13 124 V200 H13 V124 Z" />
           </g>
         </svg>
+        {/* Hangs over the ledge, past the bottom of the view box. */}
+        <g className={styles.tie}>
+          <g className={styles.tieSway}>
+            <path className={styles.yellow} d="M113 145 L127 145 L134 182 L120 196 L106 182 Z" />
+            <path className={styles.stripe} d="M112 159 L129 152 M109 174 L132 164 M111 187 L133 177" />
+            <path className={styles.yellow} d="M109 131 H131 L127 146 H113 Z" />
+          </g>
+          <path className={styles.collar} d="M112 131 H88 L97 149 Z M128 131 H152 L143 149 Z" />
+        </g>
         <Paw x={44} className={styles.tap} />
         <Paw x={196} className={styles.wave} />
       </svg>
