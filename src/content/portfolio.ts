@@ -176,10 +176,10 @@ export const workExperience = [
     current: false,
     highlights: [
       "Developed and maintained full-stack NexCRM features using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
-      "Tested the HRIS through manual and automated testing, using test cases and bug reports.",
+      "Tested the HRIS manually and with Playwright, using test cases and bug reports.",
       "Collaborated with the development team to debug, test, and improve application components.",
     ],
-    tags: ["PostgreSQL", "Express.js", "React", "Node.js", "TypeScript", "Quality Assurance"],
+    tags: ["PostgreSQL", "Express.js", "React", "Node.js", "TypeScript", "Playwright", "Manual Testing"],
   },
 ];
 

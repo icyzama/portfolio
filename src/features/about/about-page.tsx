@@ -58,6 +58,7 @@ const skillGroups = [
     skills: [
       { label: "Manual Testing", logo: "manual-testing", description: "Check features by hand using written test cases." },
       { label: "Bug Reports", logo: "bug-reports", description: "Document bugs clearly so developers can fix them." },
+      { label: "Playwright", logo: "playwright", description: "Automate browser tests for web apps." },
       { label: "Vitest", logo: "vitest", description: "Test React components and TypeScript code." },
       { label: "Pest", logo: "pest", description: "Test Laravel features and pages." },
       { label: "Testing Library", logo: "testinglibrary", description: "Test React pages the way people use them." },
