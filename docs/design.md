@@ -6,8 +6,8 @@ The portfolio's identity comes from the [original Figma design](https://www.figm
 
 - The `</> ICYZAMA` logo
 - All-caps headings with a yellow highlight, such as "SELECTED WORK."
-- The Home headline, "TURNING CONCEPTS INTO SOLUTIONS", and its grid
-- Black borders and hard shadows
+- The Home name masthead, the headline "TURNING CONCEPTS INTO SOLUTIONS", and the portrait on orange
+- Black borders, with hard shadows mainly on things people can click
 - Numbered labels, such as "01 / ABOUT"
 - Skill logos
 

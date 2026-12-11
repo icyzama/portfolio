@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { PreviewImage } from "@/components/ui/preview-image";
 import { EditorialHero, EditorialLink } from "@/components/ui/editorial";
 import { projects } from "@/content/portfolio";
 import styles from "@/components/ui/editorial.module.css";
 import { pageLabels } from "@/components/ui/page-label";
 import pageStyles from "@/components/ui/page-system.module.css";
 import { TitlePanel } from "@/components/ui/title-panel";
+import { ProjectCard } from "./project-card";
 import listStyles from "./projects.module.css";
 
 const categories = ["All", "Hackathon", "University Project", "Personal"];
@@ -59,38 +59,7 @@ export function ProjectsPage() {
             // The first project leads. A last project without a partner also goes wide, so no row has a gap.
             const wide = index === 0 || (visible.length % 2 === 0 && index === visible.length - 1);
             return (
-              <article className={`${listStyles.project} ${wide ? listStyles.wide : ""}`} key={project.slug}>
-                {project.preview && (
-                  <figure className={listStyles.preview}>
-                    <PreviewImage
-                      src={project.preview.src}
-                      alt={project.preview.alt}
-                      sizes={wide ? "(max-width: 900px) calc(100vw - 48px), 56vw" : "(max-width: 700px) calc(100vw - 48px), 46vw"}
-                      className={`${listStyles.previewImage} ${project.preview.cropTop ? listStyles.previewCropTop : ""}`}
-                      fill
-                    />
-                  </figure>
-                )}
-                <div className={listStyles.body}>
-                  <p className={listStyles.meta}>
-                    <span className={listStyles.number} aria-hidden="true">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
-                    <span>{project.year} / {project.category}</span>
-                    {project.status && <span className={listStyles.status}>{project.status}</span>}
-                  </p>
-                  <h2>{project.name}</h2>
-                  {project.recognition !== "Personal Project" && <p className={listStyles.recognition}>{project.recognition}</p>}
-                  <p className={listStyles.description}>{project.description}</p>
-                  <ul className={listStyles.tools} aria-label="Skills and tools">
-                    {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
-                  {(project.liveUrl || project.sourceUrl) && (
-                    <div className={listStyles.links}>
-                      {project.liveUrl && <a className={`${pageStyles.button} ${listStyles.live}`} href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Visit the live ${project.name} project`}>Live project <span aria-hidden="true">↗</span></a>}
-                      {project.sourceUrl && <a className={pageStyles.button} href={project.sourceUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}>View on GitHub <span aria-hidden="true">↗</span></a>}
-                    </div>
-                  )}
-                </div>
-              </article>
+              <ProjectCard key={project.slug} project={project} wide={wide} />
             );
           })}
         </div>
