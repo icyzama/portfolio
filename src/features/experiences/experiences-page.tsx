@@ -99,7 +99,6 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
           <h2 id="internship-title">LEARNING BY BUILDING.</h2>
           <p className={styles.sectionDescription}>Applying development, testing, and IT skills in professional teams.</p>
         </header>
-        <div className={styles.internshipGrid}>
         {workExperience.map((item) => (
           <article className={styles.internship} key={item.company}>
             <div className={styles.internshipMedia}>
@@ -119,7 +118,6 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
             </div>
           </article>
         ))}
-        </div>
       </section>
       </div>
     </div>

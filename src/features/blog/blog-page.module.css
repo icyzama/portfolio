@@ -14,7 +14,7 @@
 .eyebrow {
   margin-bottom: 9px;
   color: var(--text-muted, #4c4b46);
-  font-size: max(10px, var(--text-label, 0px));
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.1px;
   line-height: 1.5;
@@ -29,7 +29,7 @@
 .count {
   padding: 7px 10px;
   border-left: 3px solid var(--orange);
-  font-size: max(10px, var(--text-label, 0px));
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: .7px;
   white-space: nowrap;
@@ -65,7 +65,7 @@
 
 .category {
   color: var(--text-muted, #4c4b46);
-  font-size: max(10px, var(--text-label, 0px));
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: .6px;
   text-transform: uppercase;
@@ -90,7 +90,7 @@
 .suggestion > div > p:last-child {
   margin-top: 6px;
   color: var(--text-muted, #4c4b46);
-  font-size: max(12px, var(--text-label, 0px));
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -110,7 +110,7 @@
   background: var(--background);
   color: var(--foreground);
   font: inherit;
-  font-size: max(13px, var(--text-body, 0px));
+  font-size: 13px;
 }
 
 .form input::placeholder {
