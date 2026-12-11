@@ -104,7 +104,7 @@ const MESSAGES: MascotLine[] = [
   ["That’s my human!", "hop"],
   ["Nice glasses, right?", "sniff"],
   ["Hire Reynald, please!", "wave"],
-  ["I dressed up for you!", "dance"],
+  ["We both love ties!", "spin"],
 ];
 
 /** Home shows the bio and the skills as separate sections. The About page shows both. */

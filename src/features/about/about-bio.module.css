@@ -23,8 +23,8 @@
 .story { display: grid; gap: 12px; max-width: 660px; margin-bottom: 4px; }
 .story p { font-size: 14px; line-height: 1.7; color: var(--text-muted, #4c4b46); }
 
-/* Rade stands on the facts. */
-.copy > .mascot { position: absolute; right: 24px; bottom: -3px; width: clamp(160px, 13vw, 200px); }
+/* Rade peeks over the facts, with his tie between the second and third. */
+.copy > .mascot { --size: clamp(160px, 14vw, 230px); position: absolute; left: 50vw; bottom: calc(var(--size) * -.0685); width: var(--size); translate: -41% 0; }
 
 .portraitPanel { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: 32px 28px; background: var(--accent); }
 .portraitFrame {
@@ -63,11 +63,9 @@
 .expertiseItem > p { max-width: 340px; font-size: 12px; line-height: 1.65; color: var(--text-muted, #4c4b46); }
 @media (hover: hover) { .expertiseItem:hover { background: var(--surface-hover, #e9e5dc); } }
 
-/* There is no room beside the story, so he stands below it. */
-@media (max-width: 1359px) {
-  .copy > .mascot { position: relative; right: auto; bottom: auto; align-self: flex-end; width: 160px; margin: -62px 0 -49px; }
-}
 @media (max-width: 1000px) {
+  /* No room beside the button, so he goes below it. */
+  .copy > .mascot { --size: 162px; position: relative; left: auto; bottom: auto; align-self: center; margin: 34px 0 calc(-46px - var(--size) * .0685); translate: none; }
   .bio { grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts > div:nth-child(2) { border-right: 0; }
@@ -76,7 +74,8 @@
 @media (max-width: 700px) {
   .bio { grid-template-columns: minmax(0, 1fr); }
   .copy { border-right: 0; border-bottom: var(--rule); }
-  .copy > .mascot { width: 130px; }
+  /* Keeps the photo clear of the tie. */
+  .portraitPanel { padding-top: 64px; }
   .facts > div { padding: 18px 20px; }
   .expertise { grid-template-columns: 1fr; }
   .expertiseItem { border-right: 0; border-bottom: var(--rule); padding: 22px 24px; }

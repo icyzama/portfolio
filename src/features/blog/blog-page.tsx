@@ -12,7 +12,7 @@ import { TitlePanel } from "@/components/ui/title-panel";
 import styles from "./blog-page.module.css";
 
 const MESSAGES: MascotLine[] = [
-  ["Psst… stories soon!", "sniff"],
+  ["Psst… stories soon!", "peekaboo"],
   ["Suggest a topic below!", "wave"],
   ["I can spell “snack”!", "dance"],
   ["Do you like my beret?", "hop"],

@@ -84,9 +84,9 @@ function Arm({ x, className }: { x: number; className: string }) {
   );
 }
 
-function Paw({ x, y = 0, className }: { x: number; y?: number; className: string }) {
+function Paw({ x, className }: { x: number; className: string }) {
   return (
-    <g className={styles.paw} transform={`translate(${x} ${y})`}>
+    <g className={styles.paw} transform={`translate(${x} 0)`}>
       <g className={className}>
         <path d="M22 141 V130 C22 118 12 113 0 113 C-12 113 -22 118 -22 130 V141 a5.5 6.5 0 0 0 11 0 a5.5 6.5 0 0 0 11 0 a5.5 6.5 0 0 0 11 0 a5.5 6.5 0 0 0 11 0 Z" />
         <path d="M-11 141 V133 M0 141 V133 M11 141 V133" />
@@ -95,15 +95,16 @@ function Paw({ x, y = 0, className }: { x: number; y?: number; className: string
   );
 }
 
-function Peeking() {
+function Peeking({ outfit }: { outfit?: Outfit }) {
   return (
     <>
       {/* Nested so its own edge hides everything below the ledge, at y = 132. */}
-      <svg width="292" height="132">
+      <svg y="-40" width="292" height="172" viewBox="0 -40 292 172">
         <Tail />
         <g className={styles.head}>
           <g className={styles.idle}>
             <Face />
+            {outfit && OUTFITS[outfit]}
           </g>
         </g>
         <Arm x={44} className={styles.left} />
@@ -130,47 +131,7 @@ function Tie() {
   );
 }
 
-/** An arm hanging at his left side, mirrored for the right. */
-function FullArm({ className }: { className: string }) {
-  return (
-    <g className={className}>
-      <path className={styles.armEdge} d="M72 164 C58 174 52 186 50 198" />
-      <path className={styles.armFur} d="M72 164 C58 174 52 186 50 198" />
-      <Paw x={50} y={76} className="" />
-    </g>
-  );
-}
-
-/** The whole raccoon, standing on the edge below him. */
-function FullBody({ outfit }: { outfit: Outfit }) {
-  return (
-    <g className={styles.whole}>
-      <g transform="translate(-14 90)"><Tail /></g>
-      <path className={styles.fur} d="M78 136 C42 156 30 196 40 228 C46 246 66 250 120 250 C174 250 194 246 200 228 C210 196 198 156 162 136 Z" />
-      <ellipse className={styles.white} cx="120" cy="206" rx="54" ry="42" />
-      <Foot x={78} />
-      <Foot x={162} />
-      <g transform="translate(0 18)"><Tie /></g>
-      <FullArm className={styles.fullLeft} />
-      <g transform="translate(240 0) scale(-1 1)"><FullArm className={styles.fullRight} /></g>
-      <g className={styles.glance}>
-        <Face />
-        {OUTFITS[outfit]}
-      </g>
-    </g>
-  );
-}
-
-function Foot({ x }: { x: number }) {
-  return (
-    <g className={styles.foot} transform={`translate(${x} 244)`}>
-      <ellipse rx="33" ry="15" />
-      <path d="M-11 12 V4 M3 13 V5 M16 11 V4" />
-    </g>
-  );
-}
-
-/** The site's mascot: a raccoon whose eyes follow the cursor. He peeks over the edge below him, or stands on it when dressed up. Decorative only. */
+/** The site's mascot: a raccoon whose eyes follow the cursor. He peeks over the edge below him. Decorative only. */
 export function Mascot({ className = "", messages = GREETINGS, outfit }: { className?: string; outfit?: Outfit; messages?: readonly MascotLine[] }) {
   const svg = useRef<SVGSVGElement>(null);
   // Each visit moves to the next message, so the first one shows the first.
@@ -204,8 +165,8 @@ export function Mascot({ className = "", messages = GREETINGS, outfit }: { class
       onPointerEnter={() => setMessage((index) => (index + 1) % messages.length)}
     >
       <span className={styles.bubble}>{text}</span>
-      <svg ref={svg} viewBox={outfit ? "0 -16 292 278" : "0 0 292 152"}>
-        {outfit ? <FullBody outfit={outfit} /> : <Peeking />}
+      <svg ref={svg} viewBox="0 0 292 152">
+        <Peeking outfit={outfit} />
       </svg>
     </div>
   );
