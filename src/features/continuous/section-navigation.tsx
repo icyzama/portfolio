@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const sections = ["about", "projects", "experiences", "skills", "contact"];
+const sections = ["about", "experiences", "skills", "projects", "contact"];
 const experienceTabs: Record<string, string> = {
   orgs: "organizations-title",
   internships: "internship-title",

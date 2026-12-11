@@ -14,9 +14,9 @@ export function ContinuousPage() {
       <ScrollFocus />
       <div id="home" data-section><HomePage /></div>
       <div id="about" data-section><AboutPage part="bio" /></div>
-      <div id="projects" data-section><ProjectsPage featured={3} /></div>
       <div id="experiences" data-section><ExperiencesPage highlights /></div>
       <div id="skills" data-section><AboutPage part="skills" /></div>
+      <div id="projects" data-section><ProjectsPage featured={3} /></div>
       <div id="contact" data-section><ContactPage /></div>
     </div>
   );

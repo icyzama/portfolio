@@ -2,8 +2,8 @@ import styles from "./page-label.module.css";
 
 export const pageLabels = {
   about: "01 / ABOUT",
-  projects: "02 / PROJECTS",
-  experiences: "03 / EXPERIENCES",
+  experiences: "02 / EXPERIENCES",
+  projects: "03 / PROJECTS",
   contact: "04 / CONTACT",
   services: "05 / SERVICES",
   blog: "06 / BLOG",
