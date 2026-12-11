@@ -12,24 +12,55 @@ import { SkillGroup } from "./skill-group";
 
 const skillGroups = [
   {
-    label: "Frontend & Design",
+    label: "Frontend",
     skills: [
       { label: "React.js", logo: "react", description: "Build interactive interfaces with reusable components." },
+      { label: "Next.js", logo: "nextdotjs", description: "Build full-stack React apps with pages and API routes." },
+      { label: "Inertia.js", logo: "inertia", description: "Connect React pages to a Laravel backend." },
+      { label: "Flutter", logo: "flutter", description: "Build mobile app screens and class projects with Dart." },
       { label: "HTML5", logo: "html5", description: "Structure web pages with semantic, accessible markup." },
       { label: "CSS3", logo: "css", description: "Style responsive layouts, typography, and animations." },
       { label: "SCSS", logo: "sass", description: "Organize styles with variables, nesting, and reusable mixins." },
       { label: "Tailwind CSS", logo: "tailwindcss", description: "Create responsive interfaces with utility classes." },
-      { label: "Figma", logo: "figma", description: "Design interfaces and prototype user flows." },
     ],
   },
   {
-    label: "Backend & AI",
+    label: "Backend",
     skills: [
-      { label: "OpenAI API", logo: "openai", description: "Add AI features with structured, predictable responses." },
       { label: "Node.js", logo: "nodedotjs", description: "Run JavaScript on the server for backend applications." },
       { label: "Express.js", logo: "express", description: "Build web APIs with routing and middleware." },
-      { label: "Resend", logo: "resend", description: "Send emails from web apps through an API." },
       { label: "Laravel", logo: "laravel", description: "Build PHP applications with routing and controllers." },
+      { label: "Zod", logo: "zod", description: "Validate form data and AI responses." },
+      { label: "Resend", logo: "resend", description: "Send emails from web apps through an API." },
+    ],
+  },
+  {
+    label: "AI",
+    skills: [
+      { label: "OpenAI API", logo: "openai", description: "Add AI features with structured, predictable responses." },
+      { label: "Claude Code", logo: "claude", description: "Build with an AI coding agent using project rules and reusable skills." },
+    ],
+  },
+  {
+    label: "Cloud & DevOps",
+    skills: [
+      { label: "Docker", logo: "docker", description: "Run apps and databases in containers for local development." },
+      { label: "Railway", logo: "railway", description: "Work with web apps and databases hosted in the cloud." },
+      { label: "Vercel", logo: "vercel", description: "Deploy websites from GitHub." },
+      { label: "GitHub Actions", logo: "githubactions", description: "Run automated checks on every pull request." },
+      { label: "Amazon EC2", logo: "amazon-ec2", description: "Run applications on configurable cloud servers." },
+      { label: "Amazon S3", logo: "amazon-s3", description: "Store files and assets in cloud object storage." },
+      { label: "Amazon DynamoDB", logo: "amazon-dynamodb", description: "Store key-value and document data in a managed database." },
+    ],
+  },
+  {
+    label: "QA & Testing",
+    skills: [
+      { label: "Manual Testing", logo: "manual-testing", description: "Check features by hand using written test cases." },
+      { label: "Bug Reports", logo: "bug-reports", description: "Document bugs clearly so developers can fix them." },
+      { label: "Vitest", logo: "vitest", description: "Test React components and TypeScript code." },
+      { label: "Pest", logo: "pest", description: "Test Laravel features and pages." },
+      { label: "Testing Library", logo: "testinglibrary", description: "Test React pages the way people use them." },
     ],
   },
   {
@@ -42,23 +73,22 @@ const skillGroups = [
     ],
   },
   {
-    label: "Cloud & DevOps",
-    skills: [
-      { label: "Docker", logo: "docker", description: "Run apps and databases in containers for local development." },
-      { label: "Railway", logo: "railway", description: "Work with web apps and databases hosted in the cloud." },
-      { label: "GitHub Actions", logo: "githubactions", description: "Run automated checks on every pull request." },
-      { label: "Amazon EC2", logo: "amazon-ec2", description: "Run applications on configurable cloud servers." },
-      { label: "Amazon S3", logo: "amazon-s3", description: "Store files and assets in cloud object storage." },
-      { label: "Amazon DynamoDB", logo: "amazon-dynamodb", description: "Store key-value and document data in a managed database." },
-    ],
-  },
-  {
     label: "Languages",
     skills: [
       { label: "JavaScript", logo: "javascript", description: "Add application logic and interactive web behavior." },
       { label: "TypeScript", logo: "typescript", description: "Add static types to JavaScript for clearer, safer code." },
+      { label: "PHP", logo: "php", description: "Write server-side logic for Laravel apps." },
       { label: "Dart", logo: "dart", description: "Write application logic for mobile and web interfaces." },
       { label: "Python", logo: "python", description: "Write scripts for automation and data processing." },
+    ],
+  },
+  {
+    label: "Design",
+    skills: [
+      { label: "Figma", logo: "figma", description: "Design interfaces and prototype user flows." },
+      { label: "Adobe Photoshop", logo: "adobephotoshop", description: "Edit images and create visual assets." },
+      { label: "Canva", logo: "canva", description: "Create graphics, presentations, and visual content." },
+      { label: "CapCut", logo: "capcut", description: "Edit videos with captions, transitions, and effects." },
     ],
   },
   {
@@ -66,9 +96,7 @@ const skillGroups = [
     skills: [
       { label: "Git", logo: "git", description: "Track code changes and manage development branches." },
       { label: "GitHub", logo: "github", description: "Host repositories and collaborate through pull requests." },
-      { label: "Adobe Photoshop", logo: "adobephotoshop", description: "Edit images and create visual assets." },
-      { label: "Canva", logo: "canva", description: "Create graphics, presentations, and visual content." },
-      { label: "CapCut", logo: "capcut", description: "Edit videos with captions, transitions, and effects." },
+      { label: "Vite", logo: "vite", description: "Run and bundle frontend code quickly." },
     ],
   },
 ];
