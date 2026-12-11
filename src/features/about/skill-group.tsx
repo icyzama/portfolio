@@ -47,8 +47,10 @@ export function SkillGroup({ group, index }: {
     const top = below + bounds.height <= window.innerHeight - 16
       ? below
       : Math.max(16, anchor.top - bounds.height - 10);
-    popup.style.left = `${left}px`;
-    popup.style.top = `${top}px`;
+    // Measurements include the page zoom, but styles are zoomed again when applied.
+    const zoom = popup.currentCSSZoom ?? 1;
+    popup.style.left = `${left / zoom}px`;
+    popup.style.top = `${top / zoom}px`;
   }, [active]);
 
   useEffect(() => {

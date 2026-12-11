@@ -28,7 +28,7 @@ Contact emails repeat these colors inline in `src/features/contact/contact-email
 ## Type and layout
 
 - Archivo Black for headings and buttons, DM Sans for everything else.
-- Page introductions fill the first screen.
+- From tablets up, every page is scaled to 75%. Page introductions stay compact.
 - Scrolling snaps gently to sections.
 
 ## Copy

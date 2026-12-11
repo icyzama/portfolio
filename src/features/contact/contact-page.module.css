@@ -10,7 +10,7 @@
 
 .eyebrow {
   color: var(--text-muted, #4c4b46);
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 800;
   line-height: 1.5;
   letter-spacing: 1.1px;
@@ -47,7 +47,7 @@
 
 .surface :global(.contact-links) strong {
   font-family: var(--font-dm-sans), Arial, sans-serif;
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   font-weight: 800;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -71,7 +71,7 @@
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-dm-sans), Arial, sans-serif;
-  font-size: 14px;
+  font-size: max(14px, var(--text-body, 0px));
 }
 
 .surface :global(.contact-form) input::placeholder,
@@ -108,7 +108,7 @@
 
 .surface :global(.contact-aside) > p {
   max-width: 32ch;
-  font-size: 14px;
+  font-size: max(14px, var(--text-body, 0px));
   line-height: 1.65;
 }
 

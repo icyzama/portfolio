@@ -1,10 +1,3 @@
-/* Title panels fill the screen on their own pages. Here they introduce a section. */
-.page section[aria-label$="introduction"] {
-  height: auto;
-  min-height: 0;
-  padding-bottom: 0;
-}
-
 /* ScrollFocus settles on sections instead, so browser snapping is off. */
 html:has(.page > [data-section]) { scroll-snap-type: none; }
 .page > [data-section] + [data-section] { border-top: 2.667px solid var(--foreground); }

@@ -30,7 +30,7 @@
   letter-spacing: -.04em;
   white-space: normal;
 }
-.dialog p { font-size: 14px; line-height: 1.8; color: var(--text-muted, #4c4b46); }
+.dialog p { font-size: max(14px, var(--text-body, 0px)); line-height: 1.8; color: var(--text-muted, #4c4b46); }
 .email { color: var(--foreground); overflow-wrap: anywhere; }
 .dialog button { width: 100%; min-height: 48px; margin-top: 26px; }
 .dialog button:focus-visible { outline-color: var(--foreground); }

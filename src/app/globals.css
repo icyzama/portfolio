@@ -203,7 +203,7 @@ select:focus {
   background: var(--background);
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 700;
   line-height: 15px;
   letter-spacing: 3px;
@@ -218,7 +218,7 @@ select:focus {
   gap: 8px;
   border: var(--rule);
   padding: 10px 20px;
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   line-height: 16.5px;
   letter-spacing: 1.1px;
   min-height: 42px;
@@ -251,7 +251,7 @@ select:focus {
 .tags li {
   border: 1.778px solid rgba(0, 0, 0, 0.2);
   padding: 4px 12px;
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
@@ -274,7 +274,7 @@ select:focus {
   display: flex;
   align-items: center;
   padding: 0 20px;
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   line-height: 19.5px;
   letter-spacing: -.325px;
   border-right: var(--rule);
@@ -294,7 +294,7 @@ select:focus {
   gap: 6px;
   border-right: 1.778px solid var(--foreground);
   padding: 0 20px;
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   line-height: 16.5px;
   font-weight: 700;
   text-transform: uppercase;
@@ -309,7 +309,7 @@ select:focus {
   color: var(--foreground);
 }
 .chevron {
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
 }
 .header-contact {
   margin-left: auto;
@@ -321,7 +321,7 @@ select:focus {
   padding: 0 28px;
   border-left: var(--rule);
   font-family: var(--font-archivo-black);
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   line-height: 19.5px;
   letter-spacing: -.325px;
   white-space: nowrap;
@@ -343,7 +343,7 @@ select:focus {
 .nav-dropdown a {
   display: block;
   padding: 14px 20px;
-  font-size: 12px;
+  font-size: max(12px, var(--text-label, 0px));
   font-weight: 700;
 }
 .nav-dropdown a:hover {
@@ -364,10 +364,10 @@ select:focus {
   padding: 14px 32px;
 }
 .footer-brand {
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
 }
 .site-footer p {
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   color: rgba(255, 255, 255, 0.3);
 }
 .social-links {
@@ -405,7 +405,7 @@ select:focus {
 .home-masthead .eyebrow {
   justify-self: start;
   letter-spacing: 2.5px;
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   color: rgba(0, 0, 0, .62);
 }
 .home-brand-note {
@@ -433,13 +433,13 @@ select:focus {
   gap: 2px;
 }
 .home-brand-copy strong {
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   line-height: 1.2;
   letter-spacing: .7px;
 }
 .home-brand-copy small {
   color: rgba(0, 0, 0, .58);
-  font-size: 8px;
+  font-size: max(8px, var(--text-label, 0px));
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: .55px;
@@ -452,7 +452,7 @@ select:focus {
   align-items: center;
   justify-content: center;
   color: #ffffff80;
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   letter-spacing: 2.7px;
   text-transform: uppercase;
   font-weight: 700;
@@ -513,7 +513,7 @@ select:focus {
   display: flex;
   gap: 16px;
   align-items: center;
-  font-size: 12px;
+  font-size: max(12px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: .3px;
   color: rgba(0,0,0,.62);
@@ -586,13 +586,13 @@ select:focus {
 .home-navigation strong {
   display: block;
   font-family: var(--font-archivo-black);
-  font-size: 14px;
+  font-size: max(14px, var(--text-body, 0px));
   line-height: 17.5px;
   text-transform: uppercase;
 }
 .home-navigation small {
   display: block;
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   line-height: 13.5px;
   font-weight: 700;
   letter-spacing: .9px;
@@ -621,21 +621,21 @@ select:focus {
 }
 .home-about h2 {
   font-family: var(--font-archivo-black);
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   font-weight: 400;
   line-height: 16.5px;
   letter-spacing: 1.1px;
   color: #fff;
 }
 .home-about p {
-  font-size:14px; font-weight:500; line-height:22.75px; color:#fff; margin:0; max-width:390px;
+  font-size:max(14px, var(--text-body, 0px)); font-weight:500; line-height:22.75px; color:#fff; margin:0; max-width:390px;
 }
 .home-about .action {
   font-family: var(--font-archivo-black);
   font-weight: 400;
   line-height: 15px;
   box-shadow: 3px 3px 0 var(--foreground);
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   letter-spacing: 1px;
   border: var(--rule);
   background: var(--accent);
@@ -677,7 +677,7 @@ select:focus {
   transform: translateY(-2px) scale(1.04);
 }
 .home-stats span {
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   font-weight: 700;
   line-height: 13.75px;
   letter-spacing: .275px;
@@ -731,7 +731,7 @@ select:focus {
   padding: 12px 20px;
   font-family: var(--font-dm-sans);
   font-weight: 900;
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   letter-spacing: 1px;
   flex-shrink: 0;
 }
@@ -759,7 +759,7 @@ select:focus {
   align-items: center;
   align-self: stretch;
   padding: 0 8px;
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: .275px;
   line-height: 1;
@@ -805,7 +805,7 @@ select:focus {
 }
 .page-hero-accent > span {
   font-family: var(--font-archivo-black);
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   letter-spacing: 1.1px;
   text-transform: uppercase;
   text-align: center;
@@ -855,7 +855,7 @@ select:focus {
   align-items: center;
   gap: 12px;
   font-family: var(--font-archivo-black);
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -914,7 +914,7 @@ select:focus {
   background: var(--accent);
   padding: 4px 12px;
   border: var(--rule);
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   line-height: 16.5px;
   letter-spacing: 1.1px;
   width: 207.778px;
@@ -953,20 +953,20 @@ select:focus {
   transform: translateY(-3px);
 }
 .about-pillars article > span {
-  font-size: 8px;
+  font-size: max(8px, var(--text-label, 0px));
   font-weight: 900;
   letter-spacing: 1px;
   color: rgba(0, 0, 0, .5);
 }
 .about-pillars article strong {
   font-family: var(--font-archivo-black);
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   line-height: 1.25;
   text-transform: uppercase;
 }
 .about-pillars article p {
   margin: 0;
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   line-height: 1.5;
   color: rgba(0, 0, 0, .68);
 }
@@ -977,7 +977,7 @@ select:focus {
 }
 .about-focus .eyebrow {
   margin-bottom: 8px;
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   font-weight: 900;
   letter-spacing: 1.3px;
 }
@@ -992,7 +992,7 @@ select:focus {
   padding: 5px 8px;
   border: var(--rule);
   background: var(--accent);
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: .3px;
   text-transform: uppercase;
@@ -1014,7 +1014,7 @@ select:focus {
 }
 .portrait-location {
   width: 200px;
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   font-weight: 900;
   letter-spacing: 1.2px;
 }
@@ -1041,13 +1041,13 @@ select:focus {
   gap: 3px;
 }
 .portrait-role small {
-  font-size: 8px;
+  font-size: max(8px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: .8px;
   opacity: .6;
 }
 .portrait-role strong {
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   line-height: 1.2;
 }
 .portrait {
@@ -1084,7 +1084,7 @@ select:focus {
   display: flex;
   align-items: center;
   margin-bottom: 18px;
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   letter-spacing: .8px;
   text-transform: uppercase;
 }
@@ -1111,7 +1111,7 @@ select:focus {
   border: var(--rule);
   background: var(--background);
   box-shadow: 2px 2px 0 var(--foreground);
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   letter-spacing: .25px;
   line-height: 1.2;
   text-transform: none;
@@ -1174,7 +1174,7 @@ select:focus {
   background: transparent;
   padding: 16px 24px;
   font-family: var(--font-archivo-black);
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   line-height: 16.5px;
   letter-spacing: 1.1px;
   text-transform: uppercase;
@@ -1250,14 +1250,14 @@ select:focus {
   line-height: 1.5;
 }
 .organization-copy .role {
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: 1px;
   color: rgba(0, 0, 0, 0.35);
   margin-top: 4px;
 }
 .organization-copy > p:not(.role) {
-  font-size:13px; color:rgba(0,0,0,.5); line-height:21.125px; margin:12px 0 16px;
+  font-size:max(13px, var(--text-body, 0px)); color:rgba(0,0,0,.5); line-height:21.125px; margin:12px 0 16px;
 }
 .org-highlights {
   display: grid;
@@ -1265,12 +1265,12 @@ select:focus {
   margin: 0 0 18px;
   padding-left: 18px;
   color: rgba(0, 0, 0, .68);
-  font-size: 12px;
+  font-size: max(12px, var(--text-label, 0px));
   line-height: 1.55;
 }
 .organization-copy .tags li {
   border: var(--rule);
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   letter-spacing: 0.25px;
 }
 .carousel-dots {
@@ -1313,14 +1313,14 @@ select:focus {
 }
 .organization-list strong {
   font-family: var(--font-archivo-black);
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   font-weight: 400;
   line-height: 19.5px;
   display: block;
   text-transform: uppercase;
 }
 .organization-list small {
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: 1px;
   line-height: 15px;
@@ -1350,7 +1350,7 @@ select:focus {
 .experience-placeholder > .role {
   margin: -8px 0 20px;
   color: rgba(0, 0, 0, .48);
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: .5px;
 }
@@ -1360,7 +1360,7 @@ select:focus {
   max-width: 720px;
   padding-left: 20px;
   color: rgba(0, 0, 0, .65);
-  font-size: 14px;
+  font-size: max(14px, var(--text-body, 0px));
   line-height: 1.6;
 }
 .experience-project {
@@ -1402,7 +1402,7 @@ select:focus {
   max-width: 100%;
   padding: 4px 12px;
   background: rgba(0,0,0,.08);
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   line-height: 15px;
   font-weight: 700;
   letter-spacing: .25px;
@@ -1412,7 +1412,7 @@ select:focus {
   font-size:26px; line-height:32.5px; text-transform:uppercase; margin-bottom:12px;
 }
 .project-copy > p:not(.recognition) {
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   line-height: 21.125px;
   max-width: 576px;
   opacity: 0.6;
@@ -1421,7 +1421,7 @@ select:focus {
   margin-top:20px;
 }
 .project-copy .tags li {
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   line-height: 15px;
   letter-spacing: .25px;
   text-transform: none;
@@ -1435,20 +1435,20 @@ select:focus {
   display:flex; flex-direction:column; align-items:flex-start; gap:4px;
 }
 .project-meta > div > span {
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   letter-spacing: 2.25px;
   font-weight: 700;
   opacity: 0.35;
 }
 .project-meta strong {
   font-family: var(--font-archivo-black);
-  font-size: 14px;
+  font-size: max(14px, var(--text-body, 0px));
   line-height: 21px;
   font-weight: 400;
   text-transform: uppercase;
 }
 .project-meta .action {
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   line-height: 15px;
   letter-spacing: 1px;
   box-shadow: none;
@@ -1482,7 +1482,7 @@ select:focus {
   margin: 20px 0;
 }
 .project-dialog > p:not(.eyebrow) {
-  font-size: 14px;
+  font-size: max(14px, var(--text-body, 0px));
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -1494,7 +1494,7 @@ select:focus {
 }
 .dialog-close {
   float: right;
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   padding: 8px 12px;
   box-shadow: none;
   margin: 0 0 20px 20px;
@@ -1515,11 +1515,11 @@ select:focus {
   font-size:48px; line-height:.9; margin:0;
 }
 .blog-feature p:not(.eyebrow) {
-  font-size:14px; line-height:22.75px; max-width:512px; color:rgba(255,255,255,.92);
+  font-size:max(14px, var(--text-body, 0px)); line-height:22.75px; max-width:512px; color:rgba(255,255,255,.92);
 }
 .blog-feature .action {
   margin-top: 0;
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   color: var(--primary);
   background: white;
   border: 3px solid white;
@@ -1538,7 +1538,7 @@ select:focus {
   font-family:var(--font-archivo-black); font-size:80px; line-height:1; opacity:.12;
 }
 .blog-date span {
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: 2px;
   opacity: 0.5;
@@ -1561,7 +1561,7 @@ select:focus {
   align-self: end;
   justify-self: start;
   margin: 24px 32px 4px;
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   font-weight: 900;
   letter-spacing: .9px;
   text-transform: uppercase;
@@ -1578,7 +1578,7 @@ select:focus {
   grid-row: 1/3;
   padding: 24px;
   align-self: center;
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: 1px;
   opacity: 0.3;
@@ -1609,7 +1609,7 @@ select:focus {
   line-height: 1.5;
 }
 .blog-bottom p {
-  font-size: 12px;
+  font-size: max(12px, var(--text-label, 0px));
   color: rgba(255, 255, 255, 0.4);
   margin-top: 4px;
 }
@@ -1627,7 +1627,7 @@ select:focus {
   border: var(--rule);
   background: var(--background);
   color: var(--foreground);
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
 }
 .blog-contact-form .action {
   box-shadow: none;
@@ -1648,7 +1648,7 @@ select:focus {
   display: flex;
   align-items: center;
   gap: 24px;
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: 3.3px;
 }
@@ -1664,7 +1664,7 @@ select:focus {
   color: var(--accent);
   background: none;
   box-shadow: none;
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   min-height: 34px;
   padding: 8px 16px;
   flex-shrink: 0;
@@ -1683,7 +1683,7 @@ select:focus {
   font-size:22px; line-height:33px; text-transform:uppercase; color:#000;
 }
 .service-row p {
-  font-size:13px; line-height:21.125px; color:rgba(0,0,0,.6); margin:12px 0 20px; max-width:512px;
+  font-size:max(13px, var(--text-body, 0px)); line-height:21.125px; color:rgba(0,0,0,.6); margin:12px 0 20px; max-width:512px;
 }
 .service-status {
   display: flex;
@@ -1696,7 +1696,7 @@ select:focus {
 .service-status > span {
   font-family: var(--font-dm-sans);
   font-weight: 900;
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   line-height: 15px;
   letter-spacing: 1px;
   padding: 6px 14px;
@@ -1705,7 +1705,7 @@ select:focus {
 }
 .service-status .action {
   font-family: var(--font-dm-sans);
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 700;
   border: 0;
   box-shadow: none;
@@ -1755,12 +1755,12 @@ select:focus {
   flex-shrink: 0;
 }
 .text-icon {
-  font-size: 14px;
+  font-size: max(14px, var(--text-body, 0px));
   font-weight: 900;
 }
 .contact-links small {
   display: block;
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 800;
   letter-spacing: 1px;
   color: #4c4b46;
@@ -1769,7 +1769,7 @@ select:focus {
   display: block;
   font-family: var(--font-archivo-black);
   font-weight: 400;
-  font-size: 14px;
+  font-size: max(14px, var(--text-body, 0px));
   line-height: 21px;
   padding-top: 2px;
   overflow-wrap: anywhere;
@@ -1815,7 +1815,7 @@ select:focus {
   border: 3px solid var(--foreground);
   padding: 12px 16px;
   background: white;
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   border-radius: 0;
   line-height: 19.5px;
 }
@@ -1830,7 +1830,7 @@ select:focus {
   border: 3px solid var(--foreground);
   border-radius: 0;
   background: white;
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   line-height: 19.5px;
 }
 .contact-form select:invalid { color: rgba(0, 0, 0, 0.5); }
@@ -1845,18 +1845,18 @@ select:focus {
 }
 .contact-form > .action {
   padding: 16px;
-  font-size: 12px;
+  font-size: max(12px, var(--text-label, 0px));
   line-height: 18px;
   letter-spacing: 1.2px;
   min-height: 56px;
   box-shadow: 5px 5px 0 var(--foreground);
 }
 .form-note {
-  font-size: 11px;
+  font-size: max(11px, var(--text-label, 0px));
   color: rgba(0, 0, 0, 0.5);
 }
 .form-status {
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   line-height: 1.5;
 }
 .form-status:empty {
@@ -1883,7 +1883,7 @@ select:focus {
   line-height: 0.88;
 }
 .contact-aside > p {
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   line-height: 21.125px;
   color: rgba(255, 255, 255, .82);
 }
@@ -1893,7 +1893,7 @@ select:focus {
 }
 .response-note .eyebrow {
   color: rgba(255, 255, 255, .72);
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   letter-spacing: 2.7px;
 }
 .response-note > span {
@@ -1903,7 +1903,7 @@ select:focus {
   gap: 12px;
   align-items: center;
   margin-top: 12px;
-  font-size: 12px;
+  font-size: max(12px, var(--text-label, 0px));
   font-weight: 700;
   color: rgba(255, 255, 255, 0.6);
 }
@@ -1980,7 +1980,7 @@ body {
 }
 .organization-list > h2 {
   font-family: var(--font-dm-sans);
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -2004,7 +2004,7 @@ body {
   margin-left: auto;
   padding: 0 24px;
   border-left: 2px solid var(--foreground);
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -2065,7 +2065,7 @@ body {
 .blog-feature-label > strong {
   background: white;
   color: var(--primary);
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   font-weight: 900;
   letter-spacing: .9px;
   text-transform: uppercase;
@@ -2073,7 +2073,7 @@ body {
   line-height: 13.5px;
 }
 .blog-feature-label > span, .blog-feature-actions > span {
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   font-weight: 700;
   letter-spacing: 1px;
   opacity: .4;
@@ -2096,7 +2096,7 @@ body {
   color: white;
 }
 .post-category > small {
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   line-height: 15px;
   letter-spacing: 0;
   font-weight: 700;
@@ -2130,7 +2130,7 @@ body {
   gap: 8px;
 }
 .service-row .tags li {
-  font-size: 10px;
+  font-size: max(10px, var(--text-label, 0px));
   line-height: 15px;
   letter-spacing: .25px;
   text-transform: none;
@@ -2141,7 +2141,7 @@ body {
 .services-bottom .action {
   padding: 16px 32px;
   min-height: 58px;
-  font-size: 13px;
+  font-size: max(13px, var(--text-body, 0px));
   line-height: 19.5px;
   letter-spacing: 1.3px;
 }
@@ -2236,7 +2236,7 @@ body {
   background: transparent;
   border: 2px solid #0003;
   padding: 2px 10px;
-  font-size: 9px;
+  font-size: max(9px, var(--text-label, 0px));
   color: #0006;
 }
 .project-meta {
@@ -2334,7 +2334,7 @@ body {
     gap: 12px;
   }
   .contact-links strong {
-    font-size: 12px;
+    font-size: max(12px, var(--text-label, 0px));
   }
   .blog-bottom {
     padding: 40px;
@@ -2365,12 +2365,12 @@ body {
     border-left: 1.778px solid var(--foreground);
     padding: 0 20px;
     font-family: var(--font-archivo-black);
-    font-size: 11px;
+    font-size: max(11px, var(--text-label, 0px));
     letter-spacing: 1px;
   }
   .header-contact {
     height: 52px;
-    font-size: 11px;
+    font-size: max(11px, var(--text-label, 0px));
     padding: 0 20px;
   }
   .main-nav {
@@ -2488,7 +2488,7 @@ body {
     padding: 24px;
   }
   .feature-heading h2 {
-    font-size: 14px;
+    font-size: max(14px, var(--text-body, 0px));
   }
   .project-row {
     grid-template-columns: 64px minmax(0, 1fr) 200px;
@@ -2500,7 +2500,7 @@ body {
     padding: 24px;
   }
   .project-meta strong {
-    font-size: 12px;
+    font-size: max(12px, var(--text-label, 0px));
   }
   .project-meta > div {
     flex-wrap: wrap;
@@ -2528,7 +2528,7 @@ body {
     padding: 16px;
   }
   .service-status > span {
-    font-size: 10px;
+    font-size: max(10px, var(--text-label, 0px));
   }
   .contact-links {
     grid-template-columns: 1fr;
@@ -2554,16 +2554,16 @@ body {
 }
 @media (max-width: 600px) {
   .brand {
-    font-size: 11px;
+    font-size: max(11px, var(--text-label, 0px));
     padding: 0 12px;
   }
   .header-contact {
     padding: 0 12px;
-    font-size: 10px;
+    font-size: max(10px, var(--text-label, 0px));
   }
   .menu-toggle {
     padding: 0 12px;
-    font-size: 10px;
+    font-size: max(10px, var(--text-label, 0px));
   }
   .home-masthead {
     padding: 20px 16px;
@@ -2575,7 +2575,7 @@ body {
     text-align: left;
   }
   .home-masthead .eyebrow {
-    font-size: 8px;
+    font-size: max(8px, var(--text-label, 0px));
     letter-spacing: 1.2px;
   }
   .home-brand-note {
@@ -2583,14 +2583,14 @@ body {
     gap: 7px;
   }
   .home-brand-copy strong {
-    font-size: 8px;
+    font-size: max(8px, var(--text-label, 0px));
   }
   .home-brand-copy small {
-    font-size: 7px;
+    font-size: max(7px, var(--text-label, 0px));
   }
   .edition-strip {
     gap: 12px;
-    font-size: 8px;
+    font-size: max(8px, var(--text-label, 0px));
     letter-spacing: 1px;
     flex-wrap: wrap;
     padding: 10px 12px;
@@ -2611,7 +2611,7 @@ body {
     margin-top: 24px;
   }
   .home-intro .eyebrow {
-    font-size: 9px;
+    font-size: max(9px, var(--text-label, 0px));
     letter-spacing: 2px;
   }
   .home-navigation {
@@ -2627,10 +2627,10 @@ body {
     border-right: var(--rule);
   }
   .home-navigation strong {
-    font-size: 14px;
+    font-size: max(14px, var(--text-body, 0px));
   }
   .home-navigation small {
-    font-size: 8px;
+    font-size: max(8px, var(--text-label, 0px));
     letter-spacing: 0.3px;
   }
   .home-nav-arrow {
@@ -2666,10 +2666,10 @@ body {
   .site-footer p {
     order: 3;
     width: 100%;
-    font-size: 10px;
+    font-size: max(10px, var(--text-label, 0px));
   }
   .footer-brand {
-    font-size: 11px;
+    font-size: max(11px, var(--text-label, 0px));
   }
   .page-hero {
     grid-template-columns: minmax(0, 1fr) 48px;
@@ -2686,7 +2686,7 @@ body {
   }
   .page-hero-accent > span {
     writing-mode: vertical-rl;
-    font-size: 9px;
+    font-size: max(9px, var(--text-label, 0px));
   }
   .page-hero-accent.tone-yellow:has(> span)::before {
     font-size: 60px;
@@ -2714,7 +2714,7 @@ body {
     left: 24px;
     bottom: 14px;
     gap: 8px;
-    font-size: 8px;
+    font-size: max(8px, var(--text-label, 0px));
     letter-spacing: .7px;
   }
   .about-scroll-cue span {
@@ -2746,7 +2746,7 @@ body {
     gap: 16px;
   }
   .about-actions .action {
-    font-size: 10px;
+    font-size: max(10px, var(--text-label, 0px));
     padding: 10px 14px;
   }
   .portrait-panel {
@@ -2771,7 +2771,7 @@ body {
   }
   .filter-bar button {
     padding: 16px;
-    font-size: 10px;
+    font-size: max(10px, var(--text-label, 0px));
     letter-spacing: 0.8px;
   }
   .experience-grid {
@@ -2787,7 +2787,7 @@ body {
     gap: 12px;
   }
   .feature-heading h2 {
-    font-size: 14px;
+    font-size: max(14px, var(--text-body, 0px));
   }
   .organization-photo {
     height: 180px;
@@ -2862,7 +2862,7 @@ body {
     font-size: 50px;
   }
   .blog-date span {
-    font-size: 9px;
+    font-size: max(9px, var(--text-label, 0px));
     writing-mode: vertical-rl;
   }
   .post-row {
@@ -2877,7 +2877,7 @@ body {
     margin: 24px 20px 6px;
   }
   .post-row h2 {
-    font-size: 14px;
+    font-size: max(14px, var(--text-body, 0px));
     line-height: 20px;
     border-right: 0;
     padding: 0 20px 8px;
@@ -2919,7 +2919,7 @@ body {
     align-items: flex-start;
   }
   .service-strip > p {
-    font-size: 10px;
+    font-size: max(10px, var(--text-label, 0px));
     line-height: 18px;
     letter-spacing: 1.5px;
     gap: 12px;
@@ -2959,7 +2959,7 @@ body {
     gap: 16px;
   }
   .contact-links strong {
-    font-size: 12px;
+    font-size: max(12px, var(--text-label, 0px));
   }
   .contact-grid {
     display: flex;
@@ -3133,7 +3133,6 @@ body:has(.focus-sections) .site-footer {
 }
 .about-bio.about-panel,
 .tech-stack.about-panel {
-  min-height: calc(100svh - 54.667px);
   scroll-margin-top: 0;
   padding-bottom: 78px;
 }
@@ -3161,7 +3160,7 @@ body:has(.focus-sections) .site-footer {
 }
 .tech-stack.about-panel .skill-group h3 {
   margin-bottom: 22px;
-  font-size: 14px;
+  font-size: max(14px, var(--text-body, 0px));
 }
 .tech-stack.about-panel .skill-group .tags {
   gap: 10px;
@@ -3172,7 +3171,7 @@ body:has(.focus-sections) .site-footer {
   border-width: 2.667px;
   background: var(--background);
   box-shadow: 3px 3px 0 var(--foreground);
-  font-size: 12px;
+  font-size: max(12px, var(--text-label, 0px));
   font-weight: 700;
 }
 .tech-stack.about-panel .skill-group .tags .skill-item:hover {
@@ -3241,3 +3240,11 @@ body:has(.focus-sections) .site-footer {
 /* Home headline and name, at every width. */
 .home-intro h2 { font-size: clamp(40px, 5.6vw, 88px); }
 .home-masthead h1 { font-size: clamp(24px, 2.9vw, 46px); }
+
+/* From tablets up, every page runs at 75%, so the design's proportions stay the same. */
+@media (min-width: 701px) {
+  /* Small text has a minimum size, so it stays readable after scaling. */
+  :root { --text-label: 13px; --text-body: 16px; }
+  body { zoom: .75; min-height: calc(100svh / .75); }
+  html:is(:has(.about-deck), :has(.focus-sections)) { scroll-padding-top: 41px; }
+}
