@@ -176,7 +176,7 @@ export const organizations: Organization[] = [
     name: "AWS Learning Club - Legarda",
     shortName: "AWS Learning Club - Legarda",
     role: "Chief Executive Officer and Lead",
-    period: "Former role, from Jul 2025",
+    period: "Jul 2025 - Aug 2026",
     photo: awsClubCeoImage.src,
     photoAlt: "Reynald Quijano, Chief Executive Officer of AWS Learning Club Legarda",
     photoFit: "contain",
