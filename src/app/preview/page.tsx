@@ -1,10 +1,6 @@
-import { ContinuousPage } from "@/features/continuous/continuous-page";
+import { redirect } from "next/navigation";
 
-export const metadata = {
-  title: "Preview | Reynald Quijano",
-  robots: { index: false, follow: false },
-};
-
+// The continuous page was tried out here before it became Home.
 export default function Page() {
-  return <ContinuousPage />;
+  redirect("/");
 }

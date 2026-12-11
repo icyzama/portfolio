@@ -1,4 +1,4 @@
-import { HomePage } from "@/features/home/home-page";
+import { ContinuousPage } from "@/features/continuous/continuous-page";
 export default function Page() {
-  return <HomePage />;
+  return <ContinuousPage />;
 }
