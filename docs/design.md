@@ -29,7 +29,7 @@ Contact emails repeat these colors inline in `src/features/contact/contact-email
 
 - Archivo Black for headings and buttons, DM Sans for everything else.
 - Page introductions fill the first screen.
-- Contact is a blue stage with the message form as a window.
+- Contact has a big heading beside a short form.
 - Scrolling snaps gently to sections.
 
 ## Copy
