@@ -25,7 +25,11 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: var(--background);
+  /* Faint grid paper. Dots would look like punctuation behind text. Page sections are see-through, and cards cover it. */
+  background:
+    linear-gradient(rgb(15 15 15 / .07) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgb(15 15 15 / .07) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-dm-sans), Arial, sans-serif;
 }

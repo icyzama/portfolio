@@ -21,6 +21,7 @@
 .sectionHeading > span { font-size: 10px; font-weight: 700; color: var(--text-muted, #4c4b46); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--card-gap, 24px); padding: 0 5px 5px 0; }
 .compactProjectGrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 360px)); justify-content: start; }
+.card, .post, .feature { background: var(--background); }
 .card { display: flex; flex-direction: column; min-width: 0; padding: var(--card-space, clamp(20px, 2vw, 26px)); border: var(--rule); border-top: 5px solid var(--orange); box-shadow: var(--shadow-card, 4px 4px 0 var(--foreground)); }
 .meta { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
 .number { font-family: var(--font-archivo-black), Arial, sans-serif; font-size: 32px; line-height: 1; letter-spacing: -.06em; color: var(--orange); }

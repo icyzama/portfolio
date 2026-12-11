@@ -42,6 +42,7 @@
 .project h3 { font-size: clamp(20px, 1.8vw, 25px); white-space: normal; letter-spacing: -.035em; margin: 8px 0 6px; }
 .projectSubtitle { margin: -4px 0 12px; color: var(--text-muted, #4c4b46); font-size: 12px; font-weight: 700; line-height: 1.55; }
 .project > .description { flex: 1; }
+.internship, .project { background: var(--background); }
 .internship { display: grid; grid-template-columns: minmax(200px, .7fr) minmax(0, 2fr); border: var(--rule); box-shadow: var(--shadow-card, 4px 4px 0 var(--foreground)); }
 .current { display: inline-block; border: 1.5px solid var(--foreground); background: var(--background); padding: 7px 10px; font-size: 9px; font-weight: 800; letter-spacing: .6px; }
 .internshipCopy { min-width: 0; padding: clamp(22px, 2.5vw, 32px); }

@@ -17,7 +17,7 @@ Defined in `src/app/globals.css`.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--background` | `#f5f3ee` | Cream page background |
+| `--background` | `#f5f3ee` | Cream page background, with faint grid lines behind the cards |
 | `--foreground` | `#0f0f0f` | Text, borders, and shadows |
 | `--primary` | `#0047ff` | Contact buttons and the Home call to action |
 | `--accent` | `#ffe500` | Highlights and primary buttons |
