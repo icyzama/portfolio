@@ -3238,8 +3238,6 @@ body:has(.focus-sections) .site-footer {
   }
 }
 
-.home-story { margin-top: 26px; }
-
 /* Home headline and name, at every width. */
 .home-intro h2 { font-size: clamp(40px, 5.6vw, 88px); }
 .home-masthead h1 { font-size: clamp(24px, 2.9vw, 46px); }
