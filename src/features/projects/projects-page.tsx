@@ -1,26 +1,20 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { PreviewImage } from "@/components/ui/preview-image";
-import { Asset } from "@/components/ui/design";
-import { EditorialHero, EditorialTags, EditorialLink } from "@/components/ui/editorial";
-import { projects, type Project } from "@/content/portfolio";
+import { EditorialHero, EditorialLink } from "@/components/ui/editorial";
+import { projects } from "@/content/portfolio";
 import styles from "@/components/ui/editorial.module.css";
 import { pageLabels } from "@/components/ui/page-label";
 import pageStyles from "@/components/ui/page-system.module.css";
 import { TitlePanel } from "@/components/ui/title-panel";
+import listStyles from "./projects.module.css";
 
 const categories = ["All", "Hackathon", "University Project", "Personal"];
 const categoryLabels = ["All Projects", "Hackathons", "University Projects", "Personal Projects"];
 export function ProjectsPage() {
   const [category, setCategory] = useState("All");
-  const [selected, setSelected] = useState<Project | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
   const visible = category === "All" ? projects : projects.filter((project) => project.category === category);
-  function show(project: Project) {
-    setSelected(project);
-    dialog.current?.showModal();
-  }
   return (
     <div className={`${pageStyles.surface} focus-sections`}>
       <TitlePanel label="Projects introduction">
@@ -60,66 +54,49 @@ export function ProjectsPage() {
         ))}
       </div>
       <section id="projects-panel" className={`${styles.section} screen-panel`} role="tabpanel" aria-labelledby={`project-tab-${categories.indexOf(category)}`}>
-        <div className={`${styles.grid} ${category !== "All" ? styles.compactProjectGrid : ""}`}>
-          {visible.map((project) => (
-            <article className={styles.card} key={project.slug}>
-              <div className={styles.meta}><span className={styles.number} aria-hidden="true">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span><span>{project.year}<br />{project.category}</span></div>
-              <p className={styles.recognition}>{project.icon && <Asset src={project.icon} width={14} />}{project.recognition}</p>
-              {project.status && <p className={styles.status}>{project.status}</p>}
-              <h2>{project.name}</h2>
-              {project.subtitle && <p className={styles.fullTitle}>{project.subtitle}</p>}
-              <p className={styles.description}>{project.description}</p>
-              {project.preview && (
-                <figure className={styles.projectPreview}>
-                  <div
-                    aria-hidden="true"
-                    className={styles.previewBackdrop}
-                    style={{ backgroundImage: project.preview.blurDataURL ? `url(${project.preview.blurDataURL})` : undefined }}
-                  />
-                  <PreviewImage
-                    src={project.preview.src}
-                    alt={project.preview.alt}
-                    sizes={category === "All" ? "(max-width: 700px) calc(100vw - 96px), (max-width: 970px) 40vw, (max-width: 1300px) 27vw, 20vw" : "(max-width: 700px) calc(100vw - 96px), 300px"}
-                    className={`${styles.previewImage} ${project.preview.zoom ? styles.previewZoom : ""} ${project.preview.cropTop ? styles.previewCropTop : ""}`}
-                    fill
-                  />
-                </figure>
-              )}
-              <EditorialTags items={project.tags} />
-              <div className={styles.cardFooter}><button type="button" className={pageStyles.button} onClick={() => show(project)} aria-haspopup="dialog">VIEW PROJECT <span aria-hidden="true">↗</span></button></div>
-            </article>
-          ))}
+        <div className={listStyles.list}>
+          {visible.map((project, index) => {
+            // The first project leads. A last project without a partner also goes wide, so no row has a gap.
+            const wide = index === 0 || (visible.length % 2 === 0 && index === visible.length - 1);
+            return (
+              <article className={`${listStyles.project} ${wide ? listStyles.wide : ""}`} key={project.slug}>
+                {project.preview && (
+                  <figure className={listStyles.preview}>
+                    <PreviewImage
+                      src={project.preview.src}
+                      alt={project.preview.alt}
+                      sizes={wide ? "(max-width: 900px) calc(100vw - 48px), 56vw" : "(max-width: 700px) calc(100vw - 48px), 46vw"}
+                      className={`${listStyles.previewImage} ${project.preview.cropTop ? listStyles.previewCropTop : ""}`}
+                      fill
+                    />
+                  </figure>
+                )}
+                <div className={listStyles.body}>
+                  <p className={listStyles.meta}>
+                    <span className={listStyles.number} aria-hidden="true">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
+                    <span>{project.year} / {project.category}</span>
+                    {project.status && <span className={listStyles.status}>{project.status}</span>}
+                  </p>
+                  <h2>{project.name}</h2>
+                  {project.recognition !== "Personal Project" && <p className={listStyles.recognition}>{project.recognition}</p>}
+                  <p className={listStyles.description}>{project.description}</p>
+                  <ul className={listStyles.tools} aria-label="Skills and tools">
+                    {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                  {(project.liveUrl || project.sourceUrl) && (
+                    <div className={listStyles.links}>
+                      {project.liveUrl && <a className={`${pageStyles.button} ${listStyles.live}`} href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Visit the live ${project.name} project`}>Live project <span aria-hidden="true">↗</span></a>}
+                      {project.sourceUrl && <a className={pageStyles.button} href={project.sourceUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}>View on GitHub <span aria-hidden="true">↗</span></a>}
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
         {visible.length === 0 && <p className={styles.empty}>No projects in this category yet.</p>}
       </section>
       <section className={styles.cta}><div><h2>LET’S BUILD SOMETHING.</h2><p>Have an idea or a project in mind? Let’s start a conversation.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>
-      <dialog ref={dialog} className={styles.dialog} onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }} aria-labelledby="project-dialog-title">
-        <div className={styles.dialogHeader}><p className={styles.eyebrow}>PROJECT DETAILS</p><button type="button" className={pageStyles.button} onClick={() => dialog.current?.close()} aria-label="Close project details">CLOSE ×</button></div>
-        {selected && (
-          <>
-            <p className={styles.recognition}>{selected.recognition}</p>
-            <h2 id="project-dialog-title">{selected.fullTitle ?? selected.name}</h2>
-            <p className={styles.eyebrow}>{selected.year} / {selected.category}</p>
-            {selected.status && <p className={styles.status}>{selected.status}</p>}
-            <p className={styles.description} style={{ marginTop: 18 }}>{selected.description}</p>
-            <EditorialTags items={selected.tags} />
-            {(selected.liveUrl || selected.sourceUrl) && (
-              <div className={styles.dialogActions}>
-                {selected.liveUrl && (
-                  <a className={pageStyles.button} href={selected.liveUrl} target="_blank" rel="noreferrer">
-                    LIVE PROJECT &#8599;
-                  </a>
-                )}
-                {selected.sourceUrl && (
-                  <a className={pageStyles.button} href={selected.sourceUrl} target="_blank" rel="noreferrer">
-                    VIEW ON GITHUB &#8599;
-                  </a>
-                )}
-              </div>
-            )}
-          </>
-        )}
-      </dialog>
     </div>
   );
 }

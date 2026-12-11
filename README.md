@@ -10,7 +10,7 @@ A personal portfolio for Reynald Quijano, built to present projects, experience,
 | --- | --- |
 | `/` | Introduction and entry points to the rest of the site |
 | `/about` | Biography and grouped technical skills |
-| `/projects` | Filterable project cards and a details dialog with source or live links |
+| `/projects` | Filterable project cards with source and live links |
 | `/experiences` | Organizations, hackathons, and internship tabs; the selected tab is reflected in the URL |
 | `/services` | Web development services |
 | `/blog` | Upcoming writing topics and a topic suggestion that opens an email draft |
@@ -34,7 +34,7 @@ flowchart LR
 
 Most content is stored in TypeScript modules rather than fetched from a CMS. `src/content/profile.ts` holds the name, bio, and contact links. `src/content/portfolio.ts` holds projects, work experience, organizations, services, and planned blog topics. `src/content/navigation.ts` defines the main navigation. Project and organization images are local assets under `public/`.
 
-Interactive elements are client components where browser state is needed: project filters and dialogs, experience tabs, skill popovers, image previews, motion, and the contact form. Route files, the shared layout, and other page composition stay in the App Router's server-rendered structure.
+Interactive elements are client components where browser state is needed: project filters, experience tabs, skill popovers, image previews, motion, and the contact form. Route files, the shared layout, and other page composition stay in the App Router's server-rendered structure.
 
 ### Contact flow
 
