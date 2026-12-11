@@ -4,18 +4,18 @@ import { type FormEvent } from "react";
 import { EditorialHero } from "@/components/ui/editorial";
 import { upcomingPosts } from "@/content/portfolio";
 import { profile } from "@/content/profile";
-import { Mascot } from "@/components/ui/mascot";
+import { Mascot, type MascotLine } from "@/components/ui/mascot";
 import { pageLabels } from "@/components/ui/page-label";
 import pageStyles from "@/components/ui/page-system.module.css";
 import editorialStyles from "@/components/ui/editorial.module.css";
 import { TitlePanel } from "@/components/ui/title-panel";
 import styles from "./blog-page.module.css";
 
-const MESSAGES = [
-  "Psst… stories soon!",
-  "Writing is hard!",
-  "Suggest a topic below!",
-  "I can spell “snack”!",
+const MESSAGES: MascotLine[] = [
+  ["Psst… stories soon!", "sniff"],
+  ["Suggest a topic below!", "wave"],
+  ["I can spell “snack”!", "dance"],
+  ["Do you like my beret?", "hop"],
 ];
 
 export function BlogPage() {
@@ -36,7 +36,7 @@ export function BlogPage() {
           topics={["DEVELOPMENT", "COMMUNITY"]}
           className={editorialStyles.openingHero}
         />
-        <Mascot className={editorialStyles.mascot} messages={MESSAGES} />
+        <Mascot className={editorialStyles.mascot} outfit="beret" messages={MESSAGES} />
       </TitlePanel>
       <section className={`${styles.content} screen-panel`} aria-labelledby="writing-list-title">
         <div className={styles.heading}>

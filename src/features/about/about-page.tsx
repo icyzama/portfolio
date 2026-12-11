@@ -1,7 +1,7 @@
 import Image from "next/image";
 import portrait from "../../../public/figma/about-img74051.png";
 import pageStyles from "@/components/ui/page-system.module.css";
-import { Mascot } from "@/components/ui/mascot";
+import { Mascot, type MascotLine } from "@/components/ui/mascot";
 import { PageLabel } from "@/components/ui/page-label";
 import { profile } from "@/content/portfolio";
 import styles from "./about-bio.module.css";
@@ -100,12 +100,11 @@ const skillGroups = [
     ],
   },
 ];
-const MESSAGES = [
-  "That’s my human!",
-  "Nice photo, right?",
-  "Hire them, please!",
-  "Nice glasses!",
-  "We both love ties!",
+const MESSAGES: MascotLine[] = [
+  ["That’s my human!", "hop"],
+  ["Nice glasses, right?", "sniff"],
+  ["Hire Reynald, please!", "wave"],
+  ["I dressed up for you!", "dance"],
 ];
 
 /** Home shows the bio and the skills as separate sections. The About page shows both. */
@@ -132,7 +131,7 @@ export function AboutPage({ part }: { part?: "bio" | "skills" }) {
           </svg>
             Connect with Me
           </a>
-          <Mascot className={styles.mascot} messages={MESSAGES} />
+          <Mascot className={styles.mascot} outfit="glasses" messages={MESSAGES} />
         </div>
         <figure className={styles.portraitPanel}>
           <Portrait3D><Image

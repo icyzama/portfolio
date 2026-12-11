@@ -111,13 +111,13 @@
   .card:hover .projectPreview :is(.previewImage, .previewMotion) { scale: 1.05; }
 }
 
-/* Rade peeks over a section's edge. */
+/* Rade sits on a section's edge. */
 .ctaMascot, .mascotPanel { position: relative; z-index: 1; }
-.ctaMascot { margin-top: 120px; }
-.ctaMascot > .mascot, .mascotPanel > .mascot { --size: clamp(162px, 14vw, 230px); position: absolute; left: 62%; width: var(--size); translate: -50% 0; }
-.ctaMascot > .mascot { bottom: calc(100% - var(--size) * .0685); }
-.mascotPanel > .mascot { bottom: calc(var(--size) * -.0685); }
+.ctaMascot { margin-top: 220px; }
+.ctaMascot > .mascot, .mascotPanel > .mascot { position: absolute; left: 62%; width: clamp(150px, 13vw, 200px); translate: -50% 0; }
+.ctaMascot > .mascot { bottom: calc(100% - 1px); }
+.mascotPanel > .mascot { bottom: -3px; }
 @media (max-width: 700px) {
-  /* Off to the side, so the tie misses the text below. */
+  .ctaMascot { margin-top: 170px; }
   .ctaMascot > .mascot, .mascotPanel > .mascot { left: auto; right: 24px; translate: none; }
 }
