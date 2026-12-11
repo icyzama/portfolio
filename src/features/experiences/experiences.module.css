@@ -17,14 +17,7 @@
 .tabNumber { font-size: 10px; opacity: .65; }
 .panel { min-height: 0; }
 .panel:focus-visible { outline-color: var(--foreground); outline-offset: -5px; }
-.organizationCard { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: var(--rule); background: var(--background); box-shadow: var(--shadow-card, 5px 5px 0 var(--foreground)); animation: card-rise 520ms cubic-bezier(.2, .75, .25, 1) both; transition: transform 180ms ease, box-shadow 180ms ease; }
-.organizationCard:nth-child(2) { animation-delay: 60ms; }
-.organizationCard:nth-child(3) { animation-delay: 120ms; }
-.organizationCard:nth-child(4) { animation-delay: 180ms; }
-.organizationCard:nth-child(5) { animation-delay: 240ms; }
-.organizationCard:nth-child(6) { animation-delay: 300ms; }
-.organizationCard:nth-child(7) { animation-delay: 360ms; }
-.organizationCard:nth-child(8) { animation-delay: 420ms; }
+.organizationCard { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: var(--rule); background: var(--background); box-shadow: var(--shadow-card, 5px 5px 0 var(--foreground)); }
 .organizationCard > .photo { height: clamp(220px, 23vw, 330px); margin: 0; border: 0; border-bottom: var(--rule); }
 .organizationCardBody { display: flex; flex: 1; min-width: 0; flex-direction: column; padding: clamp(20px, 2.2vw, 30px); }
 .organizationCardBody h3 { margin-top: 8px; font-size: clamp(19px, 1.8vw, 25px); line-height: 1.12; letter-spacing: -.04em; white-space: normal; }
@@ -57,7 +50,7 @@
 .project h3 { font-size: clamp(20px, 1.8vw, 25px); white-space: normal; letter-spacing: -.035em; margin: 8px 0 6px; }
 .projectSubtitle { margin: -4px 0 12px; color: var(--text-muted, #4c4b46); font-size: 12px; font-weight: 700; line-height: 1.55; }
 .project > .description { flex: 1; }
-.internship { display: grid; grid-template-columns: minmax(200px, .7fr) minmax(0, 2fr); border: var(--rule); box-shadow: var(--shadow-card, 4px 4px 0 var(--foreground)); animation: card-rise 520ms cubic-bezier(.2, .75, .25, 1) both; transition: transform 180ms ease, box-shadow 180ms ease; }
+.internship { display: grid; grid-template-columns: minmax(200px, .7fr) minmax(0, 2fr); border: var(--rule); box-shadow: var(--shadow-card, 4px 4px 0 var(--foreground)); }
 .current { display: inline-block; border: 1.5px solid var(--foreground); background: var(--background); padding: 7px 10px; font-size: 9px; font-weight: 800; letter-spacing: .6px; }
 .internshipCopy { min-width: 0; padding: clamp(22px, 2.5vw, 32px); }
 .internshipCopy h3 { font-size: clamp(20px, 2.1vw, 28px); line-height: 1.15; letter-spacing: -.04em; white-space: normal; margin: 14px 0 18px; }
@@ -70,10 +63,7 @@
 }
 @media (hover: hover) {
   .tabs a:not([aria-selected="true"]):hover { background: var(--surface-hover, #e9e5dc); }
-  .organizationCard:hover, .project:hover, .internship:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--foreground); }
-  .organizationCard .photoImage, .project .photoImage, .internship .photoImage { transition: transform 420ms cubic-bezier(.2, .75, .25, 1), filter 220ms ease; }
-  .organizationCard:hover .photoImage, .project:hover .photoImage, .internship:hover .photoImage { transform: scale(1.035); filter: saturate(1.08); }
-  .organizationCard .orgLink:hover { transform: translate(-2px, -2px); }
+  .project:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--foreground); }
 }
 @media (max-width: 1000px) {
   .projectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -85,8 +75,7 @@
   .internshipCopy { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .organizationCard, .project, .internship { animation: none; transition: none; }
-  .organizationCard .photoImage, .project .photoImage, .internship .photoImage { transition: none; }
+  .project { animation: none; transition: none; }
 }
 
 .seeAll { margin-top: 28px; }

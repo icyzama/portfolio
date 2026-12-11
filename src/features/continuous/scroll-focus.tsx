@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const SELECTOR = "[data-section], #about-bio, #tech-stack, section[aria-labelledby='organizations-title']";
+const SELECTOR = "[data-section]";
 const DESKTOP = "(min-width: 901px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
 
 /**
