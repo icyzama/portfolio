@@ -8,7 +8,7 @@ import { skillGroups } from "@/content/skills";
 
 const facts = [
   ["Current role", "Full Stack Developer Intern, NexVision Innovations"],
-  ["Education", "BS Information Technology, National University - Manila"],
+  ["Education", "BS Information Technology, National University Manila"],
   ["Expected graduation", profile.expectedGraduation],
   ["Location", "Manila, Philippines"],
 ];
@@ -25,16 +25,16 @@ export function AboutPage() {
             <a className={profile.resume ? "btn btn-outline" : "btn"} href={profile.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn</a>
             <a className="btn btn-outline" href={profile.github} target="_blank" rel="noreferrer">View GitHub</a>
           </div>
-        </div>
-        <aside aria-label="At a glance">
-          <div className="portrait">
-            <Image src={portrait} alt="Reynald Quijano" sizes="360px" preload />
-          </div>
           <dl className="facts">
             {facts.map(([label, value]) => (
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}
           </dl>
+        </div>
+        <aside aria-label="Portrait">
+          <div className="portrait">
+            <Image src={portrait} alt="Reynald Quijano" sizes="360px" preload />
+          </div>
         </aside>
       </section>
       <section className="section section-tint" aria-labelledby="skills-title">
