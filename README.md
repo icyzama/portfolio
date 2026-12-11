@@ -32,7 +32,7 @@ flowchart LR
     API -->|HTTPS| Resend["Resend email API"]
 ```
 
-Most content is stored in TypeScript modules rather than fetched from a CMS. `src/content/profile.ts` holds the name, bio, contact links, and resume path. `src/content/portfolio.ts` holds projects, work experience, organizations, services, and planned blog topics. `src/content/skills.ts` holds technical skills. `src/content/navigation.ts` defines the main navigation. Project and organization images are local assets under `public/`.
+Most content is stored in TypeScript modules rather than fetched from a CMS. `src/content/profile.ts` holds the name, bio, and contact links. `src/content/portfolio.ts` holds projects, work experience, organizations, services, and planned blog topics. `src/content/skills.ts` holds technical skills. `src/content/navigation.ts` defines the main navigation. Project and organization images are local assets under `public/`.
 
 Interactive elements are client components where browser state is needed: project filters, experience tabs, image previews, the mobile menu, and the contact form. Route files, the shared layout, and other page composition stay in the App Router's server-rendered structure.
 
@@ -131,4 +131,4 @@ For the last two commands, run `npm run build` and start the production server i
 
 ## Updating the site
 
-Edit `src/content/profile.ts` for the bio, contact links, site URL, and resume path. Edit `src/content/portfolio.ts` for projects, organizations, services, and upcoming posts. Add corresponding images to `public/` and update their imports when changing visual content. The resume download is hidden until a file is added under `public/` and `profile.resume` points to it.
+Edit `src/content/profile.ts` for the bio, contact links, and site URL. Edit `src/content/portfolio.ts` for projects, organizations, services, and upcoming posts. Add corresponding images to `public/` and update their imports when changing visual content.

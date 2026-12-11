@@ -13,5 +13,4 @@ export const profile = {
     "As a Full Stack Developer Intern at NexVision Innovations, I develop CRM features alongside a product team. My project work also covers UI/UX design, quality assurance, and project coordination.",
     "Outside of development, I direct marketing for AWS Student User Group Philippines and previously led AWS Learning Club - Legarda. I’m working toward a career in cloud and data engineering.",
   ],
-  resume: null as string | null,
 };
