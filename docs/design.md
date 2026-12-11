@@ -29,7 +29,6 @@ Contact emails repeat these colors inline in `src/features/contact/contact-email
 
 - Archivo Black for headings and buttons, DM Sans for everything else.
 - Page introductions fill the first screen.
-- Contact has a big heading beside a short form.
 - Scrolling snaps gently to sections.
 
 ## Copy

@@ -71,8 +71,6 @@ test('accepted submission replaces sending with success and clears the form', as
     assert.equal(success(f.host).open, true);
     assert.match(success(f.host).textContent, /visitor@example.com/);
     assert.equal(f.form.elements.message.value, '');
-    assert.equal(JSON.parse(f.calls[0][1].body).topic, 'general');
-    assert.equal(f.form.elements.topic.value, '');
     assert.equal(f.form.querySelector('[type="submit"]').disabled, false);
     await act(async () => success(f.host).querySelector('button').click());
     assert.equal(document.activeElement, f.form.querySelector('[type="submit"]'));

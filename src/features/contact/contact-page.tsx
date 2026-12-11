@@ -2,43 +2,25 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Asset } from "@/components/ui/design";
+import { EditorialHero } from "@/components/ui/editorial";
+import editorialStyles from "@/components/ui/editorial.module.css";
 import { profile } from "@/content/profile";
 import successStyles from "./contact-success.module.css";
 import pageStyles from "@/components/ui/page-system.module.css";
+import { TitlePanel } from "@/components/ui/title-panel";
 import styles from "./contact-page.module.css";
-
-const topics = [
-  ["job", "Job or internship"],
-  ["project", "Freelance project"],
-  ["collaboration", "Collaboration"],
-  ["general", "General question"],
-];
 
 export function ContactPage() {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const [topic, setTopic] = useState("");
-  const [copied, setCopied] = useState(false);
   const [draftEmail, setDraftEmail] = useState("");
   const inFlight = useRef(false);
   const successDialog = useRef<HTMLDialogElement>(null);
   const sendingDialog = useRef<HTMLDialogElement>(null);
   const submitButton = useRef<HTMLButtonElement>(null);
   const [replyEmail, setReplyEmail] = useState("");
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2500);
-    return () => clearTimeout(timer);
-  }, [copied]);
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-    } catch {
-      // Copying can be blocked. The email address stays visible and selectable.
-    }
-  }
   useEffect(() => {
     if (failed && !sending) submitButton.current?.focus({ preventScroll: true });
   }, [failed, sending]);
@@ -79,61 +61,147 @@ export function ContactPage() {
   }
   return (
     <div className={`${pageStyles.surface} ${styles.surface} focus-sections`}>
-      <section className={`${styles.stage} screen-panel`} aria-labelledby="contact-title">
-        <div className={styles.intro}>
-          <p className={styles.eyebrow}>04 / CONTACT</p>
-          <div className={styles.headline}>
-            <h1 id="contact-title">YOUR IDEA,<br />MY CODE. <span>LET’S TALK.</span></h1>
-            <svg className={styles.star} viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3C54 34 66 46 97 50C66 54 54 66 50 97C46 66 34 54 3 50C34 46 46 34 50 3Z" /></svg>
+      <TitlePanel label="Contact introduction" className={styles.intro}>
+        <EditorialHero
+          label="04 / CONTACT"
+          title="LET’S"
+          highlight="TALK."
+          description="Choose a contact channel or send me a message about a project, opportunity, or collaboration."
+          topics={["EMAIL", "LINKEDIN", "GITHUB"]}
+          className={editorialStyles.openingHero}
+        />
+      </TitlePanel>
+      <div className="contact-links">
+        <a href={`mailto:${profile.email}`}>
+          <span className="contact-icon" aria-hidden="true">
+            <Asset src="/skills/contact-gmail.svg" width={30} height={23} />
+          </span>
+          <span>
+            <small>EMAIL</small>
+            <strong>{profile.email}</strong>
+          </span>
+          <span className={styles.arrow} aria-hidden="true">↗</span>
+        </a>
+        <a href={profile.github}>
+          <span className="contact-icon" aria-hidden="true">
+            <Asset src="/skills/contact-github.svg" width={30} />
+          </span>
+          <span>
+            <small>GITHUB</small>
+            <strong>github.com/icyzama</strong>
+          </span>
+          <span className={styles.arrow} aria-hidden="true">↗</span>
+        </a>
+        <a href={profile.linkedin}>
+          <span className="contact-icon" aria-hidden="true">
+            <Asset src="/skills/contact-linkedin.svg" width={30} />
+          </span>
+          <span>
+            <small>LINKEDIN</small>
+            <strong>linkedin.com/in/reynaldquijano</strong>
+          </span>
+          <span className={styles.arrow} aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div className="contact-grid screen-panel">
+        <form className="contact-form" onSubmit={submit} aria-busy={sending}>
+          <div className={styles.formHeading}>
+            <p className={styles.eyebrow}>01 / DIRECT MESSAGE</p>
+            <h2>SEND A MESSAGE.</h2>
           </div>
-          <p className={styles.lead}>I’m open to web, AI, and DevOps roles. I usually reply within 24 hours.</p>
-          <div className={styles.connect}>
-            <p>Stay connected</p>
-            <ul>
-              <li><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Asset src="/skills/contact-linkedin.svg" width={26} /></a></li>
-              <li><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Asset src="/skills/contact-github.svg" width={26} /></a></li>
-              <li className={styles.email}>
-                <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                <button type="button" onClick={copyEmail} data-copied={copied} aria-label="Copy email address">
-                  <span aria-live="polite">{copied ? "Copied ✓" : "Copy"}</span>
-                </button>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <form className={styles.form} onSubmit={submit} aria-busy={sending} aria-label="Send a message">
-          <fieldset className={styles.fields} disabled={sending}>
-            <div className={styles.pair}>
-              <label>
-                <span>Name</span>
-                <input name="name" autoComplete="name" required maxLength={100} />
-              </label>
-              <label>
-                <span>Email</span>
-                <input name="email" type="email" autoComplete="email" required maxLength={254} />
-              </label>
-            </div>
+          <fieldset className="contact-fields" disabled={sending}>
+          <div className="form-pair">
             <label>
-              <span>What’s it about?</span>
+              <span className={styles.label}>Your name</span>
+              <input
+                name="name"
+                placeholder="Your name"
+                autoComplete="name"
+                required
+                maxLength={100}
+              />
+            </label>
+            <label>
+              <span className={styles.label}>Email address</span>
+              <input
+                name="email"
+                type="email"
+                placeholder="your@email.com"
+                autoComplete="email"
+                required
+                maxLength={254}
+              />
+            </label>
+          </div>
+          <div className="form-pair">
+            <label>
+              <span className={styles.label}>Reason</span>
               <select name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} required>
-                <option value="" disabled>Choose one</option>
-                {topics.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                <option value="" disabled>Choose a reason</option>
+                <option value="job">Job or internship</option>
+                <option value="project">Freelance project</option>
+                <option value="collaboration">Collaboration</option>
+                <option value="general">General question</option>
               </select>
             </label>
             <label>
-              <span>Message</span>
-              <textarea name="message" required maxLength={5000} rows={5} />
+              <span className={styles.label}>Company (optional)</span>
+              <input name="organization" placeholder="Company or organization" maxLength={120} autoComplete="organization" />
             </label>
+          </div>
+          {topic === "project" && (
+            <label>
+              <span className={styles.label}>Timeline (optional)</span>
+              <select name="timeline" defaultValue="">
+                <option value="">Project timeline (optional)</option>
+                <option value="asap">As soon as possible</option>
+                <option value="within-month">Within a month</option>
+                <option value="one-to-three-months">1–3 months</option>
+                <option value="flexible">Flexible / still planning</option>
+              </select>
+            </label>
+          )}
+          <label>
+            <span className={styles.label}>Message</span>
+            <textarea
+              name="message"
+              placeholder="Share a little context about what you have in mind..."
+              required
+              maxLength={5000}
+              rows={5}
+            />
+          </label>
           </fieldset>
           <button ref={submitButton} type="submit" className="action action-yellow" disabled={sending}>
             {sending ? "SENDING…" : "SEND MESSAGE →"}
           </button>
-          <div className={styles.status} role={failed ? "alert" : "status"} aria-live="polite">
-            {status && <p>{status}</p>}
-            {failed && <a href={draftEmail}>Send it as an email instead →</a>}
-          </div>
+          <p className="form-note sr-only">Sends your message directly to Reynald’s inbox.</p>
+          <p className="form-status" role={failed ? "alert" : "status"} aria-live="polite">
+            {status}
+            {failed && <> <a href={draftEmail}>Send it as an email instead →</a></>}
+          </p>
         </form>
-      </section>
+        <aside className="contact-aside">
+          <h2>
+            LET&apos;S BUILD
+            <br />
+            SOMETHING
+            <br />
+            TOGETHER.
+          </h2>
+          <p>
+            Whether it’s a quick question, a collab idea, or a full project —
+            I’m always happy to chat.
+          </p>
+          <div className="response-note">
+            <p className="eyebrow">RESPONSE TIME</p>
+            <span>
+              <i />
+              Usually within 24 hours
+            </span>
+          </div>
+        </aside>
+      </div>
       <dialog
         ref={sendingDialog}
         className={successStyles.dialog}
