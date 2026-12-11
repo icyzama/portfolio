@@ -29,7 +29,7 @@ export function ProjectsPage() {
         </div>
         <div className="project-list">
           {visible.map((project) => (
-            <article className="project" key={project.slug}>
+            <article className="project" id={project.slug} key={project.slug}>
               {project.preview && (
                 <figure className="shot">
                   <PreviewImage src={project.preview.src} alt={project.preview.alt} fill sizes="(max-width: 860px) calc(100vw - 40px), 580px" className={project.preview.cropTop ? "previewImage crop-top" : "previewImage"} />

@@ -49,7 +49,7 @@ export function HomePage() {
                     <PreviewImage src={project.preview.src} alt={project.preview.alt} fill sizes="(max-width: 860px) calc(100vw - 40px), 360px" className={project.preview.cropTop ? "crop-top" : undefined} />
                   </figure>
                 )}
-                <h3>{project.name}</h3>
+                <h3><Link href={`/projects#${project.slug}`}>{project.name}</Link></h3>
                 <p className="muted">{project.subtitle}</p>
               </article>
             ))}
