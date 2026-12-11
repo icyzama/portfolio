@@ -1,12 +1,12 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); border-bottom: var(--rule); }
-.intro { display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 4.5vw, 64px) var(--page-gutter); }
-.intro h2 { font-size: clamp(46px, 7.2vw, 112px); line-height: .98; letter-spacing: -.02em; }
+.intro { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 2.8vw, 40px) var(--page-gutter); }
+.intro h2 { font-size: clamp(46px, min(7.2vw, 10.5svh), 112px); line-height: .98; letter-spacing: -.02em; }
 .intro h2 span { display: inline-block; margin-left: -8px; padding: 0 8px; background: var(--accent); }
-.intro > p { max-width: 54ch; margin-top: 28px; font-size: 18px; line-height: 1.6; }
-.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
+.intro > p { max-width: 60ch; margin-top: 22px; font-size: 18px; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
 .primary { background: var(--accent); color: var(--foreground); }
-.portrait { display: flex; flex-direction: column; margin: 0; padding: clamp(24px, 3vw, 44px); background: var(--orange); border-left: var(--rule); }
-.photo { flex: 1; min-height: 380px; position: relative; overflow: hidden; border: var(--rule); background: #f4eefa; }
+.portrait { display: flex; flex-direction: column; margin: 0; padding: clamp(24px, 2.6vw, 38px); background: var(--orange); border-left: var(--rule); }
+.photo { flex: 1; min-height: 320px; position: relative; overflow: hidden; border: var(--rule); background: #f4eefa; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .portrait figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 14px 18px; border: var(--rule); border-top: 0; background: var(--background); font-size: 15px; }
 

@@ -11,7 +11,7 @@ export function ProjectCard({ project, wide = false }: { project: Project; wide?
           <PreviewImage
             src={project.preview.src}
             alt={project.preview.alt}
-            sizes={wide ? "(max-width: 900px) calc(100vw - 48px), 56vw" : "(max-width: 700px) calc(100vw - 48px), 46vw"}
+            sizes={wide ? "(max-width: 1100px) calc(100vw - 48px), 56vw" : "(max-width: 700px) calc(100vw - 48px), 46vw"}
             className={`${styles.previewImage} ${project.preview.cropTop ? styles.previewCropTop : ""}`}
             fill
           />
