@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { PortfolioPreloader } from "@/components/ui/page-loader";
+import { ScrollEffects } from "@/components/ui/scroll-effects";
 import { MotionOrchestrator } from "@/components/ui/motion-orchestrator";
 
 const dmSans = DM_Sans({
@@ -32,6 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <PortfolioPreloader />
         <MotionOrchestrator />
+        <ScrollEffects />
+        <div className="scroll-progress" aria-hidden="true" />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

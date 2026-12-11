@@ -246,3 +246,18 @@
   .groups::after { left: 0; transform: none; }
   .group:nth-child(even) { margin-top: 0; }
 }
+
+/* The tree grows once: the trunk first, then each group with its branch. ScrollEffects sets data-effect. */
+@media (prefers-reduced-motion: no-preference) {
+  .groups[data-effect="wait"]::before { transform: scaleY(0); }
+  .groups[data-effect="wait"] .group { opacity: 0; }
+  .groups[data-effect="play"]::before { transform-origin: top; animation: trunk 1100ms ease-out backwards; }
+  .groups[data-effect="play"] .group { animation: branch 450ms ease-out backwards; }
+  .groups[data-effect="play"] .group:nth-child(1) { animation-delay: 150ms; }
+  .groups[data-effect="play"] .group:nth-child(2) { animation-delay: 300ms; }
+  .groups[data-effect="play"] .group:nth-child(3) { animation-delay: 450ms; }
+  .groups[data-effect="play"] .group:nth-child(4) { animation-delay: 600ms; }
+  .groups[data-effect="play"] .group:nth-child(n + 5) { animation-delay: 750ms; }
+}
+@keyframes trunk { from { transform: scaleY(0); } }
+@keyframes branch { from { opacity: 0; transform: translateY(-10px); } }

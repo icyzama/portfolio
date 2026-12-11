@@ -3238,6 +3238,32 @@ body:has(.focus-sections) .site-footer {
   }
 }
 
+/* One-time effects, started by ScrollEffects. */
+.scroll-progress { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .highlight-sweep[data-effect] { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 100% 100%; }
+  .highlight-sweep[data-effect="wait"] { background-size: 0 100%; }
+  .highlight-sweep[data-effect="play"] { animation: highlight-sweep 600ms 250ms cubic-bezier(.2, .75, .25, 1) backwards; }
+  @keyframes highlight-sweep { from { background-size: 0 100%; } }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      z-index: 30;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      pointer-events: none;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+
 /* Home headline and name, at every width. */
 .home-intro h2 { font-size: clamp(40px, 5.6vw, 88px); }
 .home-masthead h1 { font-size: clamp(24px, 2.9vw, 46px); }

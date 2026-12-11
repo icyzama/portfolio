@@ -182,7 +182,7 @@ export function AboutPage({ part }: { part?: "bio" | "skills" }) {
           </div>
           <p className={skillsStyles.intro}>From interfaces and APIs to databases and cloud infrastructure.</p>
         </header>
-        <div className={skillsStyles.groups}>
+        <div className={skillsStyles.groups} data-skill-tree>
           {skillGroups.map((group, index) => (
             <SkillGroup key={group.label} group={group} index={index} />
           ))}
