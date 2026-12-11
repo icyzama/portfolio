@@ -101,3 +101,5 @@
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
 
 .seeAll { margin-top: 28px; }
+.previewMotion { z-index: 2; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .previewMotion { display: none; } }

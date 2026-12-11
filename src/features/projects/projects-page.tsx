@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { PreviewImage } from "@/components/ui/preview-image";
@@ -85,6 +86,8 @@ export function ProjectsPage({ featured }: { featured?: number }) {
                     className={`${styles.previewImage} ${project.preview.zoom ? styles.previewZoom : ""} ${project.preview.cropTop ? styles.previewCropTop : ""}`}
                     fill
                   />
+                  {/* Covers the still picture, except for visitors who prefer reduced motion. */}
+                  {project.preview.motionSrc && <Image className={styles.previewMotion} src={project.preview.motionSrc} alt="" fill loading="lazy" unoptimized />}
                 </figure>
               )}
               <EditorialTags items={project.tags} />

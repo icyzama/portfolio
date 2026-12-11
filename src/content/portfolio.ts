@@ -3,6 +3,7 @@ import daloImage from "../../public/projects/dalo.png";
 import ecoBridgeImage from "../../public/projects/ecobridge.png";
 import kuryentechImage from "../../public/projects/kuryentech-team.jpg";
 import moodForThoughtImage from "../../public/projects/mood-for-thought.png";
+import moodForThoughtMotion from "../../public/projects/mood-for-thought-preview.webp";
 import awsStudentGroupImage from "../../public/experiences/aws-sug-ph-day-one-banner.jpg";
 import awsClubCeoImage from "../../public/experiences/aws-legarda-ceo-banner.jpg";
 import awsClubOfficerImage from "../../public/experiences/aws-legarda-cloud-officer-banner.jpg";
@@ -32,7 +33,7 @@ export type Project = {
   icon?: string;
   liveUrl?: string;
   sourceUrl?: string;
-  preview?: { src: string; alt: string; blurDataURL?: string; zoom?: boolean; cropTop?: boolean };
+  preview?: { src: string; alt: string; blurDataURL?: string; motionSrc?: string; zoom?: boolean; cropTop?: boolean };
 };
 
 export const projects: Project[] = [
@@ -45,7 +46,8 @@ export const projects: Project[] = [
     preview: {
       src: moodForThoughtImage.src,
       blurDataURL: moodForThoughtImage.blurDataURL,
-      alt: "Mood for Thought landing page preview with colorful creative direction cards",
+      motionSrc: moodForThoughtMotion.src,
+      alt: "Mood for Thought showing three creative directions for a bakery, each with its own colors and style",
     },
     recognition: "Personal Project",
     description:
