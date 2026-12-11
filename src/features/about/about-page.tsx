@@ -28,6 +28,7 @@ const skillGroups = [
       { label: "OpenAI API", logo: "openai", description: "Add AI features with structured, predictable responses." },
       { label: "Node.js", logo: "nodedotjs", description: "Run JavaScript on the server for backend applications." },
       { label: "Express.js", logo: "express", description: "Build web APIs with routing and middleware." },
+      { label: "Resend", logo: "resend", description: "Send emails from web apps through an API." },
       { label: "Laravel", logo: "laravel", description: "Build PHP applications with routing and controllers." },
     ],
   },
@@ -43,6 +44,8 @@ const skillGroups = [
   {
     label: "Cloud & DevOps",
     skills: [
+      { label: "Docker", logo: "docker", description: "Run apps and databases in containers for local development." },
+      { label: "Railway", logo: "railway", description: "Work with web apps and databases hosted in the cloud." },
       { label: "GitHub Actions", logo: "githubactions", description: "Run automated checks on every pull request." },
       { label: "Amazon EC2", logo: "amazon-ec2", description: "Run applications on configurable cloud servers." },
       { label: "Amazon S3", logo: "amazon-s3", description: "Store files and assets in cloud object storage." },

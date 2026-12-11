@@ -162,10 +162,11 @@ export const workExperience = [
     current: true,
     highlights: [
       "Rebuilt most pages of an internal web app in React and TypeScript, with a Laravel and PostgreSQL backend.",
+      "Moved the app's email to Resend, and worked with its Docker development setup and Railway hosting.",
       "Troubleshoot hardware, software, account, and network problems.",
       "Find and fix bugs, test changes, and improve accessibility and dark mode.",
     ],
-    tags: ["React", "TypeScript", "Laravel", "PostgreSQL", "IT Support"],
+    tags: ["React", "TypeScript", "Laravel", "PostgreSQL", "Docker", "Railway", "Resend", "IT Support"],
   },
   {
     company: "NexVision Innovations Inc.",

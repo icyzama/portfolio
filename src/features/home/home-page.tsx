@@ -49,7 +49,7 @@ export function HomePage() {
             Web · AI · DevOps
           </p>
           <Tags
-            items={["React", "TypeScript", "PostgreSQL", "OpenAI API", "GitHub Actions", "AWS"]}
+            items={["React", "TypeScript", "PostgreSQL", "OpenAI API", "GitHub Actions", "Docker", "AWS"]}
           />
         </section>
         <nav className="home-navigation" aria-label="Explore the portfolio">
