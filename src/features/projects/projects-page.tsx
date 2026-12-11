@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { PreviewImage } from "@/components/ui/preview-image";
+import { Carousel } from "@/components/ui/carousel";
 import { Asset } from "@/components/ui/design";
 import { EditorialHero, EditorialTags, EditorialLink } from "@/components/ui/editorial";
 import { projects, type Project } from "@/content/portfolio";
@@ -14,16 +15,46 @@ import { TitlePanel } from "@/components/ui/title-panel";
 
 const categories = ["All", "Hackathon", "University Project", "Personal"];
 const categoryLabels = ["All Projects", "Hackathons", "University Projects", "Personal Projects"];
-export function ProjectsPage({ featured }: { featured?: number }) {
+export function ProjectsPage({ featured = false }: { featured?: boolean }) {
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const matching = category === "All" ? projects : projects.filter((project) => project.category === category);
-  const visible = featured ? matching.slice(0, featured) : matching;
+  const visible = matching;
   function show(project: Project) {
     setSelected(project);
     dialog.current?.showModal();
   }
+  const cards = visible.map((project) => (
+      <article className={styles.card} key={project.slug}>
+        <div className={styles.meta}><span className={styles.number} aria-hidden="true">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span><span>{project.year}<br />{project.category}</span></div>
+        <p className={styles.recognition}>{project.icon && <Asset src={project.icon} width={14} />}{project.recognition}</p>
+        {project.status && <p className={styles.status}>{project.status}</p>}
+        <h2>{project.name}</h2>
+        {project.subtitle && <p className={styles.fullTitle}>{project.subtitle}</p>}
+        <p className={styles.description}>{project.description}</p>
+        {project.preview && (
+          <figure className={styles.projectPreview}>
+            <div
+              aria-hidden="true"
+              className={styles.previewBackdrop}
+              style={{ backgroundImage: project.preview.blurDataURL ? `url(${project.preview.blurDataURL})` : undefined }}
+            />
+            <PreviewImage
+              src={project.preview.src}
+              alt={project.preview.alt}
+              sizes={featured ? "(max-width: 700px) calc(100vw - 96px), 440px" : category === "All" ? "(max-width: 700px) calc(100vw - 96px), (max-width: 970px) 40vw, (max-width: 1300px) 27vw, 20vw" : "(max-width: 700px) calc(100vw - 96px), 300px"}
+              className={`${styles.previewImage} ${project.preview.zoom ? styles.previewZoom : ""} ${project.preview.cropTop ? styles.previewCropTop : ""}`}
+              fill
+            />
+            {/* Covers the still picture, except for visitors who prefer reduced motion. */}
+            {project.preview.motionSrc && <Image className={styles.previewMotion} src={project.preview.motionSrc} alt="" fill loading="lazy" unoptimized />}
+          </figure>
+        )}
+        <EditorialTags items={project.tags} />
+        <div className={styles.cardFooter}><button type="button" className={pageStyles.button} onClick={() => show(project)} aria-haspopup="dialog">VIEW PROJECT <span aria-hidden="true">↗</span></button></div>
+      </article>
+    ));
   return (
     <div className={`${pageStyles.surface} focus-sections`}>
       <TitlePanel label="Projects introduction">
@@ -63,38 +94,9 @@ export function ProjectsPage({ featured }: { featured?: number }) {
         ))}
       </div>}
       <section id="projects-panel" className={`${styles.section} screen-panel`} {...(featured ? { "aria-label": "Featured projects" } : { role: "tabpanel", "aria-labelledby": `project-tab-${categories.indexOf(category)}` })}>
-        <div className={`${styles.grid} ${category !== "All" ? styles.compactProjectGrid : ""}`}>
-          {visible.map((project) => (
-            <article className={styles.card} key={project.slug}>
-              <div className={styles.meta}><span className={styles.number} aria-hidden="true">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span><span>{project.year}<br />{project.category}</span></div>
-              <p className={styles.recognition}>{project.icon && <Asset src={project.icon} width={14} />}{project.recognition}</p>
-              {project.status && <p className={styles.status}>{project.status}</p>}
-              <h2>{project.name}</h2>
-              {project.subtitle && <p className={styles.fullTitle}>{project.subtitle}</p>}
-              <p className={styles.description}>{project.description}</p>
-              {project.preview && (
-                <figure className={styles.projectPreview}>
-                  <div
-                    aria-hidden="true"
-                    className={styles.previewBackdrop}
-                    style={{ backgroundImage: project.preview.blurDataURL ? `url(${project.preview.blurDataURL})` : undefined }}
-                  />
-                  <PreviewImage
-                    src={project.preview.src}
-                    alt={project.preview.alt}
-                    sizes={featured ? "(max-width: 700px) calc(100vw - 96px), 30vw" : category === "All" ? "(max-width: 700px) calc(100vw - 96px), (max-width: 970px) 40vw, (max-width: 1300px) 27vw, 20vw" : "(max-width: 700px) calc(100vw - 96px), 300px"}
-                    className={`${styles.previewImage} ${project.preview.zoom ? styles.previewZoom : ""} ${project.preview.cropTop ? styles.previewCropTop : ""}`}
-                    fill
-                  />
-                  {/* Covers the still picture, except for visitors who prefer reduced motion. */}
-                  {project.preview.motionSrc && <Image className={styles.previewMotion} src={project.preview.motionSrc} alt="" fill loading="lazy" unoptimized />}
-                </figure>
-              )}
-              <EditorialTags items={project.tags} />
-              <div className={styles.cardFooter}><button type="button" className={pageStyles.button} onClick={() => show(project)} aria-haspopup="dialog">VIEW PROJECT <span aria-hidden="true">↗</span></button></div>
-            </article>
-          ))}
-        </div>
+        {featured
+          ? <Carousel label="Featured projects" focus start={1}>{cards}</Carousel>
+          : <div className={`${styles.grid} ${category !== "All" ? styles.compactProjectGrid : ""}`}>{cards}</div>}
         {visible.length === 0 && <p className={styles.empty}>No projects in this category yet.</p>}
         {featured && <p className={styles.seeAll}><Link className={pageStyles.button} href="/projects" data-full-page>SEE ALL {projects.length} PROJECTS →</Link></p>}
       </section>

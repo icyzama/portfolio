@@ -44,7 +44,7 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
           <h2 id="organizations-title">LEARNING WITH COMMUNITY.</h2>
           <p className={styles.sectionDescription}>Taking on student leadership roles and creating opportunities to learn and build together.</p>
         </header>
-        <Carousel label="Student leadership roles">
+        <Carousel label="Student leadership roles" focus start={1}>
           {organizations.map((item, index) => (
             <article className={styles.organizationCard} key={`${item.name}-${item.role}`}>
               <ExperiencePhoto src={item.photo} alt={item.photoAlt ?? `${item.name} event photo`} fit={item.photoFit} />
@@ -54,7 +54,7 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
                 <p className={styles.role}>{item.role}</p>
                 <p className={styles.period}>{item.period}</p>
                 <p className={styles.description}>{item.description}</p>
-                {item.highlights && <div className={styles.contributions}><h4>HOW I CONTRIBUTE</h4><ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul></div>}
+                {item.highlights && <details className={styles.contributions}><summary><h4>HOW I CONTRIBUTE</h4><span className={styles.toggle} aria-hidden="true" /></summary><ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul></details>}
                 <div className={styles.organizationCardFooter}>
                   <EditorialTags items={item.tags} />
                   {item.link && <a className={`${pageStyles.button} ${styles.orgLink}`} href={item.link} target="_blank" rel="noreferrer">VIEW ORGANIZATION <span aria-hidden="true">↗</span></a>}

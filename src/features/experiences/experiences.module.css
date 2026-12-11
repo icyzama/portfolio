@@ -98,9 +98,8 @@
 .mediaLogo { width: 200px; max-width: 100%; height: auto; }
 .internshipDates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; font-size: 14px; }
 @media (max-width: 700px) { .internshipMedia { border-right: 0; border-bottom: var(--rule); } .internshipMedia:has(.mediaFill) { min-height: 280px; } }
-/* Carousel cards: the picture sits beside the text, so each card stays short. */
-.organizationCard { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
-.organizationCard > .photo { height: auto; min-height: 200px; border-bottom: 0; border-right: var(--rule); }
+/* Compact carousel cards. */
+.organizationCard > .photo { height: 170px; }
 .internship { grid-template-columns: 250px minmax(0, 1fr); }
 .organizationCardBody, .internshipCopy { padding: 18px 20px; }
 .organizationCardBody h3 { font-size: 20px; }
@@ -114,6 +113,13 @@
 .internshipDates { margin-bottom: 8px; }
 .current { padding: 4px 8px; }
 @media (max-width: 1000px) {
-  .organizationCard, .internship { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .organizationCard > .photo, .internshipMedia, .internshipMedia:has(.mediaFill) { min-height: 0; height: 170px; border-right: 0; border-bottom: var(--rule); }
+  .internship { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .internshipMedia, .internshipMedia:has(.mediaFill) { min-height: 0; height: 170px; border-right: 0; border-bottom: var(--rule); }
 }
+.contributions summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; }
+.contributions summary::-webkit-details-marker { display: none; }
+.toggle { border: 1.5px solid var(--foreground); background: var(--background); padding: 6px 14px; font-size: 11px; font-weight: 800; transition: background 160ms ease; }
+.toggle::after { content: "SHOW +"; }
+.contributions[open] .toggle { background: var(--accent); }
+.contributions[open] .toggle::after { content: "HIDE −"; }
+@media (hover: hover) { .contributions summary:hover .toggle { background: var(--accent); } }
