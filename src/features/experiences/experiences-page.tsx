@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Carousel } from "@/components/ui/carousel";
 import { PreviewImage } from "@/components/ui/preview-image";
 import { organizations, projects, workExperience } from "@/content/portfolio";
 import styles from "./experiences.module.css";
@@ -44,25 +43,26 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
           <h2 id="organizations-title">LEARNING WITH COMMUNITY.</h2>
           <p className={styles.sectionDescription}>Taking on student leadership roles and creating opportunities to learn and build together.</p>
         </header>
-        <Carousel label="Student leadership roles" focus start={1}>
-          {organizations.map((item, index) => (
+        <div className={styles.organizationGrid}>
+          {organizations.map((item) => (
             <article className={styles.organizationCard} key={`${item.name}-${item.role}`}>
-              <ExperiencePhoto src={item.photo} alt={item.photoAlt ?? `${item.name} event photo`} fit={item.photoFit} />
-              <div className={styles.organizationCardBody}>
-                <p className={styles.eyebrow}>{String(index + 1).padStart(2, "0")} / {String(organizations.length).padStart(2, "0")} · STUDENT ORGANIZATION</p>
-                <h3>{item.name}</h3>
+              <ExperiencePhoto src={item.photo} alt={item.photoAlt ?? `${item.name} event photo`} fit={item.photoFit} sizes="(max-width: 1199px) 180px, 25vw" />
+              <div className={styles.organizationCardHead}>
+                <h3>{item.shortName}</h3>
                 <p className={styles.role}>{item.role}</p>
                 <p className={styles.period}>{item.period}</p>
-                <p className={styles.description}>{item.description}</p>
-                {item.highlights && <details className={styles.contributions}><summary><h4>HOW I CONTRIBUTE</h4><span className={styles.toggle} aria-hidden="true" /></summary><ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul></details>}
-                <div className={styles.organizationCardFooter}>
-                  <EditorialTags items={item.tags} />
-                  {item.link && <a className={`${pageStyles.button} ${styles.orgLink}`} href={item.link} target="_blank" rel="noreferrer">VIEW ORGANIZATION <span aria-hidden="true">↗</span></a>}
-                </div>
               </div>
+              <details className={styles.contributions}>
+                <summary><h4>WHAT I DID</h4><span className={styles.toggle} aria-hidden="true" /></summary>
+                {item.name !== item.shortName && <p className={styles.fullName}>{item.name}</p>}
+                <p className={styles.description}>{item.description}</p>
+                {item.highlights && <ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}
+                <div><EditorialTags items={item.tags} /></div>
+                {item.link && <a className={`${pageStyles.button} ${styles.orgLink}`} href={item.link} target="_blank" rel="noreferrer">VIEW ORGANIZATION <span aria-hidden="true">↗</span></a>}
+              </details>
             </article>
           ))}
-        </Carousel>
+        </div>
         {highlights && <p className={styles.seeAll}><Link className={pageStyles.button} href="/experiences?tab=orgs" data-full-page>SEE ALL EXPERIENCES →</Link></p>}
       </section>
 
@@ -100,7 +100,7 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
           <h2 id="internship-title">LEARNING BY BUILDING.</h2>
           <p className={styles.sectionDescription}>Applying development, testing, and IT skills in professional teams.</p>
         </header>
-        <Carousel label="Internships">
+        <div className={styles.internshipGrid}>
         {workExperience.map((item) => (
           <article className={styles.internship} key={item.company}>
             <div className={styles.internshipMedia}>
@@ -120,7 +120,7 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
             </div>
           </article>
         ))}
-        </Carousel>
+        </div>
       </section>
       </div>
     </div>

@@ -17,22 +17,14 @@
 .tabNumber { font-size: 10px; opacity: .65; }
 .panel { min-height: 0; }
 .panel:focus-visible { outline-color: var(--foreground); outline-offset: -5px; }
-.organizationCard { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: var(--rule); background: var(--background); box-shadow: var(--shadow-card, 5px 5px 0 var(--foreground)); }
-.organizationCard > .photo { height: clamp(220px, 23vw, 330px); margin: 0; border: 0; border-bottom: var(--rule); }
-.organizationCardBody { display: flex; flex: 1; min-width: 0; flex-direction: column; padding: clamp(20px, 2.2vw, 30px); }
-.organizationCardBody h3 { margin-top: 8px; font-size: clamp(19px, 1.8vw, 25px); line-height: 1.12; letter-spacing: -.04em; white-space: normal; }
-.organizationCardBody .description { margin-top: 12px; }
-.organizationCardBody .contributions { margin-top: 16px; }
-.organizationCardFooter { margin-top: auto; }
-.organizationCardBody .orgLink { width: 100%; margin-top: 18px; }
 .role { display: inline-block; border-left: 3px solid var(--orange); background: var(--background); margin-top: 12px; padding: 5px 9px; font-size: 12px; font-weight: 800; line-height: 1.5; }
 .period { margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--text-muted, #4c4b46); }
 .description { font-size: 13px; line-height: 1.7; color: var(--text-muted, #4c4b46); }
 .contributions { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--foreground); }
 .contributions h4 { font-size: 10px; letter-spacing: 1px; white-space: normal; }
-.contributions ul, .responsibilities { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 8px; }
-.contributions li, .responsibilities li { position: relative; padding-left: 18px; font-size: 13px; line-height: 1.65; }
-.contributions li::before, .responsibilities li::before { content: ""; position: absolute; top: .6em; left: 0; width: 6px; height: 6px; background: var(--orange); }
+.contributions > ul, .responsibilities { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 8px; }
+.contributions > ul li, .responsibilities li { position: relative; padding-left: 18px; font-size: 13px; line-height: 1.65; }
+.contributions > ul li::before, .responsibilities li::before { content: ""; position: absolute; top: .6em; left: 0; width: 6px; height: 6px; background: var(--orange); }
 .section { display: block; min-height: 0; padding: clamp(20px, 2.2vw, 32px) var(--page-gutter, clamp(24px, 4vw, 56px)); border-bottom: var(--rule); }
 .section[hidden] { display: none; }
 .sectionHeading { display: grid; justify-items: start; gap: 7px; margin-bottom: 18px; }
@@ -87,18 +79,13 @@
 .mediaLogo { width: 200px; max-width: 100%; height: auto; }
 .internshipDates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; font-size: 14px; }
 @media (max-width: 700px) { .internshipMedia { border-right: 0; border-bottom: var(--rule); } .internshipMedia:has(.mediaFill) { min-height: 280px; } }
-/* Compact carousel cards. */
-.organizationCard > .photo { height: 170px; }
-.internship { grid-template-columns: 250px minmax(0, 1fr); }
-.organizationCardBody, .internshipCopy { padding: 18px 20px; }
-.organizationCardBody h3 { font-size: 20px; }
+/* Compact cards. */
+.internshipCopy { padding: 18px 20px; }
+.internship { grid-template-columns: 220px minmax(0, 1fr); }
 .internshipCopy h3 { margin: 6px 0 10px; font-size: 22px; }
-.organizationCardBody .description { margin-top: 8px; line-height: 1.5; }
-.organizationCardBody .contributions { margin-top: 10px; padding-top: 10px; }
-.contributions ul, .responsibilities { gap: 4px; margin-top: 6px; }
-.contributions li, .responsibilities li { line-height: 1.5; }
+.contributions > ul, .responsibilities { gap: 4px; margin-top: 6px; }
+.contributions > ul li, .responsibilities li { line-height: 1.5; }
 .role, .period { margin-top: 8px; }
-.organizationCardBody .orgLink { margin-top: 12px; }
 .internshipDates { margin-bottom: 8px; }
 .current { padding: 4px 8px; }
 @media (max-width: 1000px) {
@@ -112,3 +99,31 @@
 .contributions[open] .toggle { background: var(--accent); }
 .contributions[open] .toggle::after { content: "HIDE −"; }
 @media (hover: hover) { .contributions summary:hover .toggle { background: var(--accent); } }
+
+/* Every card is visible at once, and the cards stay still. */
+.internshipGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-right: 5px; }
+.organizationGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 22px; padding-right: 5px; }
+.panel :is(.organizationCard, .internship) { opacity: 1; transform: none; transition: none; }
+.organizationCard { display: flex; min-width: 0; flex-direction: column; border: var(--rule); background: var(--background); box-shadow: var(--shadow-card, 4px 4px 0 var(--foreground)); }
+.organizationCard > .photo { height: 130px; margin: 0; border: 0; border-bottom: var(--rule); }
+.organizationCardHead { min-width: 0; padding: 14px 16px; }
+.organizationCardHead h3 { font-size: 17px; line-height: 1.2; letter-spacing: -.03em; white-space: normal; }
+.organizationCard .contributions { margin: 0; padding: 10px 16px; }
+.organizationCard .contributions[open] { padding-bottom: 18px; }
+.fullName { margin-top: 10px; font-size: 13px; font-weight: 800; line-height: 1.4; }
+.contributions .description { margin-top: 10px; line-height: 1.5; }
+.organizationCard .orgLink { width: 100%; margin-top: 14px; }
+@media (min-width: 1200px) {
+  /* Room for two lines each, so closed cards line up. */
+  .organizationCardHead { display: flex; min-height: 130px; flex-direction: column; align-items: flex-start; }
+  .organizationCardHead .period { margin-top: auto; padding-top: 8px; }
+}
+@media (max-width: 1199px) {
+  .internshipGrid { grid-template-columns: minmax(0, 1fr); }
+  .organizationGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .organizationCard { display: grid; grid-template-columns: 110px minmax(0, 1fr); }
+  .organizationCard > .photo { height: 100%; min-height: 110px; border-right: var(--rule); border-bottom: 0; }
+  .organizationCard .photoImage { position: absolute; inset: 0; object-fit: cover; }
+  .organizationCard .contributions { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) { .organizationGrid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
