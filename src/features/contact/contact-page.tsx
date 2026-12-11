@@ -1,13 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Asset } from "@/components/ui/design";
-import { EditorialHero } from "@/components/ui/editorial";
-import editorialStyles from "@/components/ui/editorial.module.css";
 import { profile } from "@/content/profile";
 import successStyles from "./contact-success.module.css";
 import pageStyles from "@/components/ui/page-system.module.css";
-import { TitlePanel } from "@/components/ui/title-panel";
 import styles from "./contact-page.module.css";
 
 export function ContactPage() {
@@ -61,50 +57,13 @@ export function ContactPage() {
   }
   return (
     <div className={`${pageStyles.surface} ${styles.surface} focus-sections`}>
-      <TitlePanel label="Contact introduction" className={styles.intro}>
-        <EditorialHero
-          label="04 / CONTACT"
-          title="LET’S"
-          highlight="TALK."
-          description="Choose a contact channel or send me a message about a project, opportunity, or collaboration."
-          topics={["EMAIL", "LINKEDIN", "GITHUB"]}
-          className={editorialStyles.openingHero}
-        />
-      </TitlePanel>
-      <div className="contact-links">
-        <a href={`mailto:${profile.email}`}>
-          <span className="contact-icon" aria-hidden="true">
-            <Asset src="/skills/contact-gmail.svg" width={30} height={23} />
-          </span>
-          <span>
-            <small>EMAIL</small>
-            <strong>{profile.email}</strong>
-          </span>
-          <span className={styles.arrow} aria-hidden="true">↗</span>
-        </a>
-        <a href={profile.github}>
-          <span className="contact-icon" aria-hidden="true">
-            <Asset src="/skills/contact-github.svg" width={30} />
-          </span>
-          <span>
-            <small>GITHUB</small>
-            <strong>github.com/icyzama</strong>
-          </span>
-          <span className={styles.arrow} aria-hidden="true">↗</span>
-        </a>
-        <a href={profile.linkedin}>
-          <span className="contact-icon" aria-hidden="true">
-            <Asset src="/skills/contact-linkedin.svg" width={30} />
-          </span>
-          <span>
-            <small>LINKEDIN</small>
-            <strong>linkedin.com/in/reynaldquijano</strong>
-          </span>
-          <span className={styles.arrow} aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div className="contact-grid screen-panel">
-        <form className="contact-form" onSubmit={submit} aria-busy={sending}>
+      <div className={`${styles.grid} screen-panel`}>
+        <section className={styles.intro} aria-labelledby="contact-title">
+          <p className={styles.eyebrow}>04 / CONTACT</p>
+          <h1 id="contact-title">LET’S<br /><span>TALK.</span></h1>
+          <p className={styles.caption}><span aria-hidden="true" />Job, project, or just hello</p>
+        </section>
+        <form className={`contact-form ${styles.form}`} onSubmit={submit} aria-busy={sending}>
           <div className={styles.formHeading}>
             <p className={styles.eyebrow}>01 / DIRECT MESSAGE</p>
             <h2>SEND A MESSAGE.</h2>
@@ -181,26 +140,28 @@ export function ContactPage() {
             {failed && <> <a href={draftEmail}>Send it as an email instead →</a></>}
           </p>
         </form>
-        <aside className="contact-aside">
-          <h2>
-            LET&apos;S BUILD
-            <br />
-            SOMETHING
-            <br />
-            TOGETHER.
-          </h2>
-          <p>
-            Whether it’s a quick question, a collab idea, or a full project —
-            I’m always happy to chat.
-          </p>
-          <div className="response-note">
-            <p className="eyebrow">RESPONSE TIME</p>
-            <span>
-              <i />
-              Usually within 24 hours
-            </span>
-          </div>
+        <aside className={styles.offer}>
+          <h2>LET’S BUILD<br />SOMETHING<br />TOGETHER.</h2>
+          <p>I usually reply within 24 hours</p>
+          <span className={styles.square} aria-hidden="true" />
         </aside>
+        <nav className={styles.channels} aria-label="Contact links">
+          <a href={`mailto:${profile.email}`} data-tone="yellow">
+            <span className={styles.dot} aria-hidden="true" />
+            <span><strong>Email</strong><small>{profile.email}</small></span>
+            <b aria-hidden="true">→</b>
+          </a>
+          <a href={profile.linkedin} data-tone="orange">
+            <span className={styles.dot} aria-hidden="true" />
+            <span><strong>LinkedIn</strong><small>in/reynaldquijano</small></span>
+            <b aria-hidden="true">→</b>
+          </a>
+          <a href={profile.github} data-tone="blue">
+            <span className={styles.dot} aria-hidden="true" />
+            <span><strong>GitHub</strong><small>icyzama</small></span>
+            <b aria-hidden="true">→</b>
+          </a>
+        </nav>
       </div>
       <dialog
         ref={sendingDialog}
