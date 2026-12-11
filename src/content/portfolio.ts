@@ -51,8 +51,8 @@ export const projects: Project[] = [
     },
     recognition: "Personal Project",
     description:
-      "A web app that turns a rough idea into three creative directions to compare, refine, and grow into a moodboard. I built it with Next.js and the OpenAI API, using structured outputs, and GitHub Actions checks every pull request.",
-    tags: ["OpenAI API", "Next.js", "TypeScript", "GitHub Actions"],
+      "A web app that turns a rough idea into three creative directions to compare, refine, and grow into a moodboard. I built it with Next.js and the OpenAI API, using structured outputs.",
+    tags: ["OpenAI API", "Next.js", "TypeScript"],
     year: "2026",
     category: "Personal",
     status: "In Progress",
