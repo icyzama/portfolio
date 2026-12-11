@@ -38,7 +38,6 @@
   box-shadow: 6px 6px 0 var(--foreground);
 }
 .portrait { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.17); transform-origin: 50% 70%; }
-.portraitDepth { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .nameTag { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; margin-top: -26px; padding: 12px 20px; background: var(--foreground); color: var(--background); text-align: center; }
 .nameTag strong { font-family: var(--font-archivo-black), Arial, sans-serif; font-size: 16px; font-weight: 400; line-height: 1.3; letter-spacing: -.02em; text-transform: uppercase; }
 .nameTag span { font-size: 11px; font-weight: 600; line-height: 1.4; }
