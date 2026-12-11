@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
 import { PreviewImage } from "@/components/ui/preview-image";
 import { Tags } from "@/components/ui/tags";
-import { internship, organizations, projects } from "@/content/portfolio";
+import { organizations, projects, workExperience } from "@/content/portfolio";
 import { ExperienceTabs } from "./experience-tabs";
 
 const hackathons = projects.filter(
@@ -20,16 +20,18 @@ export function ExperiencesPage({ tab }: { tab?: string }) {
         <section aria-labelledby="work-title" hidden={activeTab !== 0}>
           <h2 id="work-title">Work experience</h2>
           <div className="rows">
-            <article className="row">
-              <p className="muted">{internship.period}</p>
-              <div>
-                <h3>{internship.role}</h3>
-                <p className="role">{internship.company}</p>
-                <p className="muted">{internship.summary}</p>
-                <ul className="bullets">{internship.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
-                <Tags items={internship.tags} />
-              </div>
-            </article>
+            {workExperience.map((item) => (
+              <article className="row" key={item.company}>
+                <p className="muted">{item.period}</p>
+                <div>
+                  <h3>{item.role}</h3>
+                  <p className="role">{item.company}</p>
+                  <p className="muted">{item.summary}</p>
+                  <ul className="bullets">{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+                  <Tags items={item.tags} />
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 

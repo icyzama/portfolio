@@ -10,7 +10,7 @@ export const profile = {
   expectedGraduation,
   bio: [
     "I’m a fourth-year BS Information Technology student at National University Manila, specializing in Mobile and Web Applications. I build responsive, database-driven applications with PostgreSQL, Express.js, React, Node.js, and TypeScript.",
-    "As a Full Stack Developer Intern at NexVision Innovations, I develop CRM features alongside a product team. My project work also covers UI/UX design, quality assurance, and project coordination.",
+    "I’m currently an IT Intern at Upturn Business Solutions, where I work on websites and internal tools and troubleshoot technical problems. Before that, as a Full Stack Developer Intern at NexVision Innovations, I developed the company’s NexCRM and tested its HRIS. My project work also covers UI/UX design, quality assurance, and project coordination.",
     "Outside of development, I direct marketing for AWS Student User Group Philippines and previously led AWS Learning Club - Legarda. I’m working toward a career in cloud and data engineering.",
   ],
 };

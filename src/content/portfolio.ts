@@ -140,18 +140,32 @@ export type Organization = {
   link?: string;
 };
 
-export const internship = {
-  company: "NexVision Innovations Inc.",
-  role: "Full Stack Developer Intern",
-  period: "Sep 2026 - Present",
-  summary: "Building CRM features across the stack with a professional product development team.",
-  highlights: [
-    "Develop and maintain CRM features using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
-    "Work with APIs, databases, and application logic to support reliable data flow.",
-    "Collaborate with the development team to debug, test, and improve application components.",
-  ],
-  tags: ["PostgreSQL", "Express.js", "React", "Node.js", "TypeScript"],
-};
+export const workExperience = [
+  {
+    company: "Upturn Business Solutions",
+    role: "IT Intern",
+    period: "Nov 2026 - Present",
+    summary: "Working on the company website and internal tools, and providing IT support.",
+    highlights: [
+      "Work on the company website and web-based internal tools.",
+      "Troubleshoot hardware, software, account, and network problems.",
+      "Diagnose and resolve website issues.",
+    ],
+    tags: ["Web Development", "IT Support", "Troubleshooting"],
+  },
+  {
+    company: "NexVision Innovations Inc.",
+    role: "Full Stack Developer Intern",
+    period: "Sep 2026 - Dec 2026",
+    summary: "Developed the company’s NexCRM across the full stack and tested its HRIS.",
+    highlights: [
+      "Developed and maintained full-stack NexCRM features using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
+      "Tested the HRIS through manual and automated testing, using test cases and bug reports.",
+      "Collaborated with the development team to debug, test, and improve application components.",
+    ],
+    tags: ["PostgreSQL", "Express.js", "React", "Node.js", "TypeScript", "Quality Assurance"],
+  },
+];
 
 export const organizations: Organization[] = [
   {
