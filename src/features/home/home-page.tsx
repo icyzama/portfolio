@@ -51,6 +51,9 @@ export function HomePage() {
           <Tags
             items={["React", "TypeScript", "PostgreSQL", "OpenAI API", "GitHub Actions", "Docker", "AWS"]}
           />
+          <p className="home-story">
+            <ActionLink href="#about" tone="yellow">START MY STORY ↓</ActionLink>
+          </p>
         </section>
         <nav className="home-navigation" aria-label="Explore the portfolio">
           {navigation.map((item) => (
