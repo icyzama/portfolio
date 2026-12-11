@@ -103,3 +103,9 @@
 .seeAll { margin-top: 28px; }
 .previewMotion { z-index: 2; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) { .previewMotion { display: none; } }
+
+/* Project pictures zoom a little on hover. The scale property leaves each picture's own transform alone. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .projectPreview :is(.previewImage, .previewMotion) { transition: scale 350ms ease; }
+  .card:hover .projectPreview :is(.previewImage, .previewMotion) { scale: 1.05; }
+}

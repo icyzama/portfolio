@@ -36,13 +36,9 @@ export function HomePage() {
         <section className="home-intro">
           <p className="eyebrow">Information Technology Student</p>
           <h2>
-            TURNING
-            <br />
-            CONCEPTS
-            <br />
-            INTO
-            <br />
-            SOLUTIONS
+            {["TURNING", "CONCEPTS", "INTO", "SOLUTIONS"].map((word) => (
+              <span className="headline-line" key={word}>{word} </span>
+            ))}
           </h2>
           <p className="intro-caption">
             <span />
