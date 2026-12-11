@@ -63,83 +63,65 @@ export function ContactPage() {
           <h1 id="contact-title">LET’S<br /><span>TALK.</span></h1>
           <p className={styles.caption}><span aria-hidden="true" />Job, project, or just hello</p>
         </section>
-        <form className={`contact-form ${styles.form}`} onSubmit={submit} aria-busy={sending}>
-          <div className={styles.formHeading}>
-            <p className={styles.eyebrow}>01 / DIRECT MESSAGE</p>
-            <h2>SEND A MESSAGE.</h2>
-          </div>
-          <fieldset className="contact-fields" disabled={sending}>
-          <div className="form-pair">
-            <label>
-              <span className={styles.label}>Your name</span>
-              <input
-                name="name"
-                placeholder="Your name"
-                autoComplete="name"
-                required
-                maxLength={100}
-              />
-            </label>
-            <label>
-              <span className={styles.label}>Email address</span>
-              <input
-                name="email"
-                type="email"
-                placeholder="your@email.com"
-                autoComplete="email"
-                required
-                maxLength={254}
-              />
-            </label>
-          </div>
-          <div className="form-pair">
-            <label>
-              <span className={styles.label}>Reason</span>
-              <select name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} required>
-                <option value="" disabled>Choose a reason</option>
-                <option value="job">Job or internship</option>
-                <option value="project">Freelance project</option>
-                <option value="collaboration">Collaboration</option>
-                <option value="general">General question</option>
-              </select>
-            </label>
-            <label>
-              <span className={styles.label}>Company (optional)</span>
-              <input name="organization" placeholder="Company or organization" maxLength={120} autoComplete="organization" />
-            </label>
-          </div>
-          {topic === "project" && (
-            <label>
-              <span className={styles.label}>Timeline (optional)</span>
-              <select name="timeline" defaultValue="">
-                <option value="">Project timeline (optional)</option>
-                <option value="asap">As soon as possible</option>
-                <option value="within-month">Within a month</option>
-                <option value="one-to-three-months">1–3 months</option>
-                <option value="flexible">Flexible / still planning</option>
-              </select>
-            </label>
-          )}
-          <label>
-            <span className={styles.label}>Message</span>
-            <textarea
-              name="message"
-              placeholder="Share a little context about what you have in mind..."
-              required
-              maxLength={5000}
-              rows={5}
-            />
-          </label>
-          </fieldset>
-          <button ref={submitButton} type="submit" className="action action-yellow" disabled={sending}>
-            {sending ? "SENDING…" : "SEND MESSAGE →"}
-          </button>
-          <p className="form-note sr-only">Sends your message directly to Reynald’s inbox.</p>
-          <p className="form-status" role={failed ? "alert" : "status"} aria-live="polite">
-            {status}
-            {failed && <> <a href={draftEmail}>Send it as an email instead →</a></>}
-          </p>
-        </form>
+        <div className={styles.desk}>
+          <form className={styles.terminal} onSubmit={submit} aria-busy={sending} aria-labelledby="contact-form-title">
+            <div className={styles.bar}>
+              <span className={styles.lights} aria-hidden="true"><i /><i /><i /></span>
+              <h2 id="contact-form-title">send a message</h2>
+            </div>
+            <fieldset className={styles.lines} disabled={sending}>
+              <p className={styles.command} aria-hidden="true"><b>icyzama ~ $</b> ./say-hello.sh</p>
+              <label>
+                <span>name:</span>
+                <input name="name" placeholder="Your name" autoComplete="name" required maxLength={100} />
+              </label>
+              <label>
+                <span>email:</span>
+                <input name="email" type="email" placeholder="your@email.com" autoComplete="email" required maxLength={254} />
+              </label>
+              <label>
+                <span>company:</span>
+                <input name="organization" placeholder="Optional" maxLength={120} autoComplete="organization" />
+              </label>
+              <label>
+                <span>reason:</span>
+                <select name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} required>
+                  <option value="" disabled>Choose a reason</option>
+                  <option value="job">Job or internship</option>
+                  <option value="project">Freelance project</option>
+                  <option value="collaboration">Collaboration</option>
+                  <option value="general">General question</option>
+                </select>
+              </label>
+              {topic === "project" && (
+                <label>
+                  <span>timeline:</span>
+                  <select name="timeline" defaultValue="">
+                    <option value="">Optional</option>
+                    <option value="asap">As soon as possible</option>
+                    <option value="within-month">Within a month</option>
+                    <option value="one-to-three-months">1–3 months</option>
+                    <option value="flexible">Flexible / still planning</option>
+                  </select>
+                </label>
+              )}
+              <label className={styles.message}>
+                <span>message:</span>
+                <textarea name="message" placeholder="What’s on your mind?" required maxLength={5000} rows={4} />
+              </label>
+            </fieldset>
+            <div className={styles.run}>
+              <button ref={submitButton} type="submit" className="action action-yellow" disabled={sending}>
+                {sending ? "SENDING…" : "SEND MESSAGE →"}
+              </button>
+              <p># goes straight to my inbox</p>
+            </div>
+            <div className={styles.status} role={failed ? "alert" : "status"} aria-live="polite">
+              {status && <p>{status}</p>}
+              {failed && <a href={draftEmail}>Send it as an email instead →</a>}
+            </div>
+          </form>
+        </div>
         <aside className={styles.offer}>
           <h2>LET’S BUILD<br />SOMETHING<br />TOGETHER.</h2>
           <p>I usually reply within 24 hours</p>

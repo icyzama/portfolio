@@ -29,7 +29,7 @@ Contact emails repeat these colors inline in `src/features/contact/contact-email
 
 - Archivo Black for headings and buttons, DM Sans for everything else.
 - Page introductions fill the first screen.
-- Contact uses the Home grid: a headline, a color block, and link rows around the form.
+- Contact uses the Home grid: a headline, a color block, and link rows around a terminal-style form.
 - Scrolling snaps gently to sections.
 
 ## Copy
