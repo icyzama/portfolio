@@ -7,7 +7,7 @@ import { profile } from "@/content/profile";
 import { skillGroups } from "@/content/skills";
 
 const facts = [
-  ["Current role", "Full Stack Developer Intern, NexVision Innovations"],
+  ["Current role", "IT Intern, Upturn Business Solutions"],
   ["Education", "BS Information Technology, National University Manila"],
   ["Expected graduation", profile.expectedGraduation],
   ["Location", "Manila, Philippines"],

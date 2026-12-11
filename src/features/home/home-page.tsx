@@ -3,10 +3,15 @@ import Link from "next/link";
 import portrait from "../../../public/figma/about-img74051.png";
 import { ContactCta } from "@/components/ui/contact-cta";
 import { PreviewImage } from "@/components/ui/preview-image";
-import { internship, organizations, projects, services } from "@/content/portfolio";
+import { organizations, projects, services, workExperience } from "@/content/portfolio";
 
 const roles = [
-  { name: internship.company, role: internship.role, period: internship.period, summary: internship.summary },
+  ...workExperience.map((item) => ({
+    name: item.company,
+    role: item.role,
+    period: item.period,
+    summary: item.summary,
+  })),
   ...organizations.slice(0, 2).map((item) => ({
     name: item.name,
     role: item.role,
@@ -22,7 +27,7 @@ export function HomePage() {
         <div className="hero-copy">
           <h1>I build web applications, from interface to database.</h1>
           <p className="lead">
-            I’m Reynald Quijano, a full-stack developer intern and fourth-year IT student in Manila.
+            I’m Reynald Quijano, a full-stack developer, IT intern, and fourth-year IT student in Manila.
             I’m open to job opportunities and freelance projects.
           </p>
           <div className="actions">
