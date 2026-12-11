@@ -5,7 +5,6 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function Page({ searchParams }: PageProps<"/preview">) {
-  const query = await searchParams;
-  return <ContinuousPage tab={typeof query.tab === "string" ? query.tab : undefined} />;
+export default function Page() {
+  return <ContinuousPage />;
 }

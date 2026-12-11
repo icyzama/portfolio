@@ -1,18 +1,20 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-const sections = ["about", "experiences", "projects", "services", "contact"];
+const sections = ["about", "experiences", "projects", "blog", "services", "contact"];
+const experienceTabs: Record<string, string> = {
+  orgs: "organizations-title",
+  hackathons: "projects-title",
+  internships: "internship-title",
+};
 
 /** Turns links to the separate pages into jumps within the continuous page. */
 export function SectionNavigation() {
-  const router = useRouter();
-
   useEffect(() => {
     const jump = (id: string) => {
-      // Wait a frame, so a closing phone menu doesn't shift the destination.
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+      // Wait briefly, so a closing phone menu doesn't shift the destination.
+      setTimeout(() => document.getElementById(id)?.scrollIntoView(), 100);
     };
 
     const onClick = (event: MouseEvent) => {
@@ -20,12 +22,11 @@ export function SectionNavigation() {
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       if (!link || link.target || link.origin !== location.origin) return;
       const name = link.pathname.slice(1);
-      if (link.pathname !== "/" && !sections.includes(name)) return;
+      if (link.pathname !== "/" && link.pathname !== location.pathname && !sections.includes(name)) return;
 
       event.preventDefault();
       const tab = new URLSearchParams(link.search).get("tab");
-      const id = link.hash.slice(1) || name || "home";
-      if (tab) router.replace(`/preview?tab=${tab}`, { scroll: false });
+      const id = link.hash.slice(1) || experienceTabs[tab ?? ""] || name || "home";
       jump(id);
     };
 
@@ -50,7 +51,7 @@ export function SectionNavigation() {
       removeEventListener("scroll", markCurrent);
       document.querySelectorAll("#main-navigation [aria-current='true']").forEach((link) => link.removeAttribute("aria-current"));
     };
-  }, [router]);
+  }, []);
 
   return null;
 }

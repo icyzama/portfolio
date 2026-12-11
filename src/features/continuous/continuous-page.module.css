@@ -11,13 +11,13 @@
 .page > [data-section] { scroll-snap-align: start; }
 .page > [data-section] + [data-section] { border-top: 2.667px solid var(--foreground); }
 
-/* Contact closes the page, so the calls to action that lead to it aren't repeated. */
-.page > [id="projects"] > div > section:last-of-type,
-.page > [id="services"] > div > section:last-of-type,
-.page > [id="services"] > div > div { display: none; }
-
 /* Tabs stay below the sticky header instead of behind it. */
-.page [role="tablist"] { top: 54.667px; }
+.page [role="tablist"],
+.page nav[aria-label="Experience categories"] { top: 54.667px; }
+.page h2[id] { scroll-margin-top: 110px; }
 
 /* The menu marks the section on screen. */
 :global(#main-navigation .nav-item > a[aria-current="true"]):not(.page) { background: var(--accent); }
+
+/* Some sections are wider than a phone. Clipping, unlike hiding, keeps sticky tabs working. */
+.page > [data-section] { overflow-x: clip; }

@@ -13,7 +13,7 @@ const hackathons = projects.filter(
   (project) => project.category === "Hackathon" || project.slug === "smartflood",
 );
 
-export function ExperiencesPage({ tab, basePath }: { tab?: string; basePath?: string }) {
+export function ExperiencesPage({ tab, showAll = false }: { tab?: string; showAll?: boolean }) {
   const activeTab = tab === "hackathons" ? 1 : tab === "internships" ? 2 : 0;
 
 
@@ -29,15 +29,21 @@ export function ExperiencesPage({ tab, basePath }: { tab?: string; basePath?: st
           className={editorialStyles.openingHero}
         />
       </TitlePanel>
-      <ExperienceTabs activeTab={activeTab} basePath={basePath} />
+      {showAll ? (
+        <nav className={styles.tabs} aria-label="Experience categories">
+          {[["organizations-title", "Student Organizations"], ["projects-title", "Projects & Hackathons"], ["internship-title", "Internships"]].map(([id, name], index) => (
+            <a key={id} href={`#${id}`}><span className={styles.tabNumber} aria-hidden="true">0{index + 1}</span>{name}</a>
+          ))}
+        </nav>
+      ) : (
+        <ExperienceTabs activeTab={activeTab} />
+      )}
       <div
         id="experience-panel"
         className={styles.panel}
-        role="tabpanel"
-        tabIndex={0}
-        aria-labelledby={`experience-tab-${activeTab}`}
+        {...(showAll ? {} : { role: "tabpanel", tabIndex: 0, "aria-labelledby": `experience-tab-${activeTab}` })}
       >
-      <section className={`${styles.section} screen-panel`} aria-labelledby="organizations-title" hidden={activeTab !== 0}>
+      <section className={`${styles.section} screen-panel`} aria-labelledby="organizations-title" hidden={!showAll && activeTab !== 0}>
         <header className={styles.sectionHeading}>
           <p className={styles.eyebrow}>01 / STUDENT ORGANIZATIONS</p>
           <h2 id="organizations-title">LEARNING WITH COMMUNITY.</h2>
@@ -64,7 +70,7 @@ export function ExperiencesPage({ tab, basePath }: { tab?: string; basePath?: st
         </div>
       </section>
 
-      <section className={`${styles.section} screen-panel`} aria-labelledby="projects-title" hidden={activeTab !== 1}>
+      <section className={`${styles.section} screen-panel`} aria-labelledby="projects-title" hidden={!showAll && activeTab !== 1}>
         <header className={styles.sectionHeading}>
           <p className={styles.eyebrow}>02 / PROJECTS & HACKATHONS</p>
           <h2 id="projects-title">BUILDING WITH A TEAM.</h2>
@@ -92,7 +98,7 @@ export function ExperiencesPage({ tab, basePath }: { tab?: string; basePath?: st
         ))}</div>
       </section>
 
-      <section className={`${styles.section} screen-panel`} aria-labelledby="internship-title" hidden={activeTab !== 2}>
+      <section className={`${styles.section} screen-panel`} aria-labelledby="internship-title" hidden={!showAll && activeTab !== 2}>
         <header className={styles.sectionHeading}>
           <p className={styles.eyebrow}>03 / INTERNSHIP</p>
           <h2 id="internship-title">LEARNING BY BUILDING.</h2>
