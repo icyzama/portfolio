@@ -1,125 +1,58 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { PageHeader } from "@/components/ui/page-header";
 import { PreviewImage } from "@/components/ui/preview-image";
-import { Asset } from "@/components/ui/design";
-import { EditorialHero, EditorialTags, EditorialLink } from "@/components/ui/editorial";
-import { projects, type Project } from "@/content/portfolio";
-import styles from "@/components/ui/editorial.module.css";
-import { pageLabels } from "@/components/ui/page-label";
-import pageStyles from "@/components/ui/page-system.module.css";
-import { TitlePanel } from "@/components/ui/title-panel";
+import { Tags } from "@/components/ui/tags";
+import { projects, type ProjectCategory } from "@/content/portfolio";
 
-const categories = ["All", "Hackathon", "University Project", "Personal"];
-const categoryLabels = ["All Projects", "Hackathons", "University Projects", "Personal Projects"];
+const filters: { value: ProjectCategory | "All"; label: string }[] = [
+  { value: "All", label: "All projects" },
+  { value: "University Project", label: "University" },
+  { value: "Hackathon", label: "Hackathons" },
+  { value: "Personal", label: "Personal" },
+];
+
 export function ProjectsPage() {
-  const [category, setCategory] = useState("All");
-  const [selected, setSelected] = useState<Project | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [category, setCategory] = useState<ProjectCategory | "All">("All");
   const visible = category === "All" ? projects : projects.filter((project) => project.category === category);
-  function show(project: Project) {
-    setSelected(project);
-    dialog.current?.showModal();
-  }
   return (
-    <div className={`${pageStyles.surface} focus-sections`}>
-      <TitlePanel label="Projects introduction">
-        <EditorialHero label={pageLabels.projects} title="SELECTED" highlight="WORK." description="Interfaces, applications, and ideas built through university projects and hackathons." topics={["FULL STACK", "UI/UX", "TEAMWORK"]} className={styles.openingHero} />
-      </TitlePanel>
-      <div className={`${styles.filters} ${styles.projectTabs}`} role="tablist" aria-label="Project categories">
-        {categories.map((item, index) => (
-          <button
-            type="button"
-            key={item}
-            id={`project-tab-${index}`}
-            role="tab"
-            aria-selected={category === item}
-            aria-controls="projects-panel"
-            tabIndex={category === item ? 0 : -1}
-            onClick={() => setCategory(item)}
-            onKeyDown={(event) => {
-              const next = event.key === "ArrowRight"
-                ? (index + 1) % categories.length
-                : event.key === "ArrowLeft"
-                  ? (index + categories.length - 1) % categories.length
-                  : event.key === "Home"
-                    ? 0
-                    : event.key === "End"
-                      ? categories.length - 1
-                      : null;
-              if (next !== null) {
-                event.preventDefault();
-                setCategory(categories[next]);
-                document.getElementById(`project-tab-${next}`)?.focus();
-              }
-            }}
-          >
-            <span className={styles.tabNumber} aria-hidden="true">0{index + 1}</span>
-            {categoryLabels[index]}
-          </button>
-        ))}
-      </div>
-      <section id="projects-panel" className={`${styles.section} screen-panel`} role="tabpanel" aria-labelledby={`project-tab-${categories.indexOf(category)}`}>
-        <div className={`${styles.grid} ${category !== "All" ? styles.compactProjectGrid : ""}`}>
+    <>
+      <PageHeader title="Projects" description="Applications I’ve designed and built through university work, hackathons, and personal projects." />
+      <section className="wrap" style={{ paddingBottom: "clamp(3.5rem, 7vw, 6.5rem)" }} aria-label="Project list">
+        <div className="filters" role="group" aria-label="Filter projects">
+          {filters.map((filter) => (
+            <button type="button" key={filter.value} aria-pressed={category === filter.value} onClick={() => setCategory(filter.value)}>
+              {filter.label}
+            </button>
+          ))}
+        </div>
+        <div className="project-list">
           {visible.map((project) => (
-            <article className={styles.card} key={project.slug}>
-              <div className={styles.meta}><span className={styles.number} aria-hidden="true">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span><span>{project.year}<br />{project.category}</span></div>
-              <p className={styles.recognition}>{project.icon && <Asset src={project.icon} width={14} />}{project.recognition}</p>
-              {project.status && <p className={styles.status}>{project.status}</p>}
-              <h2>{project.name}</h2>
-              {project.subtitle && <p className={styles.fullTitle}>{project.subtitle}</p>}
-              <p className={styles.description}>{project.description}</p>
+            <article className="project" key={project.slug}>
               {project.preview && (
-                <figure className={styles.projectPreview}>
-                  <div
-                    aria-hidden="true"
-                    className={styles.previewBackdrop}
-                    style={{ backgroundImage: project.preview.blurDataURL ? `url(${project.preview.blurDataURL})` : undefined }}
-                  />
-                  <PreviewImage
-                    src={project.preview.src}
-                    alt={project.preview.alt}
-                    sizes={category === "All" ? "(max-width: 700px) calc(100vw - 96px), (max-width: 970px) 40vw, (max-width: 1300px) 27vw, 20vw" : "(max-width: 700px) calc(100vw - 96px), 300px"}
-                    className={`${styles.previewImage} ${project.preview.zoom ? styles.previewZoom : ""} ${project.preview.cropTop ? styles.previewCropTop : ""}`}
-                    fill
-                  />
+                <figure className="shot">
+                  <PreviewImage src={project.preview.src} alt={project.preview.alt} fill sizes="(max-width: 860px) calc(100vw - 40px), 580px" className={project.preview.cropTop ? "previewImage crop-top" : "previewImage"} />
                 </figure>
               )}
-              <EditorialTags items={project.tags} />
-              <div className={styles.cardFooter}><button type="button" className={pageStyles.button} onClick={() => show(project)} aria-haspopup="dialog">VIEW PROJECT <span aria-hidden="true">↗</span></button></div>
+              <div>
+                <p className="meta">
+                  {project.year}, {project.recognition}
+                  {project.status && ` (${project.status.toLowerCase()})`}
+                </p>
+                <h2>{project.name}</h2>
+                {project.subtitle && <p className="subtitle">{project.subtitle}</p>}
+                <p className="muted">{project.description}</p>
+                <Tags items={project.tags} />
+                <div className="links">
+                  {project.liveUrl && <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Visit the ${project.name} live site`}>Live site</a>}
+                  {project.sourceUrl && <a className="text-link" href={project.sourceUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source code on GitHub`}>Source code</a>}
+                </div>
+              </div>
             </article>
           ))}
         </div>
-        {visible.length === 0 && <p className={styles.empty}>No projects in this category yet.</p>}
       </section>
-      <section className={styles.cta}><div><h2>LET’S BUILD SOMETHING.</h2><p>Have an idea or a project in mind? Let’s start a conversation.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>
-      <dialog ref={dialog} className={styles.dialog} onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }} aria-labelledby="project-dialog-title">
-        <div className={styles.dialogHeader}><p className={styles.eyebrow}>PROJECT DETAILS</p><button type="button" className={pageStyles.button} onClick={() => dialog.current?.close()} aria-label="Close project details">CLOSE ×</button></div>
-        {selected && (
-          <>
-            <p className={styles.recognition}>{selected.recognition}</p>
-            <h2 id="project-dialog-title">{selected.fullTitle ?? selected.name}</h2>
-            <p className={styles.eyebrow}>{selected.year} / {selected.category}</p>
-            {selected.status && <p className={styles.status}>{selected.status}</p>}
-            <p className={styles.description} style={{ marginTop: 18 }}>{selected.description}</p>
-            <EditorialTags items={selected.tags} />
-            {(selected.liveUrl || selected.sourceUrl) && (
-              <div className={styles.dialogActions}>
-                {selected.liveUrl && (
-                  <a className={pageStyles.button} href={selected.liveUrl} target="_blank" rel="noreferrer">
-                    LIVE PROJECT &#8599;
-                  </a>
-                )}
-                {selected.sourceUrl && (
-                  <a className={pageStyles.button} href={selected.sourceUrl} target="_blank" rel="noreferrer">
-                    VIEW ON GITHUB &#8599;
-                  </a>
-                )}
-              </div>
-            )}
-          </>
-        )}
-      </dialog>
-    </div>
+    </>
   );
 }
