@@ -8,6 +8,7 @@ import { pageLabels } from "@/components/ui/page-label";
 import { profile } from "@/content/portfolio";
 import styles from "./about-bio.module.css";
 import skillsStyles from "./about-skills.module.css";
+import { Portrait3D } from "./portrait-3d";
 import { SkillGroup } from "./skill-group";
 
 const skillGroups = [
@@ -146,7 +147,7 @@ export function AboutPage({ part }: { part?: "bio" | "skills" }) {
         </div>
         <figure className={styles.portraitPanel}>
           <div className={styles.portraitMeta}><span>MANILA, PHILIPPINES</span><span aria-hidden="true">↗</span></div>
-          <div className={styles.portraitFrame}><Image
+          <Portrait3D><Image
             src={portrait}
             width={1279}
             height={1919}
@@ -154,7 +155,7 @@ export function AboutPage({ part }: { part?: "bio" | "skills" }) {
             alt="Reynald Quijano"
             className={styles.portrait}
             preload
-          /></div>
+          /></Portrait3D>
           <figcaption className={styles.role}><span className={styles.eyebrow}>CURRENTLY AT UPTURN</span><strong>IT Intern</strong></figcaption>
           <p className={styles.graduation}>EXPECTED GRADUATION / {profile.expectedGraduation.toUpperCase()}</p>
         </figure>
