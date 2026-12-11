@@ -1,12 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import portrait from "../../../public/figma/about-img74051.png";
-import { Asset } from "@/components/ui/design";
-import pageStyles from "@/components/ui/page-system.module.css";
-import { organizations, profile, projects, workExperience } from "@/content/portfolio";
-import { ProjectCard } from "@/features/projects/project-card";
-import projectStyles from "@/features/projects/projects.module.css";
-import styles from "./home.module.css";
+import { ActionLink, Asset, Tags } from "@/components/ui/design";
+import { navigation, profile } from "@/content/portfolio";
 
 const updates = [
   { icon: "iconbriefcase", text: "IT Intern - Upturn Business Solutions" },
@@ -15,42 +9,11 @@ const updates = [
   { icon: "iconflask", text: "Director for Marketing - AWS Student User Group PH" },
 ];
 
-/** "November 2026" becomes "Nov 2026", matching the organization dates. */
-const shortMonth = (date: string) => date.replace(/^([A-Z][a-z]{2})[a-z]* (?=\d)/, "$1 ");
-
-const experience = [
-  ...workExperience.map((item) => ({
-    role: item.role,
-    name: item.company,
-    period: `${shortMonth(item.start)} - ${shortMonth(item.end)}`,
-    summary: item.highlights[0],
-    href: "/experiences?tab=internships",
-  })),
-  ...organizations.slice(0, 1).map((item) => ({
-    role: item.role,
-    name: item.name,
-    period: item.period,
-    summary: item.description,
-    href: "/experiences?tab=orgs",
-  })),
-];
-
-const tools = [
-  ["react", "React"],
-  ["typescript", "TypeScript"],
-  ["nodedotjs", "Node.js"],
-  ["express", "Express.js"],
-  ["supabase", "Supabase"],
-  ["python", "Python"],
-  ["amazonaws", "AWS"],
-  ["figma", "Figma"],
-];
-
 export function HomePage() {
   return (
-    <div className={pageStyles.surface}>
-      <header className="home-masthead">
-        <p className="eyebrow">Manila, Philippines</p>
+    <>
+      <section className="home-masthead">
+        <p className="eyebrow">December 2026 - Manila, Philippines</p>
         <h1>{profile.name}</h1>
         <p className="home-brand-note">
           <span className="home-brand-dot" aria-hidden="true" />
@@ -59,10 +22,19 @@ export function HomePage() {
             <small>CLOUD + COMMUNITY LEADERSHIP</small>
           </span>
         </p>
-      </header>
-
-      <div className={styles.hero}>
-        <div className={styles.intro}>
+      </section>
+      <div className="edition-strip">
+        <span>Dev Portfolio</span>
+        <span aria-hidden="true">·</span>
+        <span>Vol. 3</span>
+        <span aria-hidden="true">·</span>
+        <span>Est. 2026</span>
+        <span aria-hidden="true">·</span>
+        <span>Full Stack Developer</span>
+      </div>
+      <div className="home-grid">
+        <section className="home-intro">
+          <p className="eyebrow">Information Technology Student</p>
           <h2>
             TURNING
             <br />
@@ -70,33 +42,64 @@ export function HomePage() {
             <br />
             INTO
             <br />
-            <span>SOLUTIONS</span>
+            SOLUTIONS
           </h2>
-          <p>
-            I’m a full-stack developer and fourth-year IT student. I build web applications from
-            interface to database, and I’m open to job opportunities and freelance projects.
+          <p className="intro-caption">
+            <span />
+            Cloud · Web · Leadership
           </p>
-          <div className={styles.actions}>
-            <Link className={`${pageStyles.button} ${styles.primary}`} href="/projects">
-              See my work <span aria-hidden="true">→</span>
+          <Tags
+            items={["React.js", "TypeScript", "Node.js", "PostgreSQL", "Python", "AWS"]}
+          />
+        </section>
+        <nav className="home-navigation" aria-label="Explore the portfolio">
+          {navigation.map((item) => (
+            <Link key={item.href} href={item.href} data-tone={item.color}>
+              <span className={`nav-dot tone-${item.color}`} />
+              <span>
+                <strong>{item.label}</strong>
+                <small>{item.description}</small>
+              </span>
+              <span className="home-nav-arrow" aria-hidden="true">
+                →
+              </span>
             </Link>
-            <Link className={pageStyles.button} href="/contact">
-              Contact me
-            </Link>
-          </div>
-        </div>
-        <figure className={styles.portrait}>
-          <div className={styles.photo}>
-            <Image src={portrait} alt="Reynald Quijano" sizes="(max-width: 900px) calc(100vw - 48px), 34vw" preload />
-          </div>
-          <figcaption>
-            <strong>{workExperience[0].role}</strong>
-            <span>{workExperience[0].company}</span>
-          </figcaption>
-        </figure>
+          ))}
+        </nav>
+        <section className="home-about">
+          <h2>WHO AM I?</h2>
+          <p>{profile.homeBio}</p>
+          <ActionLink href="/about">
+            LEARN MORE →
+          </ActionLink>
+        </section>
+        <section className="home-stats" aria-label="At a glance">
+          {[
+            ["90+", "Community members"],
+            ["5+", "Workshops organized"],
+            ["80+", "Workshop participants"],
+          ].map(([number, label]) => (
+            <div key={label}>
+              <strong>{number}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
+        </section>
+        <section className="home-cta">
+          <h2>
+            LET&apos;S
+            <br />
+            WORK
+            <br />
+            TOGETHER.
+          </h2>
+          <ActionLink href="/contact" tone="yellow">
+            GET IN TOUCH →
+          </ActionLink>
+          <span className="accent-square" aria-hidden="true" />
+        </section>
       </div>
-
-      <div className="latest-strip" role="region" aria-label="Latest updates">
+      <section className="latest-strip" aria-label="Latest updates">
         <h2>LATEST</h2>
         <div className="latest-viewport">
           <div className="latest-items">
@@ -112,79 +115,7 @@ export function HomePage() {
             ))}
           </div>
         </div>
-      </div>
-
-      <section className={styles.section} aria-labelledby="home-work">
-        <header className={styles.heading}>
-          <h2 id="home-work">
-            SELECTED <span>WORK.</span>
-          </h2>
-          <Link href="/projects">All projects →</Link>
-        </header>
-        <div className={projectStyles.list}>
-          {projects.slice(0, 3).map((project, index) => (
-            <ProjectCard key={project.slug} project={project} wide={index === 0} />
-          ))}
-        </div>
       </section>
-
-      <section className={`${styles.section} ${styles.ruled}`} aria-labelledby="home-experience">
-        <header className={styles.heading}>
-          <h2 id="home-experience">
-            RECENT <span>EXPERIENCE.</span>
-          </h2>
-          <Link href="/experiences">All experience →</Link>
-        </header>
-        <ol className={styles.roles}>
-          {experience.map((item) => (
-            <li key={`${item.name}-${item.role}`}>
-              <p className={styles.period}>{item.period}</p>
-              <div>
-                <h3>
-                  <Link href={item.href}>{item.role}</Link>
-                </h3>
-                <p className={styles.company}>{item.name}</p>
-              </div>
-              <p className={styles.summary}>{item.summary}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className={styles.about} aria-labelledby="home-about">
-        <div className={styles.bio}>
-          <h2 id="home-about">WHO AM I?</h2>
-          <p>{profile.homeBio}</p>
-          <Link className={pageStyles.button} href="/about">
-            More about me <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <div className={styles.toolkit}>
-          <h2>WHAT I WORK WITH</h2>
-          <ul>
-            {tools.map(([logo, label]) => (
-              <li key={logo}>
-                <Asset src={`/skills/${logo}.svg`} width={32} />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className={styles.cta} aria-labelledby="home-cta">
-        <h2 id="home-cta">
-          LET&apos;S WORK
-          <br />
-          TOGETHER.
-        </h2>
-        <div>
-          <p>Hiring for a role, or have a project in mind? Send me a message.</p>
-          <Link className={`${pageStyles.button} ${styles.primary}`} href="/contact">
-            Get in touch <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

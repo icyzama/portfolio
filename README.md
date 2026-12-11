@@ -8,7 +8,7 @@ A personal portfolio for Reynald Quijano, built to present projects, experience,
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Introduction with selected projects, recent experience, skills, and contact |
+| `/` | Introduction and entry points to the rest of the site |
 | `/about` | Biography and grouped technical skills |
 | `/projects` | Filterable project cards with source and live links |
 | `/experiences` | Organizations, hackathons, and internship tabs; the selected tab is reflected in the URL |
