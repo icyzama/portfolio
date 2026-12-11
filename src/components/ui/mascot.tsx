@@ -59,7 +59,7 @@ export function Mascot({ className = "" }: { className?: string }) {
 
   return (
     <div className={`${styles.mascot} ${className}`} aria-hidden="true">
-      <span className={styles.bubble}>Hi, I’m Zama!</span>
+      <span className={styles.bubble}>Hi, welcome!</span>
       <svg ref={svg} viewBox="0 0 292 152">
         {/* Nested so its own edge hides everything below the ledge, at y = 132. */}
         <svg width="292" height="132">
