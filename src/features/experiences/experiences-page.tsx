@@ -96,7 +96,7 @@ export function ExperiencesPage({ tab }: { tab?: string }) {
         <header className={styles.sectionHeading}>
           <p className={styles.eyebrow}>03 / INTERNSHIP</p>
           <h2 id="internship-title">LEARNING BY BUILDING.</h2>
-          <p className={styles.sectionDescription}>Applying my full-stack skills in a professional product development environment.</p>
+          <p className={styles.sectionDescription}>Applying development, testing, and IT skills in professional teams.</p>
         </header>
         {workExperience.map((item) => (
           <article className={styles.internship} key={item.company}>

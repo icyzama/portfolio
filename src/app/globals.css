@@ -203,7 +203,7 @@ select:focus {
   background: var(--background);
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 15px;
   letter-spacing: 3px;
@@ -218,7 +218,7 @@ select:focus {
   gap: 8px;
   border: var(--rule);
   padding: 10px 20px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16.5px;
   letter-spacing: 1.1px;
   min-height: 42px;
@@ -251,7 +251,7 @@ select:focus {
 .tags li {
   border: 1.778px solid rgba(0, 0, 0, 0.2);
   padding: 4px 12px;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
@@ -294,7 +294,7 @@ select:focus {
   gap: 6px;
   border-right: 1.778px solid var(--foreground);
   padding: 0 20px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16.5px;
   font-weight: 700;
   text-transform: uppercase;
@@ -309,7 +309,7 @@ select:focus {
   color: var(--foreground);
 }
 .chevron {
-  font-size: 9px;
+  font-size: 11px;
 }
 .header-contact {
   margin-left: auto;
@@ -367,8 +367,8 @@ select:focus {
   font-size: 13px;
 }
 .site-footer p {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
 }
 .social-links {
   display: flex;
@@ -405,7 +405,7 @@ select:focus {
 .home-masthead .eyebrow {
   justify-self: start;
   letter-spacing: 2.5px;
-  font-size: 10px;
+  font-size: 12px;
   color: rgba(0, 0, 0, .62);
 }
 .home-brand-note {
@@ -433,13 +433,13 @@ select:focus {
   gap: 2px;
 }
 .home-brand-copy strong {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.2;
   letter-spacing: .7px;
 }
 .home-brand-copy small {
   color: rgba(0, 0, 0, .58);
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: .55px;
@@ -451,8 +451,8 @@ select:focus {
   gap: 24px;
   align-items: center;
   justify-content: center;
-  color: #ffffff80;
-  font-size: 9px;
+  color: #ffffffb3;
+  font-size: 11px;
   letter-spacing: 2.7px;
   text-transform: uppercase;
   font-weight: 700;
@@ -592,7 +592,7 @@ select:focus {
 }
 .home-navigation small {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 13.5px;
   font-weight: 700;
   letter-spacing: .9px;
@@ -621,7 +621,7 @@ select:focus {
 }
 .home-about h2 {
   font-family: var(--font-archivo-black);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 16.5px;
   letter-spacing: 1.1px;
@@ -635,7 +635,7 @@ select:focus {
   font-weight: 400;
   line-height: 15px;
   box-shadow: 3px 3px 0 var(--foreground);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1px;
   border: var(--rule);
   background: var(--accent);
@@ -677,7 +677,7 @@ select:focus {
   transform: translateY(-2px) scale(1.04);
 }
 .home-stats span {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 13.75px;
   letter-spacing: .275px;
@@ -731,7 +731,7 @@ select:focus {
   padding: 12px 20px;
   font-family: var(--font-dm-sans);
   font-weight: 900;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1px;
   flex-shrink: 0;
 }
@@ -759,7 +759,7 @@ select:focus {
   align-items: center;
   align-self: stretch;
   padding: 0 8px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .275px;
   line-height: 1;
@@ -805,7 +805,7 @@ select:focus {
 }
 .page-hero-accent > span {
   font-family: var(--font-archivo-black);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.1px;
   text-transform: uppercase;
   text-align: center;
@@ -855,7 +855,7 @@ select:focus {
   align-items: center;
   gap: 12px;
   font-family: var(--font-archivo-black);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -914,7 +914,7 @@ select:focus {
   background: var(--accent);
   padding: 4px 12px;
   border: var(--rule);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16.5px;
   letter-spacing: 1.1px;
   width: 207.778px;
@@ -953,7 +953,7 @@ select:focus {
   transform: translateY(-3px);
 }
 .about-pillars article > span {
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 1px;
   color: rgba(0, 0, 0, .5);
@@ -966,7 +966,7 @@ select:focus {
 }
 .about-pillars article p {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   color: rgba(0, 0, 0, .68);
 }
@@ -977,7 +977,7 @@ select:focus {
 }
 .about-focus .eyebrow {
   margin-bottom: 8px;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 1.3px;
 }
@@ -992,7 +992,7 @@ select:focus {
   padding: 5px 8px;
   border: var(--rule);
   background: var(--accent);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .3px;
   text-transform: uppercase;
@@ -1014,7 +1014,7 @@ select:focus {
 }
 .portrait-location {
   width: 200px;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 1.2px;
 }
@@ -1041,13 +1041,13 @@ select:focus {
   gap: 3px;
 }
 .portrait-role small {
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .8px;
   opacity: .6;
 }
 .portrait-role strong {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.2;
 }
 .portrait {
@@ -1111,7 +1111,7 @@ select:focus {
   border: var(--rule);
   background: var(--background);
   box-shadow: 2px 2px 0 var(--foreground);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .25px;
   line-height: 1.2;
   text-transform: none;
@@ -1174,7 +1174,7 @@ select:focus {
   background: transparent;
   padding: 16px 24px;
   font-family: var(--font-archivo-black);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 16.5px;
   letter-spacing: 1.1px;
   text-transform: uppercase;
@@ -1250,7 +1250,7 @@ select:focus {
   line-height: 1.5;
 }
 .organization-copy .role {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
   color: rgba(0, 0, 0, 0.35);
@@ -1270,7 +1270,7 @@ select:focus {
 }
 .organization-copy .tags li {
   border: var(--rule);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.25px;
 }
 .carousel-dots {
@@ -1320,7 +1320,7 @@ select:focus {
   text-transform: uppercase;
 }
 .organization-list small {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
   line-height: 15px;
@@ -1350,7 +1350,7 @@ select:focus {
 .experience-placeholder > .role {
   margin: -8px 0 20px;
   color: rgba(0, 0, 0, .48);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .5px;
 }
@@ -1402,7 +1402,7 @@ select:focus {
   max-width: 100%;
   padding: 4px 12px;
   background: rgba(0,0,0,.08);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 15px;
   font-weight: 700;
   letter-spacing: .25px;
@@ -1421,7 +1421,7 @@ select:focus {
   margin-top:20px;
 }
 .project-copy .tags li {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 15px;
   letter-spacing: .25px;
   text-transform: none;
@@ -1435,7 +1435,7 @@ select:focus {
   display:flex; flex-direction:column; align-items:flex-start; gap:4px;
 }
 .project-meta > div > span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 2.25px;
   font-weight: 700;
   opacity: 0.35;
@@ -1448,7 +1448,7 @@ select:focus {
   text-transform: uppercase;
 }
 .project-meta .action {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 15px;
   letter-spacing: 1px;
   box-shadow: none;
@@ -1494,7 +1494,7 @@ select:focus {
 }
 .dialog-close {
   float: right;
-  font-size: 10px;
+  font-size: 12px;
   padding: 8px 12px;
   box-shadow: none;
   margin: 0 0 20px 20px;
@@ -1519,7 +1519,7 @@ select:focus {
 }
 .blog-feature .action {
   margin-top: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--primary);
   background: white;
   border: 3px solid white;
@@ -1538,7 +1538,7 @@ select:focus {
   font-family:var(--font-archivo-black); font-size:80px; line-height:1; opacity:.12;
 }
 .blog-date span {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
   opacity: 0.5;
@@ -1561,7 +1561,7 @@ select:focus {
   align-self: end;
   justify-self: start;
   margin: 24px 32px 4px;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: .9px;
   text-transform: uppercase;
@@ -1578,7 +1578,7 @@ select:focus {
   grid-row: 1/3;
   padding: 24px;
   align-self: center;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
   opacity: 0.3;
@@ -1648,7 +1648,7 @@ select:focus {
   display: flex;
   align-items: center;
   gap: 24px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 3.3px;
 }
@@ -1664,7 +1664,7 @@ select:focus {
   color: var(--accent);
   background: none;
   box-shadow: none;
-  font-size: 10px;
+  font-size: 12px;
   min-height: 34px;
   padding: 8px 16px;
   flex-shrink: 0;
@@ -1696,7 +1696,7 @@ select:focus {
 .service-status > span {
   font-family: var(--font-dm-sans);
   font-weight: 900;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 15px;
   letter-spacing: 1px;
   padding: 6px 14px;
@@ -1705,7 +1705,7 @@ select:focus {
 }
 .service-status .action {
   font-family: var(--font-dm-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   border: 0;
   box-shadow: none;
@@ -1760,7 +1760,7 @@ select:focus {
 }
 .contact-links small {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
   color: #4c4b46;
@@ -1852,7 +1852,7 @@ select:focus {
   box-shadow: 5px 5px 0 var(--foreground);
 }
 .form-note {
-  font-size: 11px;
+  font-size: 12px;
   color: rgba(0, 0, 0, 0.5);
 }
 .form-status {
@@ -1893,7 +1893,7 @@ select:focus {
 }
 .response-note .eyebrow {
   color: rgba(255, 255, 255, .72);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 2.7px;
 }
 .response-note > span {
@@ -1931,7 +1931,7 @@ body {
 }
 .home-intro .tags li {
   border-color: var(--foreground);
-  color: rgba(0,0,0,.5);
+  color: rgba(0,0,0,.75);
 }
 .home-cta .action {
   box-shadow: 4px 4px 0 #0005;
@@ -1980,7 +1980,7 @@ body {
 }
 .organization-list > h2 {
   font-family: var(--font-dm-sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -2004,7 +2004,7 @@ body {
   margin-left: auto;
   padding: 0 24px;
   border-left: 2px solid var(--foreground);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -2065,7 +2065,7 @@ body {
 .blog-feature-label > strong {
   background: white;
   color: var(--primary);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: .9px;
   text-transform: uppercase;
@@ -2073,7 +2073,7 @@ body {
   line-height: 13.5px;
 }
 .blog-feature-label > span, .blog-feature-actions > span {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
   opacity: .4;
@@ -2096,7 +2096,7 @@ body {
   color: white;
 }
 .post-category > small {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 15px;
   letter-spacing: 0;
   font-weight: 700;
@@ -2130,7 +2130,7 @@ body {
   gap: 8px;
 }
 .service-row .tags li {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 15px;
   letter-spacing: .25px;
   text-transform: none;
@@ -2236,7 +2236,7 @@ body {
   background: transparent;
   border: 2px solid #0003;
   padding: 2px 10px;
-  font-size: 9px;
+  font-size: 11px;
   color: #0006;
 }
 .project-meta {
@@ -2365,12 +2365,12 @@ body {
     border-left: 1.778px solid var(--foreground);
     padding: 0 20px;
     font-family: var(--font-archivo-black);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 1px;
   }
   .header-contact {
     height: 52px;
-    font-size: 11px;
+    font-size: 12px;
     padding: 0 20px;
   }
   .main-nav {
@@ -2528,7 +2528,7 @@ body {
     padding: 16px;
   }
   .service-status > span {
-    font-size: 10px;
+    font-size: 12px;
   }
   .contact-links {
     grid-template-columns: 1fr;
@@ -2554,16 +2554,16 @@ body {
 }
 @media (max-width: 600px) {
   .brand {
-    font-size: 11px;
+    font-size: 12px;
     padding: 0 12px;
   }
   .header-contact {
     padding: 0 12px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .menu-toggle {
     padding: 0 12px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .home-masthead {
     padding: 20px 16px;
@@ -2575,7 +2575,7 @@ body {
     text-align: left;
   }
   .home-masthead .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.2px;
   }
   .home-brand-note {
@@ -2583,14 +2583,14 @@ body {
     gap: 7px;
   }
   .home-brand-copy strong {
-    font-size: 8px;
+    font-size: 11px;
   }
   .home-brand-copy small {
-    font-size: 7px;
+    font-size: 11px;
   }
   .edition-strip {
     gap: 12px;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1px;
     flex-wrap: wrap;
     padding: 10px 12px;
@@ -2611,7 +2611,7 @@ body {
     margin-top: 24px;
   }
   .home-intro .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 2px;
   }
   .home-navigation {
@@ -2630,7 +2630,7 @@ body {
     font-size: 14px;
   }
   .home-navigation small {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 0.3px;
   }
   .home-nav-arrow {
@@ -2666,10 +2666,10 @@ body {
   .site-footer p {
     order: 3;
     width: 100%;
-    font-size: 10px;
+    font-size: 12px;
   }
   .footer-brand {
-    font-size: 11px;
+    font-size: 12px;
   }
   .page-hero {
     grid-template-columns: minmax(0, 1fr) 48px;
@@ -2686,7 +2686,7 @@ body {
   }
   .page-hero-accent > span {
     writing-mode: vertical-rl;
-    font-size: 9px;
+    font-size: 11px;
   }
   .page-hero-accent.tone-yellow:has(> span)::before {
     font-size: 60px;
@@ -2714,7 +2714,7 @@ body {
     left: 24px;
     bottom: 14px;
     gap: 8px;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: .7px;
   }
   .about-scroll-cue span {
@@ -2746,7 +2746,7 @@ body {
     gap: 16px;
   }
   .about-actions .action {
-    font-size: 10px;
+    font-size: 12px;
     padding: 10px 14px;
   }
   .portrait-panel {
@@ -2771,7 +2771,7 @@ body {
   }
   .filter-bar button {
     padding: 16px;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.8px;
   }
   .experience-grid {
@@ -2862,7 +2862,7 @@ body {
     font-size: 50px;
   }
   .blog-date span {
-    font-size: 9px;
+    font-size: 11px;
     writing-mode: vertical-rl;
   }
   .post-row {
@@ -2919,7 +2919,7 @@ body {
     align-items: flex-start;
   }
   .service-strip > p {
-    font-size: 10px;
+    font-size: 12px;
     line-height: 18px;
     letter-spacing: 1.5px;
     gap: 12px;
@@ -3061,12 +3061,8 @@ body {
 }
 
 /* About page: three panels that keep the reference's cream/orange/yellow palette. */
-html:has(.about-deck) {
-  scroll-snap-type: y proximity;
-  scroll-padding-top: 54.667px;
-}
+html:has(.about-deck),
 html:has(.focus-sections) {
-  scroll-snap-type: y proximity;
   scroll-padding-top: 54.667px;
 }
 body:has(.about-deck) .site-header {
@@ -3076,31 +3072,6 @@ body:has(.about-deck) .site-header {
 body:has(.focus-sections) .site-header {
   position: sticky;
   top: 0;
-}
-body:has(.about-deck) .site-footer {
-  scroll-snap-align: end;
-  scroll-snap-stop: normal;
-}
-body:has(.focus-sections) .site-footer {
-  scroll-snap-align: end;
-  scroll-snap-stop: normal;
-}
-.about-panel,
-.screen-panel {
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
-}
-@supports (animation-timeline: view()) {
-  .about-panel,
-  .screen-panel {
-    animation: about-panel-zoom linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 38%;
-  }
-  @keyframes about-panel-zoom {
-    from { opacity: .78; transform: scale(.97); }
-    to { opacity: 1; transform: scale(1); }
-  }
 }
 .about-opening.about-panel .about-editorial-hero {
   flex: 1;
@@ -3133,7 +3104,6 @@ body:has(.focus-sections) .site-footer {
 }
 .about-bio.about-panel,
 .tech-stack.about-panel {
-  min-height: calc(100svh - 54.667px);
   scroll-margin-top: 0;
   padding-bottom: 78px;
 }
@@ -3181,8 +3151,6 @@ body:has(.focus-sections) .site-footer {
 .about-facts {
   border-top: var(--rule);
   border-bottom: var(--rule);
-  scroll-snap-align: none;
-  scroll-snap-stop: normal;
 }
 @media (max-width: 700px) {
   .about-opening.about-panel .about-hero {
@@ -3198,7 +3166,6 @@ body:has(.focus-sections) .site-footer {
 @media (prefers-reduced-motion: reduce) {
   html:has(.about-deck) {
     scroll-behavior: auto;
-    scroll-snap-type: y proximity;
   }
   .about-panel {
     animation: none;
@@ -3237,3 +3204,13 @@ body:has(.focus-sections) .site-footer {
     overflow-wrap: normal;
   }
 }
+
+/* Contact form: labels stay visible while visitors type. */
+.contact-form label > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.home-masthead .eyebrow { font-size: 11px; letter-spacing: 1.5px; }
