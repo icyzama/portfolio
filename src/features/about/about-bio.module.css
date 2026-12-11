@@ -1,7 +1,6 @@
 .bio {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
-  min-height: calc(100svh - 54.667px);
   border-bottom: var(--rule);
   background: var(--background);
 }
@@ -15,7 +14,7 @@
   border-right: var(--rule);
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.2px;
   line-height: 1.5;
@@ -56,7 +55,7 @@
 }
 .focus > p { color: var(--text-muted, #4c4b46); margin-bottom: 10px; }
 .focus ul { display: flex; flex-wrap: wrap; gap: 8px 14px; list-style: none; padding: 0; }
-.focus li { font-size: 11px; font-weight: 700; line-height: 1.5; }
+.focus li { font-size: 12px; font-weight: 700; line-height: 1.5; }
 .focus li + li { border-left: 2px solid var(--orange); padding-left: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px; padding: 2px 4px 4px 0; }
 .portraitPanel {
@@ -69,7 +68,7 @@
   justify-content: center;
   gap: 16px;
 }
-.portraitMeta { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 360px; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+.portraitMeta { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 360px; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
 .portraitMeta span:last-child { font-size: 24px; line-height: 1; color: var(--orange); }
 .portraitFrame {
   width: 100%;
@@ -83,9 +82,9 @@
 }
 .portrait { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.17); transform-origin: 50% 70%; }
 .role { width: 100%; max-width: 360px; margin-top: 8px; border-left: 4px solid var(--orange); padding: 2px 0 2px 14px; }
-.role .eyebrow { font-size: 9px; color: var(--text-muted, #4c4b46); }
+.role .eyebrow { font-size: 11px; color: var(--text-muted, #4c4b46); }
 .role strong { display: block; font-family: var(--font-dm-sans), Arial, sans-serif; font-weight: 800; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.35; letter-spacing: -.025em; margin-top: 5px; }
-.graduation { width: 100%; max-width: 360px; font-size: 9px; font-weight: 600; color: var(--text-muted, #4c4b46); letter-spacing: .5px; line-height: 1.6; }
+.graduation { width: 100%; max-width: 360px; font-size: 11px; font-weight: 600; color: var(--text-muted, #4c4b46); letter-spacing: .5px; line-height: 1.6; }
 .expertise { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--rule); }
 .expertiseItem { padding: 24px clamp(22px, 3vw, 40px) 28px; border-right: var(--rule); transition: background-color 180ms; }
 .expertiseItem:last-child { border-right: 0; }
