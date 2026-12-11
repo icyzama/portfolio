@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Asset } from "@/components/ui/design";
 import { profile } from "@/content/profile";
 import successStyles from "./contact-success.module.css";
 import pageStyles from "@/components/ui/page-system.module.css";
@@ -67,24 +68,23 @@ export function ContactPage() {
           <form className={styles.terminal} onSubmit={submit} aria-busy={sending} aria-labelledby="contact-form-title">
             <div className={styles.bar}>
               <span className={styles.lights} aria-hidden="true"><i /><i /><i /></span>
-              <h2 id="contact-form-title">send a message</h2>
+              <h2 id="contact-form-title">SEND A MESSAGE</h2>
             </div>
             <fieldset className={styles.lines} disabled={sending}>
-              <p className={styles.command} aria-hidden="true"><b>icyzama ~ $</b> ./say-hello.sh</p>
               <label>
-                <span>name:</span>
+                <span>Name</span>
                 <input name="name" placeholder="Your name" autoComplete="name" required maxLength={100} />
               </label>
               <label>
-                <span>email:</span>
+                <span>Email</span>
                 <input name="email" type="email" placeholder="your@email.com" autoComplete="email" required maxLength={254} />
               </label>
               <label>
-                <span>company:</span>
+                <span>Company</span>
                 <input name="organization" placeholder="Optional" maxLength={120} autoComplete="organization" />
               </label>
               <label>
-                <span>reason:</span>
+                <span>Reason</span>
                 <select name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} required>
                   <option value="" disabled>Choose a reason</option>
                   <option value="job">Job or internship</option>
@@ -95,7 +95,7 @@ export function ContactPage() {
               </label>
               {topic === "project" && (
                 <label>
-                  <span>timeline:</span>
+                  <span>Timeline</span>
                   <select name="timeline" defaultValue="">
                     <option value="">Optional</option>
                     <option value="asap">As soon as possible</option>
@@ -106,7 +106,7 @@ export function ContactPage() {
                 </label>
               )}
               <label className={styles.message}>
-                <span>message:</span>
+                <span>Message</span>
                 <textarea name="message" placeholder="What’s on your mind?" required maxLength={5000} rows={4} />
               </label>
             </fieldset>
@@ -114,7 +114,7 @@ export function ContactPage() {
               <button ref={submitButton} type="submit" className="action action-yellow" disabled={sending}>
                 {sending ? "SENDING…" : "SEND MESSAGE →"}
               </button>
-              <p># goes straight to my inbox</p>
+              <p>Goes straight to my inbox.</p>
             </div>
             <div className={styles.status} role={failed ? "alert" : "status"} aria-live="polite">
               {status && <p>{status}</p>}
@@ -129,17 +129,17 @@ export function ContactPage() {
         </aside>
         <nav className={styles.channels} aria-label="Contact links">
           <a href={`mailto:${profile.email}`} data-tone="yellow">
-            <span className={styles.dot} aria-hidden="true" />
+            <span className={styles.logo}><Asset src="/skills/contact-gmail.svg" width={26} height={20} /></span>
             <span><strong>Email</strong><small>{profile.email}</small></span>
             <b aria-hidden="true">→</b>
           </a>
           <a href={profile.linkedin} data-tone="orange">
-            <span className={styles.dot} aria-hidden="true" />
+            <span className={styles.logo}><Asset src="/skills/contact-linkedin.svg" width={26} /></span>
             <span><strong>LinkedIn</strong><small>in/reynaldquijano</small></span>
             <b aria-hidden="true">→</b>
           </a>
           <a href={profile.github} data-tone="blue">
-            <span className={styles.dot} aria-hidden="true" />
+            <span className={styles.logo}><Asset src="/skills/contact-github.svg" width={26} /></span>
             <span><strong>GitHub</strong><small>icyzama</small></span>
             <b aria-hidden="true">→</b>
           </a>
