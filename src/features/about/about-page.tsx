@@ -100,10 +100,12 @@ const skillGroups = [
     ],
   },
 ];
-export function AboutPage() {
+/** Home shows the bio and the skills as separate sections. The About page shows both. */
+export function AboutPage({ part }: { part?: "bio" | "skills" }) {
   return (
     <div className={pageStyles.surface}>
       <div className="about-deck">
+      {part !== "skills" && <>
       <TitlePanel id="about-me" label="About introduction" className="about-opening about-panel">
         <EditorialHero
           label={pageLabels.about}
@@ -116,7 +118,7 @@ export function AboutPage() {
       </TitlePanel>
       <section id="about-bio" className={`${styles.bio} about-panel`} aria-labelledby="bio-title">
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>02 / THE PERSON BEHIND THE CODE</p>
+          <p className={styles.eyebrow}>{part ? "THE PERSON BEHIND THE CODE" : "02 / THE PERSON BEHIND THE CODE"}</p>
           <h2 id="bio-title" className={styles.heading}>HEY, I&apos;M<br /><span>REYNALD.</span></h2>
           <p className={styles.lead}>Building for the web.<br />Moving into AI and DevOps.</p>
           <div className={styles.story}>
@@ -168,10 +170,12 @@ export function AboutPage() {
           ))}
         </div>
       </section>
+      </>}
+      {part !== "bio" && <>
       <section id="tech-stack" className={`${skillsStyles.stack} about-panel`} aria-labelledby="skills-title">
         <header className={skillsStyles.header}>
           <div>
-            <p className={skillsStyles.eyebrow}>03 / MY TOOLKIT</p>
+            <p className={skillsStyles.eyebrow}>{part ? "MY TOOLKIT" : "03 / MY TOOLKIT"}</p>
             <h2 id="skills-title">TECHNICAL <span>SKILLS.</span></h2>
           </div>
           <p className={skillsStyles.intro}>From interfaces and APIs to databases and cloud infrastructure.</p>
@@ -195,6 +199,7 @@ export function AboutPage() {
           </section>
         ))}
       </div>
+      </>}
       </div>
     </div>
   );

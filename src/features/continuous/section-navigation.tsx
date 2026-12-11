@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const sections = ["projects", "experiences", "about", "contact"];
+const sections = ["about", "projects", "experiences", "skills", "contact"];
 const experienceTabs: Record<string, string> = {
   orgs: "organizations-title",
   internships: "internship-title",
@@ -37,7 +37,8 @@ export function SectionNavigation() {
         if (top <= innerHeight * 0.4) current = id;
       }
       document.querySelectorAll<HTMLAnchorElement>("#main-navigation .nav-item > a").forEach((link) => {
-        if (link.pathname === `/${current}`) link.setAttribute("aria-current", "true");
+        // Skills are part of About in the menu.
+        if (link.pathname === (current === "skills" ? "/about" : `/${current}`)) link.setAttribute("aria-current", "true");
         else link.removeAttribute("aria-current");
       });
     };
