@@ -106,16 +106,17 @@ export function ContactPage() {
           <fieldset className="contact-fields" disabled={sending}>
           <div className="form-pair">
             <label>
-              <span>Your name</span>
+              <span className="sr-only">Your name</span>
               <input
                 name="name"
+                placeholder="Your name"
                 autoComplete="name"
                 required
                 maxLength={100}
               />
             </label>
             <label>
-              <span>Email address</span>
+              <span className="sr-only">Email address</span>
               <input
                 name="email"
                 type="email"
@@ -128,9 +129,9 @@ export function ContactPage() {
           </div>
           <div className="form-pair">
             <label>
-              <span>Reason for reaching out</span>
+              <span className="sr-only">Reason for reaching out</span>
               <select name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} required>
-                <option value="" disabled>Select a reason</option>
+                <option value="" disabled>Reason for reaching out</option>
                 <option value="job">Job or internship</option>
                 <option value="project">Freelance project</option>
                 <option value="collaboration">Collaboration</option>
@@ -138,15 +139,15 @@ export function ContactPage() {
               </select>
             </label>
             <label>
-              <span>Company or organization (optional)</span>
-              <input name="organization" maxLength={120} autoComplete="organization" />
+              <span className="sr-only">Company or organization, optional</span>
+              <input name="organization" placeholder="Company or organization (optional)" maxLength={120} autoComplete="organization" />
             </label>
           </div>
           {topic === "project" && (
             <label>
-              <span>Project timeline (optional)</span>
+              <span className="sr-only">Project timeline, optional</span>
               <select name="timeline" defaultValue="">
-                <option value="">Select a timeline</option>
+                <option value="">Project timeline (optional)</option>
                 <option value="asap">As soon as possible</option>
                 <option value="within-month">Within a month</option>
                 <option value="one-to-three-months">1–3 months</option>
@@ -155,7 +156,7 @@ export function ContactPage() {
             </label>
           )}
           <label>
-            <span>Your message</span>
+            <span className="sr-only">Your message</span>
             <textarea
               name="message"
               placeholder="Share a little context about what you have in mind..."

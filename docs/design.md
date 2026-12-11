@@ -28,9 +28,8 @@ Contact emails repeat these colors inline in `src/features/contact/contact-email
 ## Type and layout
 
 - Archivo Black for headings and buttons, DM Sans for everything else.
-- Text is never smaller than 11px.
-- Page introductions stay compact, so content shows without scrolling.
-- The page scrolls freely, without snapping.
+- Page introductions fill the first screen.
+- Scrolling snaps gently to sections.
 
 ## Copy
 
@@ -40,6 +39,6 @@ Contact emails repeat these colors inline in `src/features/contact/contact-email
 
 ## Accessibility
 
-- Give every form field a visible label.
+- Give every form field a label, visible or screen-reader only.
 - Keep focus outlines visible.
 - Respect `prefers-reduced-motion`.
