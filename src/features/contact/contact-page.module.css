@@ -101,7 +101,7 @@
 }
 
 .surface :global(.contact-aside) h2 {
-  font-size: clamp(29px, 3.2vw, 42px);
+  font-size: clamp(25px, 2.5vw, 34px);
   line-height: .98;
   letter-spacing: -.045em;
 }
@@ -159,7 +159,7 @@
   }
 
   .surface :global(.contact-aside) h2 {
-    font-size: clamp(31px, 9vw, 42px);
+    font-size: clamp(26px, 7vw, 34px);
   }
 }
 

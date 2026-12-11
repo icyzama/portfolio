@@ -5,11 +5,13 @@
   padding-bottom: 0;
 }
 
-/* Snap only where a section begins, so reading inside one stays free. */
-.page :global(.screen-panel),
-.page :global(.about-panel) { scroll-snap-align: none; }
-.page > [data-section] { scroll-snap-align: start; }
+/* ScrollFocus settles on sections instead, so browser snapping is off. */
+html:has(.page > [data-section]) { scroll-snap-type: none; }
 .page > [data-section] + [data-section] { border-top: 2.667px solid var(--foreground); }
+
+/* Scaling a section while it enters would shift where it settles. */
+.page :global(.screen-panel),
+.page :global(.about-panel) { animation: none; }
 
 .page h2[id] { scroll-margin-top: 80px; }
 

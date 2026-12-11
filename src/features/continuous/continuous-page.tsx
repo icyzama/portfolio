@@ -4,12 +4,14 @@ import { ExperiencesPage } from "@/features/experiences/experiences-page";
 import { HomePage } from "@/features/home/home-page";
 import { ProjectsPage } from "@/features/projects/projects-page";
 import styles from "./continuous-page.module.css";
+import { ScrollFocus } from "./scroll-focus";
 import { SectionNavigation } from "./section-navigation";
 
 export function ContinuousPage() {
   return (
     <div className={styles.page}>
       <SectionNavigation />
+      <ScrollFocus />
       <div id="home" data-section><HomePage /></div>
       <div id="projects" data-section><ProjectsPage featured={3} /></div>
       <div id="experiences" data-section><ExperiencesPage highlights /></div>

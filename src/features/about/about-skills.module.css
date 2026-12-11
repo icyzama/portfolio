@@ -23,7 +23,7 @@
 }
 
 .header h2 {
-  font-size: clamp(28px, 3.4vw, 48px);
+  font-size: clamp(24px, 2.6vw, 38px);
   line-height: 1.12;
   letter-spacing: -.045em;
   white-space: normal;
@@ -181,7 +181,7 @@
 @media (max-width: 600px) {
   .stack { padding: var(--section-space, clamp(28px, 3vw, 40px)) var(--page-gutter, clamp(24px, 4vw, 56px)); min-height: 0; }
   .header { padding-bottom: 22px; }
-  .header h2 { font-size: clamp(27px, 7vw, 40px); }
+  .header h2 { font-size: clamp(24px, 6.2vw, 34px); }
   .groups { grid-template-columns: minmax(0, 1fr); gap: var(--card-gap, 24px); padding-top: 22px; }
   .skill { font-size: 12px; }
 }
@@ -189,4 +189,9 @@
 @media (prefers-reduced-motion: reduce) {
   .skill { transition: none; }
   .skill:hover { transform: none; }
+}
+
+/* Nine groups leave one over in two columns. */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .groups > :last-child { grid-column: 1 / -1; }
 }

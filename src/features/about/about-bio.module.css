@@ -22,7 +22,7 @@
 }
 .heading {
   white-space: normal;
-  font-size: clamp(38px, 4.8vw, 70px);
+  font-size: clamp(30px, 3.4vw, 50px);
   line-height: 1.04;
   letter-spacing: -.045em;
   margin: 0;
@@ -34,7 +34,7 @@
   margin: 4px 0 0 -8px;
 }
 .lead {
-  font-size: clamp(17px, 1.7vw, 23px);
+  font-size: clamp(16px, 1.4vw, 20px);
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: -.025em;
@@ -99,12 +99,12 @@
   .bio { grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr); }
   .copy { gap: 18px; }
   .portraitPanel { padding: 28px; }
-  .heading { font-size: clamp(36px, 4.8vw, 48px); }
+  .heading { font-size: clamp(30px, 3.6vw, 40px); }
 }
 @media (max-width: 700px) {
   .bio { grid-template-columns: 1fr; min-height: 0; }
   .copy { border-right: 0; padding: 30px 24px; }
-  .heading { font-size: clamp(36px, 8vw, 52px); }
+  .heading { font-size: clamp(30px, 7vw, 42px); }
   .portraitPanel { border-top: var(--rule); padding: 28px 24px 32px; }
   .portraitFrame,.portraitMeta,.role,.graduation { max-width: 300px; }
   .expertise { grid-template-columns: 1fr; }
