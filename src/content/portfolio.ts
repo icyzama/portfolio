@@ -4,6 +4,8 @@ import ecoBridgeImage from "../../public/projects/ecobridge.png";
 import kuryentechImage from "../../public/projects/kuryentech-team.jpg";
 import moodForThoughtImage from "../../public/projects/mood-for-thought.png";
 import moodForThoughtMotion from "../../public/projects/mood-for-thought-preview.webp";
+import upturnLogo from "../../public/experiences/upturn-logo.jpg";
+import nexVisionLogo from "../../public/experiences/nexvision-logo.png";
 import awsStudentGroupImage from "../../public/experiences/aws-sug-ph-day-one-banner.jpg";
 import awsClubCeoImage from "../../public/experiences/aws-legarda-ceo-banner.jpg";
 import awsClubOfficerImage from "../../public/experiences/aws-legarda-cloud-officer-banner.jpg";
@@ -158,6 +160,8 @@ export type Organization = {
 export const workExperience = [
   {
     company: "Upturn Business Solutions",
+    logo: upturnLogo,
+    logoFill: true,
     role: "IT Intern",
     start: "November 2026",
     end: "Present",
@@ -172,6 +176,8 @@ export const workExperience = [
   },
   {
     company: "NexVision Innovations Inc.",
+    logo: nexVisionLogo,
+    logoFill: false,
     role: "Full Stack Developer Intern",
     start: "September 2026",
     end: "December 2026",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PreviewImage } from "@/components/ui/preview-image";
 import { organizations, projects, workExperience } from "@/content/portfolio";
@@ -100,12 +101,16 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
         </header>
         {workExperience.map((item) => (
           <article className={styles.internship} key={item.company}>
-            <div className={styles.internshipMeta}>
-              <p className={styles.eyebrow}>{item.current ? "CURRENT ROLE" : "PREVIOUS ROLE"}</p>
-              <p>{item.start.toUpperCase()}<br /><span>— {item.end.toUpperCase()}</span></p>
-              {item.current && <span className={styles.current}>IN PROGRESS</span>}
+            <div className={styles.internshipMedia}>
+              {item.logoFill
+                ? <Image src={item.logo} alt={`${item.company} logo`} fill sizes="(max-width: 700px) 90vw, 30vw" className={styles.mediaFill} />
+                : <Image src={item.logo} alt={`${item.company} logo`} width={200} className={styles.mediaLogo} />}
             </div>
             <div className={styles.internshipCopy}>
+              <p className={styles.internshipDates}>
+                <strong>{item.start} – {item.end}</strong>
+                {item.current && <span className={styles.current}>IN PROGRESS</span>}
+              </p>
               <p className={styles.eyebrow}>{item.company.toUpperCase()}</p>
               <h3>{item.role}</h3>
               <ul className={styles.responsibilities}>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>

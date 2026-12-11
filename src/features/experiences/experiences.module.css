@@ -60,10 +60,7 @@
 .project > .description { flex: 1; }
 .internship { display: grid; grid-template-columns: minmax(200px, .7fr) minmax(0, 2fr); border: var(--rule); box-shadow: var(--shadow-card, 4px 4px 0 var(--foreground)); animation: card-rise 520ms cubic-bezier(.2, .75, .25, 1) both; transition: transform 180ms ease, box-shadow 180ms ease; }
 .internship + .internship { margin-top: 28px; }
-.internshipMeta { padding: 24px; background: var(--orange); border-right: var(--rule); }
-.internshipMeta > p:nth-child(2) { margin-top: 26px; font-size: 16px; font-weight: 800; line-height: 1.7; }
-.internshipMeta > p:nth-child(2) span { font-size: 12px; }
-.current { display: inline-block; margin-top: 24px; border: 1.5px solid var(--foreground); background: var(--background); padding: 7px 10px; font-size: 9px; font-weight: 800; letter-spacing: .6px; }
+.current { display: inline-block; border: 1.5px solid var(--foreground); background: var(--background); padding: 7px 10px; font-size: 9px; font-weight: 800; letter-spacing: .6px; }
 .internshipCopy { min-width: 0; padding: clamp(22px, 2.5vw, 32px); }
 .internshipCopy h3 { font-size: clamp(20px, 2.1vw, 28px); line-height: 1.15; letter-spacing: -.04em; white-space: normal; margin: 14px 0 18px; }
 .internshipCopy .photo { background: var(--background); }
@@ -88,9 +85,6 @@
   .tabs a { min-height: 48px; padding: 12px 16px; gap: 8px; font-size: 11px; }
   .projectGrid { grid-template-columns: 1fr; }
   .internship { grid-template-columns: 1fr; }
-  .internshipMeta { padding: 22px; border-right: 0; border-bottom: var(--rule); }
-  .internshipMeta > p:nth-child(2) { margin-top: 12px; }
-  .current { margin-top: 14px; }
   .internshipCopy { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -102,3 +96,8 @@
 /* On Home, internships come before leadership. */
 .highlights { display: flex; flex-direction: column; }
 .highlights > section:last-child { order: -1; }
+.internshipMedia { position: relative; display: grid; place-items: center; min-height: 160px; overflow: hidden; background: #fff; border-right: var(--rule); }
+.mediaFill { object-fit: cover; }
+.mediaLogo { width: 200px; max-width: 100%; height: auto; }
+.internshipDates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; font-size: 14px; }
+@media (max-width: 700px) { .internshipMedia { border-right: 0; border-bottom: var(--rule); } .internshipMedia:has(.mediaFill) { min-height: 280px; } }
