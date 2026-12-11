@@ -60,7 +60,7 @@ export function ContactPage() {
     <div className={`${pageStyles.surface} ${styles.surface} focus-sections`}>
       <TitlePanel label="Contact introduction">
         <EditorialHero
-          label="06 / CONTACT"
+          label="04 / CONTACT"
           title="LET’S"
           highlight="TALK."
           description="Choose a contact channel or send me a message about a project, opportunity, or collaboration."

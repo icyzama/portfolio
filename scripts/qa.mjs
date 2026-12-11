@@ -30,7 +30,7 @@ function handler(options = {}) {
       return Response.json({ id: `qa-email-${providerCalls.length}` });
     },
     require(id) {
-      if (id === '@/content/portfolio') return { profile: { name: 'Reynald Quijano', email: 'owner@example.com', siteUrl: 'https://portfolio.example.com', linkedin: 'https://linkedin.com/in/reynaldquijano', contactReceiptBio: 'Full Stack Developer and IT student interested in cloud and data engineering.' } };
+      if (id === '@/content/portfolio') return { profile: { name: 'Reynald Quijano', email: 'owner@example.com', siteUrl: 'https://portfolio.example.com', linkedin: 'https://linkedin.com/in/reynaldquijano', contactReceiptBio: 'Web developer and IT student focused on AI and DevOps.' } };
       if (id === 'node:crypto') return crypto;
       if (id === 'node:net') return { isIP };
       if (id === '@/features/contact/contact-email') {
@@ -144,7 +144,7 @@ async function checkPages() {
     assert.equal(receipt.from, owner.from); assert.equal(receipt.reply_to, 'owner@example.com');
     assert.match(receipt.subject, /received your message/i);
     assert.match(receipt.html, /QA &lt;Visitor&gt;/); assert.ok(!receipt.html.includes('<Visitor>'));
-    assert.match(receipt.text, /Freelance project/); assert.match(receipt.text, /Full Stack Developer and IT student/i);
+    assert.match(receipt.text, /Freelance project/); assert.match(receipt.text, /Web developer and IT student/i);
     assert.match(receipt.html, /https:\/\/portfolio\.example\.com\/projects/);
     assert.match(receipt.text, /https:\/\/linkedin\.com\/in\/reynaldquijano/);
     assert.ok(!receipt.text.includes(valid.message)); assert.ok(!receipt.html.includes(valid.message));

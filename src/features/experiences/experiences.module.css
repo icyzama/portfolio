@@ -97,3 +97,8 @@
   .organizationCard, .project, .internship { animation: none; transition: none; }
   .organizationCard .photoImage, .project .photoImage, .internship .photoImage { transition: none; }
 }
+
+.seeAll { margin-top: 28px; }
+/* On Home, internships come before leadership. */
+.highlights { display: flex; flex-direction: column; }
+.highlights > section:last-child { order: -1; }

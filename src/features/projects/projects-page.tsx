@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { PreviewImage } from "@/components/ui/preview-image";
 import { Asset } from "@/components/ui/design";
@@ -12,11 +13,12 @@ import { TitlePanel } from "@/components/ui/title-panel";
 
 const categories = ["All", "Hackathon", "University Project", "Personal"];
 const categoryLabels = ["All Projects", "Hackathons", "University Projects", "Personal Projects"];
-export function ProjectsPage() {
+export function ProjectsPage({ featured }: { featured?: number }) {
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const visible = category === "All" ? projects : projects.filter((project) => project.category === category);
+  const matching = category === "All" ? projects : projects.filter((project) => project.category === category);
+  const visible = featured ? matching.slice(0, featured) : matching;
   function show(project: Project) {
     setSelected(project);
     dialog.current?.showModal();
@@ -24,9 +26,9 @@ export function ProjectsPage() {
   return (
     <div className={`${pageStyles.surface} focus-sections`}>
       <TitlePanel label="Projects introduction">
-        <EditorialHero label={pageLabels.projects} title="SELECTED" highlight="WORK." description="Interfaces, applications, and ideas built through university projects and hackathons." topics={["FULL STACK", "UI/UX", "TEAMWORK"]} className={styles.openingHero} />
+        <EditorialHero label={pageLabels.projects} title="SELECTED" highlight="WORK." description="Interfaces, applications, and ideas built through university projects and hackathons." topics={["WEB", "AI", "TEAMWORK"]} className={styles.openingHero} />
       </TitlePanel>
-      <div className={`${styles.filters} ${styles.projectTabs}`} role="tablist" aria-label="Project categories">
+      {!featured && <div className={`${styles.filters} ${styles.projectTabs}`} role="tablist" aria-label="Project categories">
         {categories.map((item, index) => (
           <button
             type="button"
@@ -58,8 +60,8 @@ export function ProjectsPage() {
             {categoryLabels[index]}
           </button>
         ))}
-      </div>
-      <section id="projects-panel" className={`${styles.section} screen-panel`} role="tabpanel" aria-labelledby={`project-tab-${categories.indexOf(category)}`}>
+      </div>}
+      <section id="projects-panel" className={`${styles.section} screen-panel`} {...(featured ? { "aria-label": "Featured projects" } : { role: "tabpanel", "aria-labelledby": `project-tab-${categories.indexOf(category)}` })}>
         <div className={`${styles.grid} ${category !== "All" ? styles.compactProjectGrid : ""}`}>
           {visible.map((project) => (
             <article className={styles.card} key={project.slug}>
@@ -79,7 +81,7 @@ export function ProjectsPage() {
                   <PreviewImage
                     src={project.preview.src}
                     alt={project.preview.alt}
-                    sizes={category === "All" ? "(max-width: 700px) calc(100vw - 96px), (max-width: 970px) 40vw, (max-width: 1300px) 27vw, 20vw" : "(max-width: 700px) calc(100vw - 96px), 300px"}
+                    sizes={featured ? "(max-width: 700px) calc(100vw - 96px), 30vw" : category === "All" ? "(max-width: 700px) calc(100vw - 96px), (max-width: 970px) 40vw, (max-width: 1300px) 27vw, 20vw" : "(max-width: 700px) calc(100vw - 96px), 300px"}
                     className={`${styles.previewImage} ${project.preview.zoom ? styles.previewZoom : ""} ${project.preview.cropTop ? styles.previewCropTop : ""}`}
                     fill
                   />
@@ -91,8 +93,9 @@ export function ProjectsPage() {
           ))}
         </div>
         {visible.length === 0 && <p className={styles.empty}>No projects in this category yet.</p>}
+        {featured && <p className={styles.seeAll}><Link className={pageStyles.button} href="/projects" data-full-page>SEE ALL {projects.length} PROJECTS →</Link></p>}
       </section>
-      <section className={styles.cta}><div><h2>LET’S BUILD SOMETHING.</h2><p>Have an idea or a project in mind? Let’s start a conversation.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>
+      {!featured && <section className={styles.cta}><div><h2>LET’S BUILD SOMETHING.</h2><p>Have an idea or a project in mind? Let’s start a conversation.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>}
       <dialog ref={dialog} className={styles.dialog} onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }} aria-labelledby="project-dialog-title">
         <div className={styles.dialogHeader}><p className={styles.eyebrow}>PROJECT DETAILS</p><button type="button" className={pageStyles.button} onClick={() => dialog.current?.close()} aria-label="Close project details">CLOSE ×</button></div>
         {selected && (

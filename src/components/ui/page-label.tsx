@@ -1,12 +1,12 @@
 import styles from "./page-label.module.css";
 
 export const pageLabels = {
-  about: "01 / ABOUT",
+  projects: "01 / PROJECTS",
   experiences: "02 / EXPERIENCES",
-  projects: "03 / PROJECTS",
-  blog: "04 / BLOG",
+  about: "03 / ABOUT",
+  contact: "04 / CONTACT",
   services: "05 / SERVICES",
-  contact: "06 / CONTACT",
+  blog: "06 / BLOG",
 } as const;
 
 export function SectionLabel({ children }: { children: string }) {

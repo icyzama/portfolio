@@ -2,10 +2,9 @@
 
 import { useEffect } from "react";
 
-const sections = ["about", "experiences", "projects", "blog", "services", "contact"];
+const sections = ["projects", "experiences", "about", "contact"];
 const experienceTabs: Record<string, string> = {
   orgs: "organizations-title",
-  hackathons: "projects-title",
   internships: "internship-title",
 };
 
@@ -20,13 +19,14 @@ export function SectionNavigation() {
     const onClick = (event: MouseEvent) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target instanceof Element ? event.target.closest("a") : null;
-      if (!link || link.target || link.origin !== location.origin) return;
+      if (!link || link.target || "fullPage" in link.dataset || link.origin !== location.origin) return;
       const name = link.pathname.slice(1);
       if (link.pathname !== "/" && link.pathname !== location.pathname && !sections.includes(name)) return;
 
-      event.preventDefault();
       const tab = new URLSearchParams(link.search).get("tab");
       const id = link.hash.slice(1) || experienceTabs[tab ?? ""] || name || "home";
+      if (tab && !experienceTabs[tab]) return;
+      event.preventDefault();
       jump(id);
     };
 

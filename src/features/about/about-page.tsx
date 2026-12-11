@@ -23,23 +23,27 @@ const skillGroups = [
     ],
   },
   {
-    label: "Backend",
+    label: "Backend & AI",
     skills: [
+      { label: "OpenAI API", logo: "openai", description: "Add AI features with structured, predictable responses." },
       { label: "Node.js", logo: "nodedotjs", description: "Run JavaScript on the server for backend applications." },
       { label: "Express.js", logo: "express", description: "Build web APIs with routing and middleware." },
+      { label: "Laravel", logo: "laravel", description: "Build PHP applications with routing and controllers." },
     ],
   },
   {
     label: "Databases",
     skills: [
+      { label: "PostgreSQL", logo: "postgresql", description: "Store and query relational data." },
       { label: "MongoDB Atlas", logo: "mongodb", description: "Manage document databases through a cloud platform." },
       { label: "MySQL", logo: "mysql", description: "Store and query structured data with SQL." },
       { label: "Supabase", logo: "supabase", description: "Build with PostgreSQL, authentication, and storage services." },
     ],
   },
   {
-    label: "Cloud",
+    label: "Cloud & DevOps",
     skills: [
+      { label: "GitHub Actions", logo: "githubactions", description: "Run automated checks on every pull request." },
       { label: "Amazon EC2", logo: "amazon-ec2", description: "Run applications on configurable cloud servers." },
       { label: "Amazon S3", logo: "amazon-s3", description: "Store files and assets in cloud object storage." },
       { label: "Amazon DynamoDB", logo: "amazon-dynamodb", description: "Store key-value and document data in a managed database." },
@@ -75,7 +79,7 @@ export function AboutPage() {
           title="ABOUT"
           highlight="ME."
           description="Get to know me, explore my technical skills, and learn what shapes my approach to building for the web."
-          topics={["FULL STACK", "CLOUD", "UI/UX"]}
+          topics={["WEB", "AI", "DEVOPS"]}
           className={`${editorialStyles.openingHero} about-editorial-hero`}
         />
       </TitlePanel>
@@ -83,14 +87,14 @@ export function AboutPage() {
         <div className={styles.copy}>
           <p className={styles.eyebrow}>02 / THE PERSON BEHIND THE CODE</p>
           <h2 id="bio-title" className={styles.heading}>HEY, I&apos;M<br /><span>REYNALD.</span></h2>
-          <p className={styles.lead}>Building reliable applications.<br />Exploring cloud and data.</p>
+          <p className={styles.lead}>Building for the web.<br />Moving into AI and DevOps.</p>
           <div className={styles.story}>
-            <p>I’m Reynald, a fourth-year BS Information Technology student at National University – Manila, specializing in Mobile and Web Applications. An aspiring cloud and data engineer, I enjoy building responsive, database-driven applications with the PERN stack and TypeScript.</p>
-            <p>Currently an IT Intern at Upturn Business Solutions, I work on websites and internal tools and troubleshoot technical problems. Before that, I was a Full Stack Developer Intern at NexVision Innovations, where I developed NexCRM and tested the company’s HRIS. Beyond the code, I help organize AWS learning initiatives and bring student technology communities together.</p>
+            <p>I’m Reynald, a fourth-year BS Information Technology student at National University – Manila, specializing in Mobile and Web Applications. I build web apps with React, TypeScript, and PostgreSQL, and I’m moving into AI and DevOps.</p>
+            <p>Currently an IT Intern at Upturn Business Solutions, I build internal web apps and troubleshoot technical problems. Before that, I was a Full Stack Developer Intern at NexVision Innovations, where I developed NexCRM and tested the company’s HRIS. Beyond the code, I help organize AWS learning initiatives and bring student technology communities together.</p>
           </div>
           <div className={styles.focus}>
             <p className={styles.eyebrow}>WHERE I FOCUS</p>
-            <ul><li>Full Stack Development</li><li>UI/UX Design</li><li>Cloud Computing</li></ul>
+            <ul><li>Web Development</li><li>AI Integration</li><li>Cloud &amp; DevOps</li></ul>
           </div>
           <div className={styles.actions}>
             <a

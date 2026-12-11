@@ -99,3 +99,5 @@
   .topicForm { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+
+.seeAll { margin-top: 28px; }

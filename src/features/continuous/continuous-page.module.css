@@ -11,10 +11,7 @@
 .page > [data-section] { scroll-snap-align: start; }
 .page > [data-section] + [data-section] { border-top: 2.667px solid var(--foreground); }
 
-/* Tabs stay below the sticky header instead of behind it. */
-.page [role="tablist"],
-.page nav[aria-label="Experience categories"] { top: 54.667px; }
-.page h2[id] { scroll-margin-top: 110px; }
+.page h2[id] { scroll-margin-top: 80px; }
 
 /* The menu marks the section on screen. */
 :global(#main-navigation .nav-item > a[aria-current="true"]):not(.page) { background: var(--accent); }

@@ -18,8 +18,8 @@ export function HomePage() {
         <p className="home-brand-note">
           <span className="home-brand-dot" aria-hidden="true" />
           <span className="home-brand-copy">
-            <strong>FULL STACK DEVELOPER</strong>
-            <small>CLOUD + COMMUNITY LEADERSHIP</small>
+            <strong>WEB DEVELOPER</strong>
+            <small>FOCUSED ON AI + DEVOPS</small>
           </span>
         </p>
       </section>
@@ -30,7 +30,7 @@ export function HomePage() {
         <span aria-hidden="true">·</span>
         <span>Est. 2026</span>
         <span aria-hidden="true">·</span>
-        <span>Full Stack Developer</span>
+        <span>Web + AI + DevOps</span>
       </div>
       <div className="home-grid">
         <section className="home-intro">
@@ -46,10 +46,10 @@ export function HomePage() {
           </h2>
           <p className="intro-caption">
             <span />
-            Cloud · Web · Leadership
+            Web · AI · DevOps
           </p>
           <Tags
-            items={["React.js", "TypeScript", "Node.js", "PostgreSQL", "Python", "AWS"]}
+            items={["React", "TypeScript", "PostgreSQL", "OpenAI API", "GitHub Actions", "AWS"]}
           />
         </section>
         <nav className="home-navigation" aria-label="Explore the portfolio">
