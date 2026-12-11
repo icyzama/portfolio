@@ -24,7 +24,10 @@ function component(fetchMock) {
     if (id === 'react') return React;
     if (id === 'react/jsx-runtime') return jsxRuntime;
     if (id === '@/content/profile') return { profile: { email: 'owner@example.com', github: '#github', linkedin: '#linkedin' } };
-    if (id === '@/components/ui/page-header') return { PageHeader: () => React.createElement('h1', null, 'Contact') };
+    if (id === '@/components/ui/design') return { Asset: () => null };
+    if (id === '@/components/ui/title-panel') return { TitlePanel: ({ children }) => React.createElement('section', null, children) };
+    if (id === '@/components/ui/editorial') return { EditorialHero: () => React.createElement('h1', null, 'Contact') };
+    if (id.endsWith('.module.css')) return { dialog: 'dialog', icon: 'icon', email: 'email', surface: 'surface', spinner: 'spinner' };
     throw Error('Unexpected module: ' + id);
   } });
   return contactModule.exports.ContactPage;
@@ -52,7 +55,7 @@ test('pending submission opens the sending modal and prevents duplicate requests
   try {
     await f.submit();
     assert.equal(progress(f.host)?.open, true);
-    assert.match(progress(f.host).textContent, /Sending message/);
+    assert.match(progress(f.host).textContent, /SENDING MESSAGE/);
     assert.equal(f.form.querySelector('[type="submit"]').disabled, true);
     await f.submit(); assert.equal(f.calls.length, 1);
     assert.equal(success(f.host).open, false);

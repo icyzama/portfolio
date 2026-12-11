@@ -1,21 +1,37 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk } from "next/font/google";
+import { Archivo_Black, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { PortfolioPreloader } from "@/components/ui/page-loader";
+import { MotionOrchestrator } from "@/components/ui/motion-orchestrator";
 
-const sans = Hanken_Grotesk({ variable: "--font-sans-face", subsets: ["latin"] });
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+});
+
+const archivoBlack = Archivo_Black({
+  variable: "--font-archivo-black",
+  weight: "400",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
-  title: "Reynald Quijano | Full-Stack Developer",
+  title: "Reynald Quijano | Portfolio",
   description:
-    "Portfolio of Reynald Quijano, a full-stack developer in Manila building web applications with React, TypeScript, Node.js, and PostgreSQL.",
+    "Reynald Quijano’s portfolio — web development, cloud computing, and software engineering.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${archivoBlack.variable} h-full antialiased`}
+    >
       <body>
+        <PortfolioPreloader />
+        <MotionOrchestrator />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

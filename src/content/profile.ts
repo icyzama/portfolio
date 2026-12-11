@@ -8,9 +8,9 @@ export const profile = {
   linkedin: "https://linkedin.com/in/reynaldquijano",
   contactReceiptBio: "Full Stack Developer and IT student interested in cloud and data engineering.",
   expectedGraduation,
-  bio: [
-    "I’m a fourth-year BS Information Technology student at National University Manila, specializing in Mobile and Web Applications. I build responsive, database-driven applications with PostgreSQL, Express.js, React, Node.js, and TypeScript.",
-    "I’m currently an IT Intern at Upturn Business Solutions, where I work on websites and internal tools and troubleshoot technical problems. Before that, as a Full Stack Developer Intern at NexVision Innovations, I developed the company’s NexCRM and tested its HRIS. My project work also covers UI/UX design, quality assurance, and project coordination.",
-    "Outside of development, I direct marketing for AWS Student User Group Philippines and previously led AWS Learning Club - Legarda. I’m working toward a career in cloud and data engineering.",
-  ],
+  homeBio:
+    "Fourth-year Information Technology - Mobile and Web Applications student at National University - Manila, aspiring cloud and data engineer. I build responsive, database-driven applications with the PERN stack and TypeScript, and contribute to frontend development, quality assurance, UI/UX, and project coordination.",
+  bio: "I am a fourth-year Information Technology - Mobile and Web Applications student at National University - Manila, specializing in Mobile and Web Applications. I have hands-on full-stack experience with PostgreSQL, Express.js, React, Node.js, and TypeScript, and I am interested in cloud computing, data, and building reliable software.",
+  bioMore:
+    `I currently work as an IT Intern at Upturn Business Solutions, after a Full Stack Developer internship at NexVision Innovations. Outside of work, I help lead AWS student communities and contribute to university projects. I expect to graduate in ${expectedGraduation}.`,
 };

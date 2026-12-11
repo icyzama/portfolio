@@ -72,11 +72,11 @@ async function checkPages() {
     const html = await (await fetch(origin + route)).text();
     assert.match(html, /<h1[ >]/, 'No primary heading in server HTML; verify whether substantive content requires JavaScript.');
   });
-  for (const [query, index] of [['', 0], ['?tab=internships', 0], ['?tab=orgs', 1], ['?tab=hackathons', 2], ['?tab=invalid', 0], ['?tab=internships&tab=orgs', 0]]) await check('Experiences server tab selection ' + (query || '(default)'), async () => {
+  for (const [query, index] of [['', 0], ['?tab=orgs', 0], ['?tab=hackathons', 1], ['?tab=internships', 2], ['?tab=invalid', 0], ['?tab=internships&tab=orgs', 0]]) await check('Experiences server tab selection ' + (query || '(default)'), async () => {
     const html = await (await fetch(origin + '/experiences' + query)).text();
     const selected = html.match(new RegExp('<(?:button|a)[^>]*id="experience-tab-' + index + '"[^>]*>'))?.[0];
     assert.ok(selected?.includes('aria-selected="true"'), 'Expected selected tab in server HTML');
-    assert.match(html, /Student leadership/);
+    assert.match(html, /LEARNING WITH COMMUNITY\./);
     assert.ok(!html.includes('BAILOUT_TO_CLIENT_SIDE_RENDERING'));
   });
   await check('Experiences heading is visible without client-side streaming scripts', async () => {
