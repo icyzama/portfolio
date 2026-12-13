@@ -122,3 +122,24 @@
   .ctaMascot { padding-top: 60px; }
   .ctaMascot > .mascot, .mascotPanel > .mascot { left: auto; right: 24px; translate: none; }
 }
+
+/* The spotlighted project at the top of Projects. */
+.spotlight { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 44px); align-items: center; padding: var(--section-space, clamp(28px, 3vw, 40px)) var(--page-gutter, clamp(24px, 4vw, 56px)); border-top: var(--rule); background: var(--pink, #ffb8d9); }
+.spotlightPreview { position: relative; aspect-ratio: 16 / 10; margin: 0; overflow: hidden; border: var(--rule); background: var(--background); box-shadow: 8px 8px 0 var(--foreground); }
+.spotlightCopy { min-width: 0; }
+.spotlightLabel { display: inline-block; margin-bottom: 12px; padding: 6px 10px; border: var(--rule); background: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+.spotlightCopy h2 { font-size: clamp(32px, 4.2vw, 60px); line-height: .95; letter-spacing: -.05em; white-space: normal; }
+.spotlightCopy .fullTitle { margin-top: 8px; }
+.spotlightPitch { margin-top: 12px; max-width: 560px; font-size: 14px; line-height: 1.65; }
+.spotlightSteps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 16px; padding: 0; list-style: none; counter-reset: step; }
+.spotlightSteps li { counter-increment: step; padding: 10px 12px; border: var(--rule); background: var(--background); font-size: 12px; line-height: 1.5; }
+.spotlightSteps strong { display: block; margin-bottom: 2px; font-size: 13px; }
+.spotlightSteps strong::before { content: "0" counter(step) " "; color: var(--orange); }
+.spotlightResults { display: flex; gap: 34px; margin: 0 0 14px; }
+.spotlightResults > div { display: flex; flex-direction: column-reverse; }
+.spotlightResults dd { margin: 0; font-family: var(--font-archivo-black), Arial, sans-serif; font-size: clamp(24px, 2.4vw, 34px); line-height: 1; letter-spacing: -.04em; }
+.spotlightResults dt { font-size: 11px; font-weight: 700; }
+.spotlightActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.spotlightActions .spotlightPrimary { background: var(--foreground); color: var(--background); }
+@media (max-width: 900px) { .spotlight { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .spotlightSteps { grid-template-columns: minmax(0, 1fr); } .spotlightResults { gap: 18px; } }

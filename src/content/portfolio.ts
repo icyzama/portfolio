@@ -36,6 +36,12 @@ export type Project = {
   liveUrl?: string;
   sourceUrl?: string;
   preview?: { src: string; alt: string; blurDataURL?: string; motionSrc?: string; zoom?: boolean; cropTop?: boolean };
+  /** Shown only for the project spotlighted on the Projects page. */
+  spotlight?: {
+    pitch: string;
+    steps: readonly { title: string; text: string }[];
+    results: readonly { value: string; label: string }[];
+  };
 };
 
 export const projects: Project[] = [
@@ -59,6 +65,21 @@ export const projects: Project[] = [
     category: "Personal",
     status: "In Progress",
     tone: "pink",
+    spotlight: {
+      pitch: "Type a messy idea, get three creative directions to compare, refine, and grow into a moodboard of real photos. Made for design students, content creators, and first-time founders.",
+      steps: [
+        { title: "Brief", text: "AI turns a rough idea into a clear brief, with a live mood preview as you type." },
+        { title: "Directions", text: "Three directions, each with a mood, palette, type style, and the reason it works." },
+        { title: "Refine", text: "Describe a change and get a new version. Earlier versions stay." },
+        { title: "Moodboard", text: "Find real Unsplash photos that fit, add notes, and arrange the board." },
+      ],
+      // From the Mood for Thought repository, December 2026.
+      results: [
+        { value: "93", label: "commits" },
+        { value: "29", label: "pull requests merged" },
+        { value: "21", label: "issues closed" },
+      ],
+    },
   },
   {
     slug: "smartflood",
