@@ -130,3 +130,33 @@
 .spotlightResults dt { font-size: 10px; font-weight: 700; }
 .spotlightActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 @media (max-width: 900px) { .spotlight { grid-template-columns: minmax(0, 1fr); } }
+
+/* Services: who each one is for, what it includes, and how working together goes. */
+.serviceAudience { margin: -2px 0 10px; padding: 8px 10px; border-left: 3px solid var(--orange); background: var(--accent); font-size: 12px; line-height: 1.5; }
+.serviceIncludes { display: grid; gap: 6px; margin: 4px 0 16px; padding: 0; list-style: none; }
+.serviceIncludes li { position: relative; padding-left: 24px; font-size: 13px; line-height: 1.5; }
+.serviceIncludes li::before { content: "✓"; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 16px; height: 16px; background: var(--foreground); color: var(--background); font-size: 10px; font-weight: 800; }
+.serviceCard .description { flex: 0; }
+.serviceCard .cardFooter { margin-top: auto; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .serviceCard { transition: translate 200ms ease, box-shadow 200ms ease; }
+  .serviceCard:hover { translate: -3px -3px; box-shadow: 7px 7px 0 var(--foreground); }
+}
+.serviceProcess { padding-top: 0; }
+.processSteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: step; border: var(--rule); }
+.processSteps li { counter-increment: step; display: grid; align-content: start; gap: 6px; padding: 18px 20px; border-right: var(--rule); background: var(--background); }
+.processSteps li:last-child { border-right: 0; }
+.processSteps strong { font-size: 16px; }
+.processSteps strong::before { content: "0" counter(step); display: block; margin-bottom: 6px; font-family: var(--font-archivo-black), Arial, sans-serif; font-size: 26px; line-height: 1; color: var(--orange); }
+.processSteps span { font-size: 13px; line-height: 1.6; }
+.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0 0; background: var(--foreground); color: var(--background); }
+.proof > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 16px 20px; border-right: 1px solid rgba(255, 255, 255, .25); }
+.proof > div:last-child { border-right: 0; }
+.proof dd { margin: 0; font-family: var(--font-archivo-black), Arial, sans-serif; font-size: clamp(24px, 2.4vw, 34px); line-height: 1; color: var(--accent); }
+.proof dt { font-size: 12px; line-height: 1.4; }
+@media (max-width: 760px) {
+  .processSteps, .proof { grid-template-columns: minmax(0, 1fr); }
+  .processSteps li { border-right: 0; border-bottom: var(--rule); }
+  .processSteps li:last-child { border-bottom: 0; }
+  .proof > div { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, .25); }
+}

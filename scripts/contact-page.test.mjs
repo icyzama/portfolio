@@ -20,7 +20,7 @@ function component(fetchMock) {
   const code = ts.transpileModule(fs.readFileSync('src/features/contact/contact-page.tsx', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
   }).outputText;
-  vm.runInNewContext(code, { module: contactModule, exports: contactModule.exports, FormData: window.FormData, AbortSignal, fetch: fetchMock, require(id) {
+  vm.runInNewContext(code, { module: contactModule, exports: contactModule.exports, FormData: window.FormData, URLSearchParams, AbortSignal, fetch: fetchMock, require(id) {
     if (id === 'react') return React;
     if (id === 'react/jsx-runtime') return jsxRuntime;
     if (id === '@/content/profile') return { profile: { email: 'owner@example.com', github: '#github', linkedin: '#linkedin' } };
@@ -96,5 +96,16 @@ test('network failure closes sending and preserves the draft', async () => {
     assert.equal(progress(f.host)?.open, false); assert.equal(success(f.host).open, false);
     assert.equal(f.form.elements.message.value, 'Please preserve this draft.');
     assert.match(f.host.querySelector('[role="alert"]').textContent, /Could not connect/);
+  } finally { await f.close(); }
+});
+
+test('a service button fills in the freelance reason and the service', async () => {
+  const f = await fixture();
+  try {
+    f.form.elements.message.value = '';
+    await act(async () => { window.dispatchEvent(new window.CustomEvent('contact-prefill', { detail: '?topic=project&service=Business%20Websites' })); });
+    assert.equal(f.form.elements.topic.value, 'project');
+    assert.ok(f.form.elements.timeline, 'the timeline question shows for projects');
+    assert.match(f.form.elements.message.value, /interested in Business Websites/);
   } finally { await f.close(); }
 });

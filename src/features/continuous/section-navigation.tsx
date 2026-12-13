@@ -27,6 +27,7 @@ export function SectionNavigation() {
       const id = link.hash.slice(1) || experienceTabs[tab ?? ""] || name || "home";
       if (tab && !experienceTabs[tab]) return;
       event.preventDefault();
+      if (name === "contact" && link.search) dispatchEvent(new CustomEvent("contact-prefill", { detail: link.search }));
       jump(id);
     };
 

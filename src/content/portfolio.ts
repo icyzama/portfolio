@@ -372,21 +372,24 @@ export const organizations: Organization[] = [
 
 export const services = [
   {
-    name: "Freelance Development",
-    description:
-      "Full-stack web apps built with React, TypeScript, and Node.js. From landing pages to SaaS MVPs.",
-    tags: ["React", "TypeScript", "Node.js", "Tailwind"],
-  },
-  {
     name: "Business Websites",
-    description:
-      "Responsive websites for small businesses, personal brands, and portfolios.",
+    audience: "Small businesses, shops, and personal brands",
+    description: "A website that makes a good first impression and helps people reach you.",
+    includes: ["Looks great on phones, tablets, and laptops", "Pages for your services, story, and contact", "A contact form that sends messages to your email"],
     tags: ["Responsive", "Multi-page", "Portfolio"],
   },
   {
-    name: "Custom Web Applications",
-    description:
-      "Custom interfaces, dashboards, and API integrations shaped around your workflow.",
+    name: "Full-Stack Web Apps",
+    audience: "Founders with an idea for an app or a SaaS MVP",
+    description: "From landing page to working product, built with React, TypeScript, and Node.js.",
+    includes: ["Frontend, backend, and database", "Sign-in and user accounts", "Deployed online and ready to share"],
+    tags: ["React", "TypeScript", "Node.js", "Tailwind"],
+  },
+  {
+    name: "Custom Tools & Dashboards",
+    audience: "Teams stuck with spreadsheets or manual work",
+    description: "Interfaces, dashboards, and API integrations shaped around how your team works.",
+    includes: ["Dashboards with the numbers you need", "Roles for staff, managers, and admins", "Connections to the tools you already use"],
     tags: ["Interfaces", "APIs", "Dashboards"],
   },
 ];
