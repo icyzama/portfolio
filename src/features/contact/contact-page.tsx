@@ -18,6 +18,24 @@ export function ContactPage() {
   const sendingDialog = useRef<HTMLDialogElement>(null);
   const submitButton = useRef<HTMLButtonElement>(null);
   const [replyEmail, setReplyEmail] = useState("");
+  const message = useRef<HTMLTextAreaElement>(null);
+  // A service button can open the form with the reason and service filled in.
+  useEffect(() => {
+    const prefill = (search: string) => {
+      const params = new URLSearchParams(search);
+      if (params.get("topic") !== "project") return;
+      setTopic("project");
+      const service = params.get("service");
+      if (service && message.current && !message.current.value) message.current.value = `Hi Reynald, I’m interested in ${service}. Here’s my idea: `;
+    };
+    // Reached through the form, so it also works where window is not a global.
+    const win = message.current?.ownerDocument.defaultView;
+    if (!win) return;
+    prefill(win.location.search);
+    const onPrefill = (event: Event) => prefill((event as CustomEvent<string>).detail);
+    win.addEventListener("contact-prefill", onPrefill);
+    return () => win.removeEventListener("contact-prefill", onPrefill);
+  }, []);
   useEffect(() => {
     if (failed && !sending) submitButton.current?.focus({ preventScroll: true });
   }, [failed, sending]);
@@ -107,7 +125,7 @@ export function ContactPage() {
               )}
               <label className={styles.message}>
                 <span>Message</span>
-                <textarea name="message" placeholder="What’s on your mind?" required maxLength={5000} rows={4} />
+                <textarea ref={message} name="message" placeholder="What’s on your mind?" required maxLength={5000} rows={4} />
               </label>
             </fieldset>
             <div className={styles.run}>
