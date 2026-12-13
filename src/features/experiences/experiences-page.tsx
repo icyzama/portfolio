@@ -115,6 +115,12 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
               </p>
               <p className={styles.eyebrow}>{item.company.toUpperCase()}</p>
               <h3>{item.role}</h3>
+              <p className={styles.summary}>{item.summary}</p>
+              <dl className={styles.results}>
+                {item.results.map((result) => (
+                  <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd></div>
+                ))}
+              </dl>
               <ul className={styles.responsibilities}>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
               <EditorialTags items={item.tags} />
             </div>

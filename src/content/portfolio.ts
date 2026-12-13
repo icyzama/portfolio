@@ -166,8 +166,18 @@ export const workExperience = [
     start: "November 2026",
     end: "Present",
     current: true,
+    summary:
+      "Modernizing EODRS, Upturn's end-of-day reporting and compliance system for employees, supervisors, and admins. Now also building two new internal systems, Nexus and IEI.",
+    // From the owner's commits, pull requests, and issues in the EODRS repository, December 2026.
+    results: [
+      { value: "30", label: "pages rebuilt in React" },
+      { value: "83", label: "pull requests merged" },
+      { value: "182", label: "commits, the most of anyone" },
+    ],
     highlights: [
-      "Rebuilt most pages of an internal web app in React and TypeScript, with a Laravel and PostgreSQL backend.",
+      "Rebuilt 30 pages of EODRS in React and TypeScript, on a Laravel and PostgreSQL backend.",
+      "Refreshed the design with a light and dark theme, loading states, error pages, and consistent dashboards.",
+      "Strengthened security with framework updates, shorter sign-in sessions, and stricter review and editing rules.",
       "Moved the app's email to Resend, and worked with its Docker development setup and Railway hosting.",
       "Troubleshoot hardware, software, account, and network problems.",
       "Find and fix bugs, test changes, and improve accessibility and dark mode.",
@@ -182,9 +192,17 @@ export const workExperience = [
     start: "September 2026",
     end: "December 2026",
     current: false,
+    summary:
+      "A 300-hour voluntary internship on NexVision's products: NexCRM, an AI-powered CRM for clients, and NexHRIS, a human resources SaaS.",
+    // NexHRIS counts are from the owner's issues in its repository. NexCRM is no longer accessible, so it has no count.
+    results: [
+      { value: "300", label: "internship hours" },
+      { value: "56", label: "NexHRIS issues reported" },
+      { value: "22", label: "of them bugs" },
+    ],
     highlights: [
-      "Developed and maintained full-stack NexCRM features using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
-      "Tested the HRIS manually and with Playwright, using test cases and bug reports.",
+      "Developed full-stack NexCRM features and fixed bugs, using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
+      "Tested NexHRIS manually and with Playwright, and reported bugs and UI, accessibility, performance, and security issues.",
       "Collaborated with the development team to debug, test, and improve application components.",
     ],
     tags: ["PostgreSQL", "Express.js", "React", "Node.js", "TypeScript", "Playwright", "Manual Testing"],

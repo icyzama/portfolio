@@ -141,3 +141,13 @@
 .organizationRow [role="region"] > * { scale: .82; transition: scale 300ms ease, opacity 250ms ease; }
 .organizationRow [role="region"] > [data-active] { scale: 1.08; }
 @media (prefers-reduced-motion: reduce) { .organizationRow [role="region"] > * { transition: none; } }
+
+/* What each internship built, and its results in numbers. */
+.summary { margin-bottom: 14px; font-size: 14px; line-height: 1.65; }
+.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 14px; border: var(--rule); }
+.results > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; padding: 10px 12px; border-right: var(--rule); }
+.results > div:last-child { border-right: 0; }
+.results > div:first-child { background: var(--accent); }
+.results dd { margin: 0; font-family: var(--font-archivo-black), Arial, sans-serif; font-size: clamp(22px, 2vw, 30px); line-height: 1; letter-spacing: -.04em; color: var(--orange); }
+.results > div:first-child dd { color: var(--foreground); }
+.results dt { font-size: 11px; font-weight: 700; line-height: 1.35; }
