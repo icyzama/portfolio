@@ -42,7 +42,7 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
           <p className={styles.sectionDescription}>Taking on student leadership roles and creating opportunities to learn and build together.</p>
         </header>
         <div className={styles.organizationRow}>
-          <Carousel label="Student leadership roles">
+          <Carousel label="Student leadership roles" autoplay>
           {organizations.map((item) => (
             <article className={styles.organizationCard} key={`${item.name}-${item.role}`}>
               <ExperiencePhoto src={item.photo} alt={item.photoAlt ?? `${item.name} event photo`} fit={item.photoFit} sizes="(max-width: 700px) 90vw, (max-width: 1199px) 45vw, 25vw" />

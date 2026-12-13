@@ -10,12 +10,18 @@ function offsetOf(card: Element, track: Element, focus: boolean) {
   return focus ? a.left + a.width / 2 - (b.left + b.width / 2) : a.left - b.left - 4;
 }
 
+const AUTOPLAY_MS = 4000;
+/** How long a swipe, click, or key press holds off autoplay. */
+const IDLE_MS = 8000;
+
 /**
  * A sideways row of cards: swipe, scroll, use the arrow keys, or press the buttons.
  * With `focus`, the middle card stands out and the others fade.
+ * With `autoplay`, it moves on by itself, looping, and holds still while someone is using or reading it.
  */
-export function Carousel({ label, focus = false, start = 0, children }: { label: string; focus?: boolean; start?: number; children: ReactNode }) {
+export function Carousel({ label, focus = false, start = 0, autoplay = false, children }: { label: string; focus?: boolean; start?: number; autoplay?: boolean; children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const total = Children.count(children);
   const [view, setView] = useState({ index: start, atStart: start === 0, atEnd: false });
 
@@ -41,6 +47,39 @@ export function Carousel({ label, focus = false, start = 0, children }: { label:
     };
   }, [focus, start]);
 
+  useEffect(() => {
+    const box = root.current;
+    const element = track.current;
+    if (!autoplay || !box || !element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let hovered = false;
+    let visible = false;
+    let lastUse = 0;
+    const onEnter = () => { hovered = true; };
+    const onLeave = () => { hovered = false; };
+    const onUse = () => { lastUse = Date.now(); };
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    const timer = setInterval(() => {
+      const busy = hovered || !visible || document.hidden || box.matches(":focus-within") || box.querySelector("details[open]") || Date.now() - lastUse < IDLE_MS;
+      if (busy) return;
+      const cards = [...element.children];
+      const next = cards[cards.findIndex((card) => card.hasAttribute("data-active")) + 1];
+      const atEnd = element.scrollLeft + element.clientWidth > element.scrollWidth - 4;
+      if (atEnd || !next) element.scrollTo({ left: 0, behavior: "smooth" });
+      else element.scrollBy({ left: offsetOf(next, element, focus), behavior: "smooth" });
+    }, AUTOPLAY_MS);
+    observer.observe(box);
+    box.addEventListener("pointerenter", onEnter);
+    box.addEventListener("pointerleave", onLeave);
+    for (const type of ["pointerdown", "keydown", "wheel"] as const) box.addEventListener(type, onUse, { passive: true });
+    return () => {
+      clearInterval(timer);
+      observer.disconnect();
+      box.removeEventListener("pointerenter", onEnter);
+      box.removeEventListener("pointerleave", onLeave);
+      for (const type of ["pointerdown", "keydown", "wheel"] as const) box.removeEventListener(type, onUse);
+    };
+  }, [autoplay, focus]);
+
   const move = (direction: number) => {
     const element = track.current;
     const card = element?.children[view.index + direction];
@@ -50,7 +89,7 @@ export function Carousel({ label, focus = false, start = 0, children }: { label:
   };
 
   return (
-    <div className={styles.carousel}>
+    <div className={styles.carousel} ref={root}>
       <div className={`${styles.track} ${focus ? styles.focus : ""}`} ref={track} role="region" aria-label={label} tabIndex={0}>{children}</div>
       {!(view.atStart && view.atEnd) && (
         <div className={`${styles.controls} ${focus ? styles.centered : ""}`}>
