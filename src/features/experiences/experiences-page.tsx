@@ -6,8 +6,6 @@ import { organizations, projects, workExperience } from "@/content/portfolio";
 import styles from "./experiences.module.css";
 import pageStyles from "@/components/ui/page-system.module.css";
 import { EditorialHero, EditorialTags } from "@/components/ui/editorial";
-import editorialStyles from "@/components/ui/editorial.module.css";
-import { TitlePanel } from "@/components/ui/title-panel";
 import { pageLabels } from "@/components/ui/page-label";
 import { ExperiencePhoto } from "./experience-photo";
 import { ExperienceTabs } from "./experience-tabs";
@@ -22,17 +20,16 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
 
   return (
     <div className={`${pageStyles.surface} focus-sections`}>
-      <TitlePanel label="Experiences introduction">
+      <section className={styles.intro} aria-label="Experiences introduction">
         <EditorialHero
           label={pageLabels.experiences}
           title="EXPERIENCE."
           highlight="IN ACTION."
           description="Building applications, bringing communities together, and learning through real projects."
           topics={["DEVELOPMENT", "COMMUNITY", "COLLABORATION"]}
-          className={editorialStyles.openingHero}
         />
-      </TitlePanel>
-      {!highlights && <ExperienceTabs activeTab={activeTab} />}
+      </section>
+      {!highlights && <ExperienceTabs activeTab={activeTab} counts={[organizations.length, hackathons.length, workExperience.length]} />}
       <div
         id="experience-panel"
         className={`${styles.panel} ${highlights ? styles.highlights : ""}`}
@@ -45,7 +42,7 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
           <p className={styles.sectionDescription}>Taking on student leadership roles and creating opportunities to learn and build together.</p>
         </header>
         <div className={styles.organizationRow}>
-          <Carousel label="Student leadership roles">
+          <Carousel label="Student leadership roles" focus loop dots autoplay>
           {organizations.map((item) => (
             <article className={styles.organizationCard} key={`${item.name}-${item.role}`}>
               <ExperiencePhoto src={item.photo} alt={item.photoAlt ?? `${item.name} event photo`} fit={item.photoFit} sizes="(max-width: 700px) 90vw, (max-width: 1199px) 45vw, 25vw" />
@@ -118,6 +115,12 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
               </p>
               <p className={styles.eyebrow}>{item.company.toUpperCase()}</p>
               <h3>{item.role}</h3>
+              <p className={styles.summary}>{item.summary}</p>
+              <dl className={styles.results}>
+                {item.results.map((result) => (
+                  <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd></div>
+                ))}
+              </dl>
               <ul className={styles.responsibilities}>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
               <EditorialTags items={item.tags} />
             </div>
