@@ -5,7 +5,8 @@ import { pageLabels } from "@/components/ui/page-label";
 import pageStyles from "@/components/ui/page-system.module.css";
 import { TitlePanel } from "@/components/ui/title-panel";
 
-export function ServicesPage() {
+/** On Home, Contact follows straight after, so the closing call to action is left out. */
+export function ServicesPage({ featured = false }: { featured?: boolean }) {
   return (
     <div className={`${pageStyles.surface} focus-sections`}>
       <TitlePanel label="Services introduction">
@@ -18,7 +19,7 @@ export function ServicesPage() {
           {services.map((service, index) => <article className={styles.card} key={service.name}><div className={styles.meta}><span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>WEB DEVELOPMENT</span></div><h3>{service.name}</h3><p className={styles.description}>{service.description}</p><EditorialTags items={service.tags} /><div className={styles.cardFooter}><EditorialLink href="/contact">LET’S DISCUSS ↗</EditorialLink></div></article>)}
         </div>
       </section>
-      <section className={styles.cta}><div><h2>FROM IDEA TO INTERFACE.</h2><p>Tell me what you want to build. We’ll discuss the scope and what your project needs.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>
+      {!featured && <section className={styles.cta}><div><h2>FROM IDEA TO INTERFACE.</h2><p>Tell me what you want to build. We’ll discuss the scope and what your project needs.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>}
     </div>
   );
 }
