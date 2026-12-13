@@ -134,3 +134,8 @@
   .organizationRow .organizationCard { flex-basis: calc((100cqw - 28px) / 2); }
 }
 @media (max-width: 700px) { .organizationRow .organizationCard { flex-basis: 90%; } }
+
+/* The cards beside the centered one shrink, so it looks bigger. Scale leaves each card's own transform alone. */
+.organizationRow [role="region"] > * { transition: scale 300ms ease, opacity 250ms ease; }
+.organizationRow [role="region"] > :not([data-active]) { scale: .86; }
+@media (prefers-reduced-motion: reduce) { .organizationRow [role="region"] > * { transition: none; } }
