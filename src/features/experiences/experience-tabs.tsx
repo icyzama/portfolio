@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import styles from "./experiences.module.css";
 
 const tabs = ["Student Organizations", "Projects & Hackathons", "Internships"];
+const units = ["Leadership roles", "Team projects", "Internships"];
 const tabKeys = ["orgs", "hackathons", "internships"] as const;
 
-export function ExperienceTabs({ activeTab }: { activeTab: number }) {
+/** Large tabs that also show how much each category holds. */
+export function ExperienceTabs({ activeTab, counts }: { activeTab: number; counts: readonly number[] }) {
   const router = useRouter();
   return (
     <div className={styles.tabs} role="tablist" aria-label="Experience categories">
@@ -34,7 +36,8 @@ export function ExperienceTabs({ activeTab }: { activeTab: number }) {
           }}
         >
           <span className={styles.tabNumber} aria-hidden="true">0{index + 1}</span>
-          {name}
+          <span className={styles.tabName}>{name}</span>
+          <span className={styles.tabCount}><strong>{counts[index]}</strong> {units[index]}</span>
         </Link>
       ))}
     </div>

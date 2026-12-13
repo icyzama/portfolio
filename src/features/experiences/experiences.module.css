@@ -9,12 +9,21 @@
 .photoPlaceholder svg { color: var(--text-muted, #4c4b46); }
 .photoPlaceholder span { background: var(--background); padding: 6px 10px; font-size: 9px; font-weight: 800; letter-spacing: 1px; line-height: 1.5; }
 .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; line-height: 1.6; }
-.tabs { position: sticky; top: 0; z-index: 18; display: flex; overflow: hidden; border-bottom: var(--rule); background: var(--background); }
-.tabs a { display: flex; flex: 1 1 0; min-width: 0; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 14px 22px; border: 0; border-right: var(--rule); background: var(--background); font-size: 12px; font-weight: 800; white-space: normal; text-align: center; }
+/* Not sticky: they are too tall to follow the page. */
+.tabs { display: flex; border-bottom: var(--rule); background: var(--background); }
+.tabs a { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; flex: 1 1 0; min-width: 0; padding: 22px clamp(20px, 2.5vw, 36px); border-right: var(--rule); background: var(--background); color: var(--foreground); text-decoration: none; transition: background-color 150ms ease; }
 .tabs a:last-child { border-right: 0; }
 .tabs a[aria-selected="true"] { background: var(--foreground); color: var(--background); }
+/* An arrow points from the open tab to its cards. */
+.tabs a[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 20px; height: 20px; background: var(--foreground); transform: translateX(-50%) rotate(45deg); }
 .tabs a:focus-visible { outline-color: var(--foreground); outline-offset: -5px; }
-.tabNumber { font-size: 10px; opacity: .65; }
+.tabNumber { grid-row: span 2; font-family: var(--font-archivo-black), Arial, sans-serif; font-size: clamp(28px, 2.6vw, 40px); line-height: 1; letter-spacing: -.05em; color: var(--orange); }
+.tabName { font-family: var(--font-archivo-black), Arial, sans-serif; font-size: clamp(15px, 1.3vw, 19px); line-height: 1.2; letter-spacing: -.02em; }
+.tabCount { font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--text-muted, #4c4b46); }
+.tabCount strong { color: var(--foreground); font-weight: 800; }
+.tabs a[aria-selected="true"] .tabCount, .tabs a[aria-selected="true"] .tabCount strong { color: var(--accent); }
+.intro { border-bottom: var(--rule); }
+.intro > header { border-bottom: 0; }
 .panel { min-height: 0; }
 .panel:focus-visible { outline-color: var(--foreground); outline-offset: -5px; }
 .role { display: inline-block; border-left: 3px solid var(--orange); background: var(--background); margin-top: 12px; padding: 5px 9px; font-size: 12px; font-weight: 800; line-height: 1.5; }
@@ -62,7 +71,10 @@
   .projectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .tabs a { min-height: 48px; padding: 12px 16px; gap: 8px; font-size: 11px; }
+  .tabs { flex-direction: column; }
+  .tabs a { padding: 16px 24px; border-right: 0; border-bottom: var(--rule); }
+  .tabs a:last-child { border-bottom: 0; }
+  .tabs a[aria-selected="true"]::after { display: none; }
   .projectGrid { grid-template-columns: 1fr; }
   .internship { grid-template-columns: 1fr; }
   .internshipCopy { padding: 24px; }

@@ -6,8 +6,6 @@ import { organizations, projects, workExperience } from "@/content/portfolio";
 import styles from "./experiences.module.css";
 import pageStyles from "@/components/ui/page-system.module.css";
 import { EditorialHero, EditorialTags } from "@/components/ui/editorial";
-import editorialStyles from "@/components/ui/editorial.module.css";
-import { TitlePanel } from "@/components/ui/title-panel";
 import { pageLabels } from "@/components/ui/page-label";
 import { ExperiencePhoto } from "./experience-photo";
 import { ExperienceTabs } from "./experience-tabs";
@@ -22,17 +20,16 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
 
   return (
     <div className={`${pageStyles.surface} focus-sections`}>
-      <TitlePanel label="Experiences introduction">
+      <section className={styles.intro} aria-label="Experiences introduction">
         <EditorialHero
           label={pageLabels.experiences}
           title="EXPERIENCE."
           highlight="IN ACTION."
           description="Building applications, bringing communities together, and learning through real projects."
           topics={["DEVELOPMENT", "COMMUNITY", "COLLABORATION"]}
-          className={editorialStyles.openingHero}
         />
-      </TitlePanel>
-      {!highlights && <ExperienceTabs activeTab={activeTab} />}
+      </section>
+      {!highlights && <ExperienceTabs activeTab={activeTab} counts={[organizations.length, hackathons.length, workExperience.length]} />}
       <div
         id="experience-panel"
         className={`${styles.panel} ${highlights ? styles.highlights : ""}`}

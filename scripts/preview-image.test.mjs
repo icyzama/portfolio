@@ -141,7 +141,8 @@ test('experience tabs preserve native links, selection, keyboard navigation and 
   } });
   const host = document.createElement('div'); document.body.append(host); const root = createRoot(host);
   try {
-    await act(async () => root.render(React.createElement(tabsModule.exports.ExperienceTabs, { activeTab: 0 })));
+    await act(async () => root.render(React.createElement(tabsModule.exports.ExperienceTabs, { activeTab: 0, counts: [8, 3, 2] })));
+    assert.match(host.textContent, /8 Leadership roles/);
     const links = [...host.querySelectorAll('[role="tab"]')];
     assert.deepEqual(links.map(link => link.getAttribute('href')), ['/experiences?tab=orgs', '/experiences?tab=hackathons', '/experiences?tab=internships']);
     assert.equal(links[0].getAttribute('aria-selected'), 'true');
@@ -151,7 +152,7 @@ test('experience tabs preserve native links, selection, keyboard navigation and 
       assert.equal(navigations.at(-1)[0], links[expected].getAttribute('href'));
       assert.equal(navigations.at(-1)[1].scroll, false);
     }
-    await act(async () => root.render(React.createElement(tabsModule.exports.ExperienceTabs, { activeTab: 2 })));
+    await act(async () => root.render(React.createElement(tabsModule.exports.ExperienceTabs, { activeTab: 2, counts: [8, 3, 2] })));
     assert.equal(host.querySelector('#experience-tab-2').getAttribute('aria-selected'), 'true');
     assert.equal(host.querySelector('#experience-tab-0').tabIndex, -1);
   } finally { await act(async () => root.unmount()); host.remove(); }
