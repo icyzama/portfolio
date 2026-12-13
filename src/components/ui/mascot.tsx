@@ -2,17 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./mascot.module.css";
+import { OUTFITS, type Outfit } from "./mascot-outfits";
+
+/** What Rade says, and how he moves while saying it. */
+export type MascotLine = readonly [text: string, move: "wave" | "peekaboo" | "sniff" | "spin" | "dance" | "hop"];
 
 const EYE_TRAVEL = 4.5;
-const MESSAGES = [
-  "Hi, I’m Rade!",
-  "You found me!",
-  "Got any snacks?",
-  "Do you like my tie?",
-  "I eat bugs for breakfast!",
-  "Boop my nose!",
-  "You look nice today!",
-  "Come back soon, okay?",
+const GREETINGS: MascotLine[] = [
+  ["Hi, I’m Rade!", "wave"],
+  ["You found me!", "peekaboo"],
+  ["Got any snacks?", "sniff"],
+  ["Do you like my tie?", "spin"],
+  ["I eat bugs for breakfast!", "dance"],
+  ["Boop my nose!", "sniff"],
+  ["You look nice today!", "hop"],
+  ["Come back soon, okay?", "wave"],
 ];
 const TAIL = "M224 152 C262 140 262 96 244 70";
 
@@ -35,6 +39,51 @@ function Mask() {
   );
 }
 
+function Face() {
+  return (
+    <>
+      <Ear />
+      <g transform="translate(240 0) scale(-1 1)"><Ear /></g>
+      <path className={styles.fur} d="M120 24 C166 24 195 52 209 93 L196 98 L203 112 L185 115 C171 142 146 153 120 153 C94 153 69 142 55 115 L37 112 L44 98 L31 93 C45 52 74 24 120 24 Z" />
+      <path className={styles.dark} d="M111 27 Q120 24 129 27 L124 64 Q120 71 116 64 Z" />
+      <Mask />
+      <g transform="translate(240 0) scale(-1 1)"><Mask /></g>
+      <path className={styles.white} d="M120 91 C136 91 153 106 153 124 C152 142 135 149 120 149 C105 149 88 142 87 124 C87 106 104 91 120 91 Z" />
+      <g className={styles.eyes}>
+        <circle className={styles.white} cx="84" cy="85" r="14" />
+        <circle className={styles.white} cx="156" cy="85" r="14" />
+        <g className={styles.pupils}>
+          <circle className={styles.ink} cx="84" cy="85" r="8.5" />
+          <circle className={styles.ink} cx="156" cy="85" r="8.5" />
+          <circle className={styles.white} cx="87" cy="81.5" r="3" />
+          <circle className={styles.white} cx="159" cy="81.5" r="3" />
+        </g>
+      </g>
+      <path className={`${styles.ink} ${styles.nose}`} d="M107 102 Q120 95 133 102 Q131 114 120 117 Q109 114 107 102 Z" />
+      <ellipse className={styles.shine} cx="115" cy="103" rx="4.5" ry="2" />
+      <path className={styles.mouth} d="M120 117 V121 M107 121 Q114 130 120 121 Q126 130 133 121" />
+    </>
+  );
+}
+
+function Tail() {
+  return (
+    <g className={styles.tail}>
+      <path className={styles.tailEdge} d={TAIL} />
+      <path className={styles.tailFur} d={TAIL} />
+      <path className={styles.tailRings} d={TAIL} />
+    </g>
+  );
+}
+
+function Arm({ x, className }: { x: number; className: string }) {
+  return (
+    <g transform={`translate(${x} 0)`}>
+      <path className={`${styles.arm} ${className}`} d="M-13 124 V200 H13 V124 Z" />
+    </g>
+  );
+}
+
 function Paw({ x, className }: { x: number; className: string }) {
   return (
     <g className={styles.paw} transform={`translate(${x} 0)`}>
@@ -46,11 +95,47 @@ function Paw({ x, className }: { x: number; className: string }) {
   );
 }
 
-/** The site's mascot: a raccoon peeking over the edge below it, whose eyes follow the cursor. Decorative only. */
-export function Mascot({ className = "" }: { className?: string }) {
+function Peeking({ outfit }: { outfit?: Outfit }) {
+  return (
+    <>
+      {/* Nested so its own edge hides everything below the ledge, at y = 132. */}
+      <svg y="-40" width="292" height="172" viewBox="0 -40 292 172">
+        <Tail />
+        <g className={styles.head}>
+          <g className={styles.idle}>
+            <Face />
+            {outfit && OUTFITS[outfit]}
+          </g>
+        </g>
+        <Arm x={44} className={styles.left} />
+        <Arm x={196} className={styles.right} />
+      </svg>
+      {/* Hangs over the ledge, past the bottom of the view box. */}
+      <Tie />
+      <Paw x={44} className={styles.left} />
+      <Paw x={196} className={styles.right} />
+    </>
+  );
+}
+
+function Tie() {
+  return (
+    <g className={styles.tie}>
+      <g className={styles.tieSway}>
+        <path className={styles.yellow} d="M113 145 L127 145 L134 182 L120 196 L106 182 Z" />
+        <path className={styles.stripe} d="M112 159 L129 152 M109 174 L132 164 M111 187 L133 177" />
+        <path className={styles.yellow} d="M109 131 H131 L127 146 H113 Z" />
+      </g>
+      <path className={styles.collar} d="M112 131 H88 L97 149 Z M128 131 H152 L143 149 Z" />
+    </g>
+  );
+}
+
+/** The site's mascot: a raccoon whose eyes follow the cursor. He peeks over the edge below him. Decorative only. */
+export function Mascot({ className = "", messages = GREETINGS, outfit }: { className?: string; outfit?: Outfit; messages?: readonly MascotLine[] }) {
   const svg = useRef<SVGSVGElement>(null);
   // Each visit moves to the next message, so the first one shows the first.
-  const [message, setMessage] = useState(MESSAGES.length - 1);
+  const [message, setMessage] = useState(messages.length - 1);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -69,60 +154,19 @@ export function Mascot({ className = "" }: { className?: string }) {
     return () => removeEventListener("pointermove", look);
   }, []);
 
+  const [text, move] = messages[message];
+
   return (
     <div
+      data-move={move}
+      data-outfit={outfit}
       className={`${styles.mascot} ${className}`}
       aria-hidden="true"
-      onPointerEnter={() => setMessage((index) => (index + 1) % MESSAGES.length)}
+      onPointerEnter={() => setMessage((index) => (index + 1) % messages.length)}
     >
-      <span className={styles.bubble}>{MESSAGES[message]}</span>
+      <span className={styles.bubble}>{text}</span>
       <svg ref={svg} viewBox="0 0 292 152">
-        {/* Nested so its own edge hides everything below the ledge, at y = 132. */}
-        <svg width="292" height="132">
-          <g className={styles.tail}>
-            <path className={styles.tailEdge} d={TAIL} />
-            <path className={styles.tailFur} d={TAIL} />
-            <path className={styles.tailRings} d={TAIL} />
-          </g>
-          <g className={styles.head}>
-            <g className={styles.idle}>
-              <Ear />
-              <g transform="translate(240 0) scale(-1 1)"><Ear /></g>
-              <path className={styles.fur} d="M120 24 C166 24 195 52 209 93 L196 98 L203 112 L185 115 C171 142 146 153 120 153 C94 153 69 142 55 115 L37 112 L44 98 L31 93 C45 52 74 24 120 24 Z" />
-              <path className={styles.dark} d="M111 27 Q120 24 129 27 L124 64 Q120 71 116 64 Z" />
-              <Mask />
-              <g transform="translate(240 0) scale(-1 1)"><Mask /></g>
-              <path className={styles.white} d="M120 91 C136 91 153 106 153 124 C152 142 135 149 120 149 C105 149 88 142 87 124 C87 106 104 91 120 91 Z" />
-              <g className={styles.eyes}>
-                <circle className={styles.white} cx="84" cy="85" r="14" />
-                <circle className={styles.white} cx="156" cy="85" r="14" />
-                <g className={styles.pupils}>
-                  <circle className={styles.ink} cx="84" cy="85" r="8.5" />
-                  <circle className={styles.ink} cx="156" cy="85" r="8.5" />
-                  <circle className={styles.white} cx="87" cy="81.5" r="3" />
-                  <circle className={styles.white} cx="159" cy="81.5" r="3" />
-                </g>
-              </g>
-              <path className={styles.ink} d="M107 102 Q120 95 133 102 Q131 114 120 117 Q109 114 107 102 Z" />
-              <ellipse className={styles.shine} cx="115" cy="103" rx="4.5" ry="2" />
-              <path className={styles.mouth} d="M120 117 V121 M107 121 Q114 130 120 121 Q126 130 133 121" />
-            </g>
-          </g>
-          <g transform="translate(196 0)">
-            <path className={`${styles.arm} ${styles.wave}`} d="M-13 124 V200 H13 V124 Z" />
-          </g>
-        </svg>
-        {/* Hangs over the ledge, past the bottom of the view box. */}
-        <g className={styles.tie}>
-          <g className={styles.tieSway}>
-            <path className={styles.yellow} d="M113 145 L127 145 L134 182 L120 196 L106 182 Z" />
-            <path className={styles.stripe} d="M112 159 L129 152 M109 174 L132 164 M111 187 L133 177" />
-            <path className={styles.yellow} d="M109 131 H131 L127 146 H113 Z" />
-          </g>
-          <path className={styles.collar} d="M112 131 H88 L97 149 Z M128 131 H152 L143 149 Z" />
-        </g>
-        <Paw x={44} className={styles.tap} />
-        <Paw x={196} className={styles.wave} />
+        <Peeking outfit={outfit} />
       </svg>
     </div>
   );

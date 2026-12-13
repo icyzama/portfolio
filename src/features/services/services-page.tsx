@@ -1,9 +1,17 @@
 import { EditorialHero, EditorialTags, EditorialLink } from "@/components/ui/editorial";
 import { services } from "@/content/portfolio";
 import styles from "@/components/ui/editorial.module.css";
+import { Mascot, type MascotLine } from "@/components/ui/mascot";
 import { pageLabels } from "@/components/ui/page-label";
 import pageStyles from "@/components/ui/page-system.module.css";
 import { TitlePanel } from "@/components/ui/title-panel";
+
+const MESSAGES: MascotLine[] = [
+  ["Got an idea?", "wave"],
+  ["Let’s build it together!", "hop"],
+  ["I work for snacks!", "sniff"],
+  ["Happy clients, happy dance!", "dance"],
+];
 
 export function ServicesPage() {
   return (
@@ -18,7 +26,7 @@ export function ServicesPage() {
           {services.map((service, index) => <article className={styles.card} key={service.name}><div className={styles.meta}><span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>WEB DEVELOPMENT</span></div><h3>{service.name}</h3><p className={styles.description}>{service.description}</p><EditorialTags items={service.tags} /><div className={styles.cardFooter}><EditorialLink href="/contact">LET’S DISCUSS ↗</EditorialLink></div></article>)}
         </div>
       </section>
-      <section className={styles.cta}><div><h2>FROM IDEA TO INTERFACE.</h2><p>Tell me what you want to build. We’ll discuss the scope and what your project needs.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>
+      <section className={`${styles.cta} ${styles.ctaMascot}`}><Mascot className={styles.mascot} outfit="hardHat" messages={MESSAGES} /><div><h2>FROM IDEA TO INTERFACE.</h2><p>Tell me what you want to build. We’ll discuss the scope and what your project needs.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>
     </div>
   );
 }
