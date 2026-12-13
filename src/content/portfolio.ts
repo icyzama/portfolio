@@ -167,7 +167,7 @@ export const workExperience = [
     end: "Present",
     current: true,
     summary:
-      "Modernizing EODRS, Upturn's end-of-day reporting and compliance system for employees, supervisors, and admins. Now also building two new internal systems, Nexus and IEI.",
+      "Developing and maintaining EODRS, Upturn's end-of-day reporting and compliance system for employees, supervisors, and admins. Now also building two new internal systems, Nexus and IEI.",
     // From the owner's commits, pull requests, and issues in the EODRS repository, December 2026.
     results: [
       { value: "30", label: "pages rebuilt in React" },
@@ -201,7 +201,7 @@ export const workExperience = [
       { value: "22", label: "of them bugs" },
     ],
     highlights: [
-      "Developed full-stack NexCRM features and fixed bugs, using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
+      "Developed and maintained full-stack NexCRM features and fixed bugs, using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
       "Tested NexHRIS manually and with Playwright, and reported bugs and UI, accessibility, performance, and security issues.",
       "Collaborated with the development team to debug, test, and improve application components.",
     ],
