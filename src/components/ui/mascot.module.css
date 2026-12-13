@@ -22,7 +22,6 @@
 .bandEdge, .band, .stem { fill: none; stroke: var(--foreground); stroke-width: 17; stroke-linecap: round; }
 .band { stroke: var(--primary); stroke-width: 9; }
 .stem { stroke-width: 5; }
-.glasses { fill: none; stroke: var(--primary); stroke-width: 6; stroke-linecap: round; }
 
 /* Peeking, he sits low so mostly his eyes show, and pops up on hover. */
 .head { transform: translateY(16px); }

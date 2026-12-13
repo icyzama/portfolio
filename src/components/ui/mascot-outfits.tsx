@@ -1,17 +1,10 @@
 import type { ReactNode } from "react";
 import styles from "./mascot.module.css";
 
-export type Outfit = "glasses" | "headphones" | "hardHat" | "beret";
+export type Outfit = "headphones" | "hardHat" | "beret";
 
 /** What Rade wears on his head. Drawn over his face, in the same coordinates. */
 export const OUTFITS: Record<Outfit, ReactNode> = {
-  glasses: (
-    <g className={styles.glasses}>
-      <circle cx="84" cy="85" r="23" />
-      <circle cx="156" cy="85" r="23" />
-      <path d="M106 80 Q120 72 134 80" />
-    </g>
-  ),
   headphones: (
     <>
       <path className={styles.bandEdge} d="M40 86 C30 -8 210 -8 200 86" />
