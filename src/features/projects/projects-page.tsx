@@ -29,7 +29,7 @@ export function ProjectsPage({ featured = false }: { featured?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const spotlight = projects.find((project) => project.spotlight);
   const matching = category === "All" ? projects.filter((project) => project !== spotlight) : projects.filter((project) => project.category === category);
-  const visible = featured ? projects : matching;
+  const visible = featured ? projects.filter((project) => project !== spotlight) : matching;
   function show(project: Project) {
     setSelected(project);
     dialog.current?.showModal();
@@ -69,7 +69,7 @@ export function ProjectsPage({ featured = false }: { featured?: boolean }) {
       <TitlePanel label="Projects introduction">
         <EditorialHero label={pageLabels.projects} title="SELECTED" highlight="WORK." description="Interfaces, applications, and ideas built through university projects and hackathons." topics={["WEB", "AI", "TEAMWORK"]} className={styles.openingHero} />
       </TitlePanel>
-      {!featured && spotlight?.spotlight && spotlight.preview && (
+      {spotlight?.spotlight && spotlight.preview && (
         <section className={styles.spotlight} aria-labelledby="spotlight-title">
           <figure className={styles.spotlightPreview}>
             <PreviewImage src={spotlight.preview.src} alt={spotlight.preview.alt} sizes="(max-width: 900px) calc(100vw - 48px), 50vw" className={styles.previewImage} fill />
@@ -129,7 +129,7 @@ export function ProjectsPage({ featured = false }: { featured?: boolean }) {
       </div>}
       <section id="projects-panel" className={`${styles.section} screen-panel`} {...(featured ? { "aria-label": "Featured projects" } : { role: "tabpanel", "aria-labelledby": `project-tab-${categories.indexOf(category)}` })}>
         {featured
-          ? <Carousel label="Featured projects" focus start={1}>{cards}</Carousel>
+          ? <Carousel label="Featured projects" focus>{cards}</Carousel>
           : <div className={`${styles.grid} ${category !== "All" ? styles.compactProjectGrid : ""}`}>{cards}</div>}
         {visible.length === 0 && <p className={styles.empty}>No projects in this category yet.</p>}
         {featured && <p className={styles.seeAll}><Link className={pageStyles.button} href="/projects" data-full-page>SEE ALL {projects.length} PROJECTS →</Link></p>}
