@@ -24,24 +24,17 @@
 @media (prefers-reduced-motion: reduce) { .track.focus > * { transition: none; } }
 .track.focus > *:hover { transform: none; }
 
-/* Sides: round arrows beside the middle card, and dots below. */
+/* Dots between the arrows. */
 .stage { position: relative; }
 .pickable > :not([data-active]) { cursor: pointer; }
-/* Level with the side cards' pictures, away from their text. */
-.side { position: absolute; top: var(--side-top, 50%); z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; border: var(--rule); border-radius: 50%; background: var(--foreground); color: var(--background); box-shadow: 3px 3px 0 var(--accent); font-size: 20px; font-weight: 800; cursor: pointer; translate: -50% -50%; transition: background-color 160ms ease, color 160ms ease, scale 160ms ease; }
-.sidePrevious { left: calc(50% - min(240px, 43cqw) - 14px); }
-.sideNext { left: calc(50% + min(240px, 43cqw) + 14px); }
-.side:focus-visible, .dots button:focus-visible { outline: 3px solid var(--foreground); outline-offset: 3px; }
-@media (hover: hover) { .side:hover { background: var(--accent); color: var(--foreground); scale: 1.08; } }
-.dots { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
-.dots button { width: 12px; height: 12px; padding: 0; border: 2px solid var(--foreground); border-radius: 999px; background: var(--background); cursor: pointer; transition: width 250ms ease, background-color 250ms ease; }
+.dots { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; }
+.dots button:not(.arrow) { width: 12px; height: 12px; padding: 0; border: 2px solid var(--foreground); border-radius: 999px; background: var(--background); cursor: pointer; transition: width 250ms ease, background-color 250ms ease; }
 .dots button[aria-current="true"] { width: 36px; background: var(--accent); }
-@media (hover: hover) { .dots button:not([aria-current="true"]):hover { background: var(--foreground); } }
-/* On phones the side cards are slivers, so the arrows sit beside the dots. */
-@media (max-width: 700px) {
-  .side { top: auto; bottom: -58px; width: 44px; height: 44px; translate: none; }
-  .sidePrevious { left: 8px; }
-  .sideNext { left: auto; right: 14px; }
-  .dots { min-height: 44px; margin-top: 14px; }
+.dots .arrow { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 10px; border: var(--rule); background: var(--accent); color: var(--foreground); font-size: 18px; font-weight: 800; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.dots button:focus-visible { outline: 3px solid var(--foreground); outline-offset: 3px; }
+@media (hover: hover) {
+  .dots button:not(.arrow, [aria-current="true"]):hover { background: var(--foreground); }
+  .dots .arrow:hover { background: var(--foreground); color: var(--background); }
 }
-@media (prefers-reduced-motion: reduce) { .side, .dots button { transition: none; } }
+@media (max-width: 700px) { .dots { gap: 6px; } .dots .arrow { margin: 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .dots button { transition: none; } }

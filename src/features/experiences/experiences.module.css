@@ -127,7 +127,7 @@
 .organizationCardHead .description { margin-top: 8px; line-height: 1.5; }
 .organizationCard .contributions { margin-top: auto; }
 /* Four cards fit across a laptop. Opening one leaves the others at their own height. */
-.organizationRow .organizationCard { flex: 0 0 calc((100cqw - 72px) / 4); }
+.organizationRow .organizationCard { flex: 0 0 min(420px, calc((100cqw - 72px) / 3)); }
 .organizationRow [role="region"]:has(details[open]) { align-items: flex-start; }
 @media (max-width: 1199px) {
   .internshipGrid { grid-template-columns: minmax(0, 1fr); }
@@ -135,8 +135,9 @@
 }
 @media (max-width: 700px) { .organizationRow .organizationCard { flex-basis: 90%; } }
 
-/* The cards beside the centered one shrink, so it looks bigger. Scale leaves each card's own transform alone. */
-.organizationRow { --side-top: 92px; }
-.organizationRow [role="region"] > * { transition: scale 300ms ease, opacity 250ms ease; }
-.organizationRow [role="region"] > :not([data-active]) { scale: .86; }
+/* Room above and below for the bigger middle card. */
+.organizationRow [role="region"] { padding-block: 26px 30px; }
+/* The middle card grows and the others shrink. Scale leaves each card's own transform alone. */
+.organizationRow [role="region"] > * { scale: .82; transition: scale 300ms ease, opacity 250ms ease; }
+.organizationRow [role="region"] > [data-active] { scale: 1.08; }
 @media (prefers-reduced-motion: reduce) { .organizationRow [role="region"] > * { transition: none; } }

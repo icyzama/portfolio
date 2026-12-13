@@ -18,10 +18,10 @@ const IDLE_MS = 8000;
  * A sideways row of cards: swipe, scroll, use the arrow keys, or press the buttons.
  * With `focus`, the middle card stands out and the others fade.
  * With `loop`, it circles: copies on each side let the last card lead into the first, and back.
- * With `sides`, round arrows sit beside the middle card, dots show where you are, and clicking a side card centers it.
+ * With `dots`, dots between the arrows show where you are, and clicking a side card centers it.
  * With `autoplay`, it moves on by itself, and holds still while someone is using or reading it.
  */
-export function Carousel({ label, focus = false, loop = false, sides = false, start = 0, autoplay = false, children }: { label: string; focus?: boolean; loop?: boolean; sides?: boolean; start?: number; autoplay?: boolean; children: ReactNode }) {
+export function Carousel({ label, focus = false, loop = false, dots = false, start = 0, autoplay = false, children }: { label: string; focus?: boolean; loop?: boolean; dots?: boolean; start?: number; autoplay?: boolean; children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const total = Children.count(children);
@@ -118,29 +118,25 @@ export function Carousel({ label, focus = false, loop = false, sides = false, st
   // A click on a side card, but not on its own buttons or links, brings it to the middle.
   const onTrackClick = (event: React.MouseEvent) => {
     const card = event.target instanceof Element ? event.target.closest(":scope > *, [role=region] > *") : null;
-    if (!sides || !card || card.hasAttribute("data-active") || (event.target as Element).closest("a, button, summary")) return;
+    if (!dots || !card || card.hasAttribute("data-active") || (event.target as Element).closest("a, button, summary")) return;
     center(card);
   };
 
   return (
     <div className={styles.carousel} ref={root}>
       <div className={styles.stage}>
-        <div className={`${styles.track} ${focus ? styles.focus : ""} ${sides ? styles.pickable : ""}`} ref={track} role="region" aria-label={label} tabIndex={0} onClick={onTrackClick}>{loop && copies("before")}{children}{loop && copies("after")}</div>
-        {sides && (
-          <>
-            <button type="button" className={`${styles.side} ${styles.sidePrevious}`} aria-label={`Previous: ${label}`} onClick={() => move(-1)}>←</button>
-            <button type="button" className={`${styles.side} ${styles.sideNext}`} aria-label={`Next: ${label}`} onClick={() => move(1)}>→</button>
-          </>
-        )}
+        <div className={`${styles.track} ${focus ? styles.focus : ""} ${dots ? styles.pickable : ""}`} ref={track} role="region" aria-label={label} tabIndex={0} onClick={onTrackClick}>{loop && copies("before")}{children}{loop && copies("after")}</div>
       </div>
-      {sides && (
+      {dots && (
         <div className={styles.dots}>
+          <button type="button" className={styles.arrow} aria-label={`Previous: ${label}`} onClick={() => move(-1)}>←</button>
           {Array.from({ length: total }, (_, position) => (
             <button key={position} type="button" aria-label={`Show ${position + 1} of ${total}`} aria-current={position === current} onClick={() => goTo(position)} />
           ))}
+          <button type="button" className={styles.arrow} aria-label={`Next: ${label}`} onClick={() => move(1)}>→</button>
         </div>
       )}
-      {!sides && !(view.atStart && view.atEnd) && (
+      {!dots && !(view.atStart && view.atEnd) && (
         <div className={`${styles.controls} ${focus ? styles.centered : ""}`}>
           <button type="button" aria-label={`Previous: ${label}`} aria-disabled={view.atStart} onClick={() => move(-1)}>←</button>
           {focus && <span className={styles.count}>{current + 1} / {total}</span>}
