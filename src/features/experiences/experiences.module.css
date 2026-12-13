@@ -151,3 +151,33 @@
 .results dd { margin: 0; font-family: var(--font-archivo-black), Arial, sans-serif; font-size: clamp(22px, 2vw, 30px); line-height: 1; letter-spacing: -.04em; color: var(--orange); }
 .results > div:first-child dd { color: var(--foreground); }
 .results dt { font-size: 11px; font-weight: 700; line-height: 1.35; }
+
+/* One internship per row: logo, role and results on top, details below. */
+.internshipGrid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.internship { display: block; }
+.internshipHead { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 420px); align-items: stretch; border-bottom: var(--rule); }
+.internshipHead .internshipMedia { height: auto; min-height: 120px; border-right: var(--rule); border-bottom: 0; }
+.internshipHead .mediaLogo { width: 100px; }
+.internshipTitle { align-self: center; min-width: 0; padding: 16px 22px; }
+.internshipTitle h3 { margin: 4px 0 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; letter-spacing: -.04em; }
+.internshipTitle .internshipDates { margin-bottom: 6px; }
+.internshipHead .results { margin: 0; border: 0; border-left: var(--rule); }
+.internshipHead .results > div { padding: 22px 14px 14px; }
+.internship .internshipCopy { padding: 18px 22px 20px; }
+.internship .summary { max-width: 860px; margin-bottom: 10px; }
+.internship .responsibilities { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 28px; margin-bottom: 14px; }
+@media (max-width: 1000px) {
+  .internshipHead { grid-template-columns: 96px minmax(0, 1fr); }
+  .internshipHead .internshipMedia { height: auto; min-height: 96px; }
+  .internshipHead .mediaLogo { width: 80px; }
+  .internshipHead .results { grid-column: 1 / -1; border-left: 0; border-top: var(--rule); }
+}
+@media (max-width: 700px) {
+  .internshipHead { grid-template-columns: 72px minmax(0, 1fr); }
+  .internshipHead .internshipMedia { min-height: 72px; }
+  .internshipHead .mediaLogo { width: 60px; }
+  .internshipTitle { padding: 12px 14px; }
+  .internship .internshipCopy { padding: 14px; }
+  .internship .responsibilities { grid-template-columns: minmax(0, 1fr); }
+  .internshipHead .results dd { font-size: 22px; }
+}

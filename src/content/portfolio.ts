@@ -194,14 +194,14 @@ export const workExperience = [
     current: false,
     summary:
       "A 300-hour voluntary internship on NexVision's products: NexCRM, an AI-powered CRM for clients, and NexHRIS, a human resources SaaS.",
-    // NexHRIS counts are from the owner's issues in its repository. NexCRM is no longer accessible, so it has no count.
+    // NexHRIS is counted from the owner's issues in its repository. NexCRM is no longer accessible, so its count is the owner's own estimate.
     results: [
       { value: "300", label: "internship hours" },
+      { value: "300+", label: "NexCRM issues reported" },
       { value: "56", label: "NexHRIS issues reported" },
-      { value: "22", label: "of them bugs" },
     ],
     highlights: [
-      "Developed and maintained full-stack NexCRM features and fixed bugs, using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
+      "Developed and maintained full-stack NexCRM features, and reported and fixed bugs across more than 300 issues, using PostgreSQL, Express.js, React, Node.js, and TypeScript.",
       "Tested NexHRIS manually and with Playwright, and reported bugs and UI, accessibility, performance, and security issues.",
       "Collaborated with the development team to debug, test, and improve application components.",
     ],
