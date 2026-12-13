@@ -18,7 +18,7 @@ const IDLE_MS = 5000;
  * A sideways row of cards: swipe, scroll, use the arrow keys, or press the buttons.
  * With `focus`, the middle card stands out and the others fade.
  * With `loop`, it circles: copies on each side let the last card lead into the first, and back.
- * With `dots`, dots between the arrows show where you are, and clicking a side card centers it.
+ * With `dots`, dots replace the arrows: they show where you are, and clicking one, or a side card, centers it.
  * With `autoplay`, it moves on by itself, and holds still while someone is using or reading it.
  */
 export function Carousel({ label, focus = false, loop = false, dots = false, start = 0, autoplay = false, children }: { label: string; focus?: boolean; loop?: boolean; dots?: boolean; start?: number; autoplay?: boolean; children: ReactNode }) {
@@ -129,11 +129,9 @@ export function Carousel({ label, focus = false, loop = false, dots = false, sta
       </div>
       {dots && (
         <div className={styles.dots}>
-          <button type="button" className={styles.arrow} aria-label={`Previous: ${label}`} onClick={() => move(-1)}>←</button>
           {Array.from({ length: total }, (_, position) => (
             <button key={position} type="button" aria-label={`Show ${position + 1} of ${total}`} aria-current={position === current} onClick={() => goTo(position)} />
           ))}
-          <button type="button" className={styles.arrow} aria-label={`Next: ${label}`} onClick={() => move(1)}>→</button>
         </div>
       )}
       {!dots && !(view.atStart && view.atEnd) && (
