@@ -103,24 +103,28 @@ export function ExperiencesPage({ tab, highlights = false }: { tab?: string; hig
         <div className={styles.internshipGrid}>
         {workExperience.map((item) => (
           <article className={styles.internship} key={item.company}>
+            <header className={styles.internshipHead}>
             <div className={styles.internshipMedia}>
               {item.logoFill
-                ? <Image src={item.logo} alt={`${item.company} logo`} fill sizes="(max-width: 700px) 90vw, 30vw" className={styles.mediaFill} />
+                ? <Image src={item.logo} alt={`${item.company} logo`} fill sizes="120px" className={styles.mediaFill} />
                 : <Image src={item.logo} alt={`${item.company} logo`} width={200} className={styles.mediaLogo} />}
             </div>
-            <div className={styles.internshipCopy}>
+            <div className={styles.internshipTitle}>
               <p className={styles.internshipDates}>
                 <strong>{item.start} – {item.end}</strong>
                 {item.current && <span className={styles.current}>IN PROGRESS</span>}
               </p>
               <p className={styles.eyebrow}>{item.company.toUpperCase()}</p>
               <h3>{item.role}</h3>
-              <p className={styles.summary}>{item.summary}</p>
+            </div>
               <dl className={styles.results}>
                 {item.results.map((result) => (
                   <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd></div>
                 ))}
               </dl>
+            </header>
+            <div className={styles.internshipCopy}>
+              <p className={styles.summary}>{item.summary}</p>
               <ul className={styles.responsibilities}>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
               <EditorialTags items={item.tags} />
             </div>
