@@ -9,20 +9,12 @@ import { Asset } from "@/components/ui/design";
 import { EditorialHero, EditorialTags, EditorialLink } from "@/components/ui/editorial";
 import { projects, type Project } from "@/content/portfolio";
 import styles from "@/components/ui/editorial.module.css";
-import { Mascot, type MascotLine } from "@/components/ui/mascot";
 import { pageLabels } from "@/components/ui/page-label";
 import pageStyles from "@/components/ui/page-system.module.css";
 import { TitlePanel } from "@/components/ui/title-panel";
 
 const categories = ["All", "Hackathon", "University Project", "Personal"];
 const categoryLabels = ["All Projects", "Hackathons", "University Projects", "Personal Projects"];
-const MESSAGES: MascotLine[] = [
-  ["Which one’s your favorite?", "wave"],
-  ["No bugs left. I ate them!", "dance"],
-  ["I sniffed out every bug!", "sniff"],
-  ["Build something with us!", "hop"],
-];
-
 export function ProjectsPage({ featured = false }: { featured?: boolean }) {
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState<Project | null>(null);
@@ -135,7 +127,7 @@ export function ProjectsPage({ featured = false }: { featured?: boolean }) {
         {visible.length === 0 && <p className={styles.empty}>No projects in this category yet.</p>}
         {featured && <p className={styles.seeAll}><Link className={pageStyles.button} href="/projects" data-full-page>SEE ALL {projects.length} PROJECTS →</Link></p>}
       </section>
-      {!featured && <section className={`${styles.cta} ${styles.ctaMascot}`}><Mascot className={styles.mascot} outfit="headphones" messages={MESSAGES} /><div><h2>LET’S BUILD SOMETHING.</h2><p>Have an idea or a project in mind? Let’s start a conversation.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>}
+      {!featured && <section className={styles.cta}><div><h2>LET’S BUILD SOMETHING.</h2><p>Have an idea or a project in mind? Let’s start a conversation.</p></div><EditorialLink href="/contact" primary>GET IN TOUCH ↗</EditorialLink></section>}
       <dialog ref={dialog} className={styles.dialog} onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }} aria-labelledby="project-dialog-title">
         <div className={styles.dialogHeader}><p className={styles.eyebrow}>PROJECT DETAILS</p><button type="button" className={pageStyles.button} onClick={() => dialog.current?.close()} aria-label="Close project details">CLOSE ×</button></div>
         {selected && (

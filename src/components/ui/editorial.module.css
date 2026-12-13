@@ -111,18 +111,6 @@
   .card:hover .projectPreview :is(.previewImage, .previewMotion) { scale: 1.05; }
 }
 
-/* Rade peeks over a section's edge. */
-.ctaMascot, .mascotPanel { position: relative; z-index: 1; }
-.ctaMascot { margin-top: 135px; }
-.ctaMascot > .mascot, .mascotPanel > .mascot { --size: clamp(162px, 14vw, 230px); position: absolute; left: 62%; width: var(--size); translate: -50% 0; }
-.ctaMascot > .mascot { bottom: calc(100% - var(--size) * .0685); }
-.mascotPanel > .mascot { bottom: calc(var(--size) * -.0685); }
-@media (max-width: 700px) {
-  /* Extra room above the heading for the tie. */
-  .ctaMascot { padding-top: 60px; }
-  .ctaMascot > .mascot, .mascotPanel > .mascot { left: auto; right: 24px; translate: none; }
-}
-
 /* The spotlighted project: one compact card in the usual card style. */
 .spotlightWrap { padding: var(--section-space, clamp(28px, 3vw, 40px)) var(--page-gutter, clamp(24px, 4vw, 56px)) 0; }
 .spotlight { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 2.5vw, 36px); align-items: center; padding: var(--card-space, clamp(20px, 2vw, 26px)); border: var(--rule); border-top: 5px solid var(--orange); background: var(--background); box-shadow: var(--shadow-card, 4px 4px 0 var(--foreground)); }
