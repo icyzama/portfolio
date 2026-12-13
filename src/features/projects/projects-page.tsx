@@ -29,7 +29,7 @@ export function ProjectsPage({ featured = false }: { featured?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const spotlight = projects.find((project) => project.spotlight);
   const matching = category === "All" ? projects.filter((project) => project !== spotlight) : projects.filter((project) => project.category === category);
-  const visible = featured ? projects : matching;
+  const visible = featured ? projects.filter((project) => project !== spotlight) : matching;
   function show(project: Project) {
     setSelected(project);
     dialog.current?.showModal();
@@ -69,30 +69,31 @@ export function ProjectsPage({ featured = false }: { featured?: boolean }) {
       <TitlePanel label="Projects introduction">
         <EditorialHero label={pageLabels.projects} title="SELECTED" highlight="WORK." description="Interfaces, applications, and ideas built through university projects and hackathons." topics={["WEB", "AI", "TEAMWORK"]} className={styles.openingHero} />
       </TitlePanel>
-      {!featured && spotlight?.spotlight && spotlight.preview && (
+      {spotlight?.spotlight && spotlight.preview && (
+        <div className={styles.spotlightWrap}>
         <section className={styles.spotlight} aria-labelledby="spotlight-title">
           <figure className={styles.spotlightPreview}>
-            <PreviewImage src={spotlight.preview.src} alt={spotlight.preview.alt} sizes="(max-width: 900px) calc(100vw - 48px), 50vw" className={styles.previewImage} fill />
+            <PreviewImage src={spotlight.preview.src} alt={spotlight.preview.alt} sizes="(max-width: 900px) calc(100vw - 96px), 40vw" className={styles.previewImage} fill />
             {spotlight.preview.motionSrc && <Image className={styles.previewMotion} src={spotlight.preview.motionSrc} alt="" fill loading="lazy" unoptimized />}
           </figure>
           <div className={styles.spotlightCopy}>
-            <p className={styles.spotlightLabel}>★ FEATURED PROJECT</p>
-            <h2 id="spotlight-title">{spotlight.name.toUpperCase()}.</h2>
+            <p className={styles.spotlightLabel}>★ FEATURED · {spotlight.year} · {spotlight.status}</p>
+            <h2 id="spotlight-title">{spotlight.name}</h2>
             <p className={styles.fullTitle}>{spotlight.subtitle}</p>
             <p className={styles.spotlightPitch}>{spotlight.spotlight.pitch}</p>
-            <ol className={styles.spotlightSteps}>
-              {spotlight.spotlight.steps.map((step) => <li key={step.title}><strong>{step.title}</strong>{step.text}</li>)}
+            <ol className={styles.spotlightSteps} aria-label="How it works">
+              {spotlight.spotlight.steps.map((step) => <li key={step.title} title={step.text}>{step.title}</li>)}
             </ol>
             <dl className={styles.spotlightResults}>
               {spotlight.spotlight.results.map((result) => <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd></div>)}
             </dl>
-            <EditorialTags items={spotlight.tags} />
             <div className={styles.spotlightActions}>
-              {spotlight.sourceUrl && <a className={`${pageStyles.button} ${styles.spotlightPrimary}`} href={spotlight.sourceUrl} target="_blank" rel="noreferrer">VIEW ON GITHUB <span aria-hidden="true">↗</span></a>}
+              {spotlight.sourceUrl && <a className={pageStyles.button} href={spotlight.sourceUrl} target="_blank" rel="noreferrer">VIEW ON GITHUB <span aria-hidden="true">↗</span></a>}
               <button type="button" className={pageStyles.button} onClick={() => show(spotlight)} aria-haspopup="dialog">DETAILS</button>
             </div>
           </div>
         </section>
+        </div>
       )}
       {!featured && <div className={`${styles.filters} ${styles.projectTabs}`} role="tablist" aria-label="Project categories">
         {categories.map((item, index) => (

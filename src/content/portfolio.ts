@@ -66,7 +66,7 @@ export const projects: Project[] = [
     status: "In Progress",
     tone: "pink",
     spotlight: {
-      pitch: "Type a messy idea, get three creative directions to compare, refine, and grow into a moodboard of real photos. Made for design students, content creators, and first-time founders.",
+      pitch: "Type a messy idea and get three creative directions to compare, refine, and grow into a moodboard of real photos.",
       steps: [
         { title: "Brief", text: "AI turns a rough idea into a clear brief, with a live mood preview as you type." },
         { title: "Directions", text: "Three directions, each with a mood, palette, type style, and the reason it works." },
