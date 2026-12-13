@@ -11,8 +11,8 @@ function offsetOf(card: Element, track: Element, focus: boolean) {
 }
 
 const AUTOPLAY_MS = 4000;
-/** How long a swipe, click, or key press holds off autoplay. */
-const IDLE_MS = 8000;
+/** How long a swipe, click, or key press holds off autoplay. Mouse clicks leave focus behind, so only keyboard focus pauses it. */
+const IDLE_MS = 5000;
 
 /**
  * A sideways row of cards: swipe, scroll, use the arrow keys, or press the buttons.
@@ -80,7 +80,7 @@ export function Carousel({ label, focus = false, loop = false, dots = false, sta
     const onUse = () => { lastUse = Date.now(); };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
     const timer = setInterval(() => {
-      const busy = hovered || !visible || document.hidden || box.matches(":focus-within") || box.querySelector("details[open]") || Date.now() - lastUse < IDLE_MS;
+      const busy = hovered || !visible || document.hidden || box.querySelector(":focus-visible") || box.querySelector("details[open]") || Date.now() - lastUse < IDLE_MS;
       if (busy) return;
       const cards = [...element.children];
       const next = cards[cards.findIndex((card) => card.hasAttribute("data-active")) + 1];
